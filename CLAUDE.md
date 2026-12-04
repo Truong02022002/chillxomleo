@@ -46,7 +46,7 @@ trang đang nhắc tới nó (VI, EN, 5 bản dịch, JSON-LD, bản lưu hang-d
 | Hoàng hôn | Mặt trời lặn sớm nhất ~17:20 (giữa tháng 11), muộn nhất ~18:15 (đầu tháng 7). Cuối tuần dãy ngoài trời thường kín từ 18:00. |
 | Khoảng cách | Hồ Xuân Hương **7–8 km**, Chợ Đà Lạt **9 km**, "trung tâm khoảng 8 km" (đường xe, OSRM). 12–15 phút xe máy, 15–20 phút ô tô, Grab 60.000–80.000đ một chiều. **Không viết "5 km", không viết "gần"**. Điểm tham quan: Linh Phước 2, Than Thở 6, Robin/Fairytale/Thung lũng Tình yêu/Dinh Bảo Đại 10, Wonderland 12, Datanla 12, Trúc Lâm 13, Đường hầm 16, Tuyền Lâm/Prenn 17, LangBiang 18 km. |
 | Quán chị em | **Trạm Dừng Chill**, 111 Huỳnh Tấn Phát, **cùng chủ**. Link `rel="noopener"`, không `nofollow`, không viết thành listicle tự khen. Giá TDC 95.000–300.000đ gồm VAT (khác Xóm Lèo). |
-| Tác giả | **Ký tên chính quán** (chốt 11-11-2026, bỏ bút danh `Bếp trưởng Xóm Lèo` / `Xom Leo Head Chef` và Person `#bep-truong` — node cũ khai `sameAs` = Facebook/TikTok của quán và chức danh không có trên /about/). Dòng tác giả: VI `Bài viết bởi Tiệm Nướng & Chill Xóm Lèo`, EN `By` / `Written by Xom Leo Grill & Chill`, 5 thứ tiếng giữ tên quán tiếng Việt. JSON-LD `author` = Organization `@id https://xomleo.vn/#organization` (tên theo ngôn ngữ trang, EN kèm `alternateName`). Trang đang chạy còn bút danh cũ tới khi chạy `tools/doi-tac-gia.mjs` (mục 8). |
+| Tác giả | **Ký tên chính quán** (chốt 11-11-2026, bỏ bút danh `Bếp trưởng Xóm Lèo` / `Xom Leo Head Chef` và Person `#bep-truong` — node cũ khai `sameAs` = Facebook/TikTok của quán và chức danh không có trên /about/). Dòng tác giả: VI `Bài viết bởi Tiệm Nướng & Chill Xóm Lèo`, EN `By` / `Written by Xom Leo Grill & Chill`, 5 thứ tiếng giữ tên quán tiếng Việt. JSON-LD `author` = Organization `@id https://xomleo.vn/#organization` (tên theo ngôn ngữ trang, EN kèm `alternateName`). Áp toàn site 03-12-2026 (`tools/doi-tac-gia.mjs`): 0 node Person, 307 Article `author` = `#organization`. |
 | Thời tiết Đà Lạt | Mùa mưa tháng 5–10 (tháng 9 nhiều mưa nhất), khô tháng 12–3, lạnh rõ tối tháng 10–1. Nguồn đã dẫn trong bài sương mù. |
 
 ## 3. Quy tắc nội dung
@@ -155,8 +155,8 @@ lại sau khi sửa. URL Apps Script của sao đánh giá chỉ ở `tools/sao/
 **Sau khi push:** chờ HTML live đổi sang hash mới **rồi mới** gọi URL asset — gọi sớm là
 Cloudflare giữ bản cũ dưới khoá mới 30 ngày. Kiểm CI qua `curl api.github.com/repos/…/actions/runs`.
 
-**Khi Google tung core / spam update** (Search Status Dashboard, mục Ranking): từ ngày bắt đầu tới
-hết 7 ngày sau khi xong **không sửa hàng loạt, không đổi URL / title / H1 / cấu trúc trang đang chạy
+**Khi Google tung core / spam update** (Search Status Dashboard, mục Ranking): từ ngày bắt đầu (ngày Google
+báo "Released", **không phải ngày báo trước** — đợt báo trước ghi ở mảng `baoTruoc`) tới hết 7 ngày sau khi xong **không sửa hàng loạt, không đổi URL / title / H1 / cấu trúc trang đang chạy
 tốt** — sửa dữ kiện sai, lỗi chức năng, bài đã lên lịch vẫn làm. Ngày các đợt ở
 `tools/dot-cap-nhat-google.json`; đối chiếu trước / sau bằng `tools/doi-chieu-cap-nhat.mjs`; quy
 trình, quy ước tụt nhẹ / tụt mạnh, giả thuyết ghi trước: `tools/do-luong.md` mục 13. Tụt trùng lúc có
@@ -260,12 +260,25 @@ sửa hàng loạt.
   `doi-chieu-cap-nhat` (quy trình: `tools/do-luong.md` mục 13). Kỳ trước chưa sạch (site đổi 321/333
   URL trong 13-10 → 02-11): đọc nhóm trang không đổi nội dung (`/menu/`, `/menu-en/`…) và truy vấn tên
   quán trước — giữ `/menu/` không đổi suốt cửa sổ.
-- Việc 10-11 soạn sẵn, **chưa đẩy** (11-11 chỉ đẩy phần sửa dữ kiện: nguồn chết bài về đêm ×7, câu Jazz
-  bài Giáng sinh ×2). Patch + cách áp lại ở `.claude/cho-day/` (ngoài git): (1) form nhận 60 khách —
+- **December 2026 core update**: Google **báo trước** ngày 24-11 ("scheduled to be released in December 2026"),
+  soát dashboard 04-12 **chưa chạy** → ghi ở `baoTruoc` của `tools/dot-cap-nhat-google.json`, chưa mở cửa sổ giữ
+  yên. Issue #17 (25-11) "bắt đầu 2026-11-24" là workflow lấy nhầm ngày báo trước; 04-12 sửa
+  `theo-doi-dot-google.mjs` (bản cũ sẽ im lặng khi đợt chạy thật vì trùng tiêu đề issue). Chủ chọn **đẩy đợt
+  03-12 trước khi đợt tháng 12 chạy** (04-12), gộp `tools/them-about-cam-nang.mjs`: `Article.about` cho 19 bài cẩm
+  nang về một điểm tham quan (sameAs Wikidata / Wikipedia soát toạ độ từng mục, 43 link 200; bài Dinh Bảo Đại
+  `mentions` Person vua Bảo Đại — người được nhắc tới, không phải tác giả) + bỏ `about` trang chính sách / điều
+  khoản. Kỳ trước của đợt tháng 12 vì vậy chưa sạch (`tools/do-luong.md` mục 12, dòng 04-12).
+- **03-12-2026 đã áp cùng một đợt** (chủ bảo sau khi soi theo bài "Schema Person / Profile page"): (2) đổi cụm
+  từ `/duong-di/` + FAQ trang chủ, cả bốn script 11-11/12-11 dưới đây và việc 26-11 — chuỗi tach → dung → cache-bust
+  → csp-hash → kiểm → kiem-sitemap --sua: kiem-schema 0/0, audit-links 0, vai-tro-trang 0×5, kiem-do-luong 41/41
+  (sửa luôn ngày thử form ghi cứng 2026-12-01 → hôm nay + 7), mua-le 377, sitemap 356 URL, 11 trang × 1280/390px
+  không tràn, console 0. Ba mục dưới giữ để tra lại cách làm. Còn treo: (1) form 60 khách.
+- Việc 10-11 soạn sẵn (11-11 chỉ đẩy phần sửa dữ kiện: nguồn chết bài về đêm ×7, câu Jazz
+  bài Giáng sinh ×2). Patch + cách áp lại ở `.claude/cho-day/` (ngoài git): (1) form nhận 60 khách — **chưa đẩy**,
   đẩy **sau khi chủ kiểm `doPost` của Apps Script không chặn trên 50 khách** (hoặc gửi một đơn TEST 55
   khách ngay sau khi deploy); (2) cụm "quán nướng ở Xóm Lèo Đà Lạt" ở title/H1 `/duong-di/` ×6 và 2 câu
-  FAQ trang chủ ×6 — đổi cụm từ, để **sau D+7** (bản dịch đã có sẵn trong `tools/dich/kho/`).
-- Việc 11-11 soạn sẵn, **chưa áp**, chạy **sau D+7** cùng đợt với (2) ở trên (chủ đã chốt nội dung):
+  FAQ trang chủ ×6 — **đã áp 03-12** (kèm `twitter:title` `/duong-di/` và ngày "Cập nhật" trang chủ).
+- Việc 11-11 soạn sẵn, **đã áp 03-12**, chạy **sau D+7** cùng đợt với (2) ở trên (chủ đã chốt nội dung):
   `node tools/doi-tac-gia.mjs --write` (tác giả = chính quán, 98 trang VI/EN + bản lưu hang-doi, dòng
   tác giả 5 thứ tiếng tự suy từ kho) và `node tools/bo-tu-nhat.mjs --write` (bỏ chữ "nhất" quán tự khen:
   H1 + schema trang chủ VI/EN, 404, /about/ + /about-en/, câu kết bài giới thiệu quán; 7 đoạn dịch viết
@@ -276,12 +289,11 @@ sửa hàng loạt.
   +55/−0 dòng, kiem-schema 0/0, audit-links 0, csp-hash đồng bộ) → `tach` → `dung` → `cache-bust` →
   `csp-hash` → bộ kiểm → `kiem-sitemap --sua` (nâng lastmod ~300 URL vì dòng tác giả đổi — đúng, nên mới
   phải chờ). Thử cả ba script trên worktree 11-11: 326 file + 5 mp4, kiem-schema 0/0, audit-links 0,
-  vai-tro-trang 0×5, kiem-do-luong 41/41, 390/1280px không tràn, clip tên mới tải được. Áp xong thì bỏ câu
-  "trang đang chạy còn bút danh cũ" ở dòng Tác giả mục 2. Còn treo: /about/ "Năm trải nghiệm riêng ở
+  vai-tro-trang 0×5, kiem-do-luong 41/41, 390/1280px không tràn, clip tên mới tải được. Còn treo: /about/ "Năm trải nghiệm riêng ở
   Xóm Lèo" / EN "unique to Xom Leo" trong khi Trạm Dừng Chill sát vách cũng thấy tàu — chờ chủ.
 - ~~Việc 12-11: mô tả meta `/chon-quan-nuong-da-lat-en/` 208 → 152 ký tự~~ — gộp vào việc 26-11 dưới
   (đừng chạy `2026-11-12-meta-en-chon-quan-nuong.mjs` nữa).
-- Việc 26-11 soạn sẵn, **chưa áp**, chạy **từ 02-12**: nâng `/chon-quan-nuong-da-lat/` (+ `-en/`) cho cụm
+- Việc 26-11 soạn sẵn, **đã áp 03-12**, chạy **từ 02-12**: nâng `/chon-quan-nuong-da-lat/` (+ `-en/`) cho cụm
   "quán nướng ngon Đà Lạt" (480/tháng) / "quán nướng ngon ở Đà Lạt" (260) / "tiệm nướng ngon Đà Lạt" (110) —
   chủ chọn nâng bài cũ thay vì mở URL mới (một ý định một URL; trang 1 toàn listicle). Title / H1 / mô tả
   thêm "ngon", mục mới `#the-nao-la-ngon` (thịt, than, nước chấm, ảnh khách chụp), 1 FAQ mới, dữ kiện bếp

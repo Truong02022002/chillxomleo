@@ -215,7 +215,10 @@ async function thuGuiForm(gia, giuVanTay = false) {
     return 'ok';
   })()`);
 }
-const GIA_HOP_LE = { book_name: 'Nguyen Van Kiem Thu', book_phone: '0912345678', book_guests: '4', book_note: '', book_date: '2026-12-01', book_time: '19:30', book_occasion: 'Sinh nhật' };
+// Ngay den: hom nay + 7 ngay theo gio may (trinh duyet thu dung cung gio may). Truoc 03-12-2026 ghi cung
+// '2026-12-01' -> qua ngay do form chan "ngay da qua", 10 phep thu form hong ca loat.
+const NGAY_THU = (() => { const d = new Date(Date.now() + 7 * 864e5); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+const GIA_HOP_LE = { book_name: 'Nguyen Van Kiem Thu', book_phone: '0912345678', book_guests: '4', book_note: '', book_date: NGAY_THU, book_time: '19:30', book_occasion: 'Sinh nhật' };
 
 console.log('=== TRANG CHU (/) ===');
 await moTrang('/');

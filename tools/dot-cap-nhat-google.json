@@ -4,7 +4,8 @@
     "Ngay ghi theo gio US/Pacific nhu dashboard va nhu Search Console (GSC chia ngay theo gio Pacific). Vi du: November 2026 core update bat dau 10:06 ngay 10-11 gio Pacific = 01:06 ngay 11-11 gio Viet Nam -> ghi 2026-11-10.",
     "Dot dang chay: 'xong' = null. Khi trang su co bao 'The rollout was complete as of ...' thi dien ngay do vao 'xong' — cong cu tu chan danh gia som truoc khi co ngay nay.",
     "Chi them dot co trang su co rieng tren dashboard (doc ngay bat dau + ngay xong tren chinh trang do). Khong them tin don, khong them 'bien dong chua xac nhan' doc tren mang xa hoi.",
-    "Dot truoc 05-2026 chua ghi vi nam ngoai moi export GSC dang co (som nhat 25-04-2026). Danh sach day du: https://status.search.google.com/summary"
+    "Dot truoc 05-2026 chua ghi vi nam ngoai moi export GSC dang co (som nhat 25-04-2026). Danh sach day du: https://status.search.google.com/summary",
+    "Dot Google moi BAO TRUOC (chua co ban cap nhat 'Released ...') ghi vao mang 'baoTruoc' {key, ten, loai, thongBao, nguon, ghiChu}, KHONG vao 'dot' (cong cu doi chieu can batDau that). Cua so giu yen site tinh tu ngay Released. Khi dot chay: them vao 'dot' voi batDau = ngay Released (gio Pacific), giu dong baoTruoc de lam vet; tools/theo-doi-dot-google.mjs tu nhan ra va mo issue 'Dot moi' (soat 04-12-2026)."
   ],
   "dot": [
     {
@@ -48,6 +49,16 @@
       "batDau": "2026-05-21",
       "xong": "2026-06-02",
       "nguon": "https://status.search.google.com/incidents/wdAXJk6LRRihEjpzEeWE"
+    }
+  ],
+  "baoTruoc": [
+    {
+      "key": "2026-12-core",
+      "ten": "December 2026 core update",
+      "loai": "core",
+      "thongBao": "2026-11-24",
+      "nguon": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
+      "ghiChu": "24-11 07:03 PST: 'Preannounced the December 2026 core update, which focuses on multiple improvements to how our systems understand and rank relevant content (including for longer and more complex questions), as well as improving personalized results ... This update is scheduled to be released in December 2026.' Soat dashboard 04-12-2026: chua co ban cap nhat Released -> chua mo cua so giu yen. Issue #17 (25-11) ghi 'bat dau 2026-11-24' la nham ngay bao truoc."
     }
   ]
 }
