@@ -14,6 +14,13 @@
  *      ma trang dich la trang HANH DONG (A) -> trang co the dung dau nhung khong tra loi cau nguoi ta hoi.
  *   4. Cum khai 'cta' ma <main> cua trang dich khong co link tuong ung (dat-ban / goi / chi-duong / menu).
  *   5. Hai trang co tieu de / H1 trung >= 5 chu lien tiep (bo ten quan, nam) — dau hieu hai URL cung mot y dinh.
+ * 04-12-2026 (bai "Primary Keyword / Search Intent / Entity": xac lap roi moi toi uu) — doc muc "trang" cua
+ * cum-chu-de.json (ho so tung URL: tuKhoa, nguon, thucThe):
+ *   6. URL trong sitemap chua co ho so (tru 'trangKhongCum'), hoac ho so cho URL khong con trong sitemap.
+ *   7. Tu khoa chinh khong nam tron trong title, cung khong nam tron trong H1 (so tung chu, bo dau); hai URL trung
+ *      tu khoa chinh (tu canh tranh nhau).
+ *   8. Thuc the khai trong ho so khong co trong about / mainEntity / mentions cua node chinh (Article / WebPage)
+ *      trong JSON-LD trang VI.
  *
  * Chay:  node tools/vai-tro-trang.mjs            (in bao cao, luon thoat 0 — day la cong cu doc, khong chan CI)
  *        node tools/vai-tro-trang.mjs --json     (in JSON)
@@ -53,8 +60,33 @@ export function docTrang(url, root = ROOT) {
     // Chi lay the <h1 that (co thuoc tinh hoac dong ngay) — tranh chu "<h1>" trong ghi chu CSS/HTML
     h1: boThe((h.match(/<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/) || [])[1] || ''),
     main: i >= 0 && j > i ? h.slice(i, j) : h,
+    thucThe: thucTheLd(h),
   };
 }
+
+// Thuc the cua node chinh trong JSON-LD (Article / BlogPosting, khong co thi WebPage / AboutPage / CollectionPage):
+// ten + alternateName (bo dau) va @id rut gon ("#restaurant") trong about / mainEntity / mentions.
+// Khong lay mainEntity cua FAQPage (la cac Question).
+export function thucTheLd(h) {
+  const nut = [];
+  const duyet = (x) => { if (Array.isArray(x)) return x.forEach(duyet); if (x && typeof x === 'object') { if (x['@type']) nut.push(x); if (x['@graph']) duyet(x['@graph']); } };
+  for (const m of h.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { try { duyet(JSON.parse(m[1])); } catch { /* kiem-schema bao */ } }
+  const loai = (n) => [].concat(n['@type']).join('/');
+  const chinh = nut.find((n) => /Article|BlogPosting/.test(loai(n))) || nut.find((n) => /^(WebPage|AboutPage|CollectionPage|ContactPage)$/.test(loai(n)));
+  const ds = new Set();
+  if (!chinh) return ds;
+  for (const k of ['about', 'mainEntity', 'mentions']) {
+    for (const v of [].concat(chinh[k] || [])) {
+      if (!v || typeof v !== 'object') continue;
+      if (v['@id']) ds.add(String(v['@id']).replace(/^https:\/\/xomleo\.vn\//, ''));
+      for (const t of [].concat(v.name || [], v.alternateName || [])) ds.add(boDau(String(t)));
+    }
+  }
+  return ds;
+}
+// Chu cua mot cau (bo dau, tach theo ky tu khong phai chu / so): "Check-in Noel Đà Lạt" -> [check, in, noel, da, lat]
+const chuCua = (s) => boDau(s).split(/[^a-z0-9]+/).filter(Boolean);
+export const namTron = (tuKhoa, cau) => { const c = new Set(chuCua(cau)); return chuCua(tuKhoa).every((w) => c.has(w)); };
 
 // ---------- Chong lan tieu de ----------
 // Bo ten quan + nam + dau cau: "Quán Nướng View Đẹp Đà Lạt 2026 | Xóm Lèo BBQ" -> [quan, nuong, view, dep, da, lat, bbq]
@@ -124,7 +156,28 @@ export function kiemVaiTro(root = ROOT) {
   for (let i = 0; i < ds.length; i++) {
     for (const k of timChongLan([ds[i].title, ds[i].h1], ds.slice(i + 1))) chongLan.push({ a: ds[i].url, b: k.url, chung: k.chung });
   }
-  return { soTrang: ds.length, soCum: quyTac.cum.length, khongCum, dichMat, lechBac, thieuCta, chongLan };
+  // 6–8: ho so tung URL (muc "trang")
+  const hoSo = Object.fromEntries(Object.entries(quyTac.trang || {}).filter(([k]) => !k.startsWith('_')));
+  const thieuHoSo = [
+    ...ds.filter((t) => !boQua[t.url] && !hoSo[t.url]).map((t) => ({ url: t.url, ly: 'chua co ho so' })),
+    ...Object.keys(hoSo).filter((u) => !theoUrl.has(u)).map((u) => ({ url: u, ly: 'ho so cho URL khong co trong sitemap' })),
+  ];
+  const tuKhoaLech = [], thucTheLech = [], daGap = new Map();
+  for (const [u, hs] of Object.entries(hoSo)) {
+    const t = theoUrl.get(u);
+    if (!t) continue;
+    const k = boDau(hs.tuKhoa || '');
+    if (!k) tuKhoaLech.push({ url: u, ly: 'chua khai tuKhoa' });
+    else {
+      if (daGap.has(k)) tuKhoaLech.push({ url: u, ly: `trung tu khoa "${hs.tuKhoa}" voi ${daGap.get(k)}` });
+      daGap.set(k, u);
+      if (!namTron(hs.tuKhoa, t.title) && !namTron(hs.tuKhoa, t.h1)) tuKhoaLech.push({ url: u, ly: `"${hs.tuKhoa}" (${hs.nguon}) khong nam tron trong title "${t.title}" hay H1 "${t.h1}"` });
+    }
+    const thieu = (hs.thucThe || []).filter((e) => !t.thucThe.has(e.startsWith('#') ? e : boDau(e)));
+    if (!(hs.thucThe || []).length) thucTheLech.push({ url: u, ly: 'chua khai thucThe' });
+    else if (thieu.length) thucTheLech.push({ url: u, ly: `JSON-LD chua co: ${thieu.join(', ')}` });
+  }
+  return { soTrang: ds.length, soCum: quyTac.cum.length, khongCum, dichMat, lechBac, thieuCta, chongLan, thieuHoSo, tuKhoaLech, thucTheLech };
 }
 
 // ---------- Chay tu dong lenh ----------
@@ -138,4 +191,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   muc('3. Bac y dinh cua nguoi tim lech bac trang dich', kq.lechBac, (x) => `${x.key}: nguoi tim ${TEN_BAC[x.bacYDinh]} — trang ${x.dich} la ${TEN_BAC[x.bacTrang]}`);
   muc('4. Trang dich thieu CTA da khai trong <main>', kq.thieuCta, (x) => `${x.key} -> ${x.dich}: thieu ${x.thieu.map((k) => TEN_CTA[k]).join(', ')}`);
   muc(`5. Hai trang trung >= ${NGUONG_CHONG} chu lien tiep trong title/H1`, kq.chongLan, (x) => `${x.a}  ~  ${x.b}  : "${x.chung}"`);
+  muc('6. Ho so URL (muc "trang" cua cum-chu-de.json) thieu / thua', kq.thieuHoSo, (x) => `${x.url}: ${x.ly}`);
+  muc('7. Tu khoa chinh khong nam trong title / H1, hoac hai URL trung tu khoa chinh', kq.tuKhoaLech, (x) => `${x.url}: ${x.ly}`);
+  muc('8. Thuc the khai trong ho so lech JSON-LD (about / mainEntity / mentions)', kq.thucTheLech, (x) => `${x.url}: ${x.ly}`);
 }

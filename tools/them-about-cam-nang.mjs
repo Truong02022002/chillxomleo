@@ -11,6 +11,13 @@
 // Trang EN: name tieng Anh nhu trong bai EN + alternateName tieng Viet (trang EN khong qua tools/dich).
 // Khong doi chu hien thi -> khong nang dateModified.
 //
+// 04-12-2026 (lan 2, soi theo bai "Primary Keyword / Search Intent / Entity": moi URL phai xac lap thuc the):
+// them 24 bai chu de con thieu about — bai ve Da Lat noi chung -> about Da Lat (Q25281); bai mua le -> about
+// le / su kien + Da Lat; bai dich vu (cum loai dich-vu, than bai tu khai quan 12–31 lan) -> about Da Lat +
+// mentions #restaurant (tham chieu @id). Le / su kien khai @type Thing + sameAs, KHONG dung Festival / Event:
+// Google doc Event long ben trong va doi startDate / location (quan khong to chuc cac su kien do).
+// Thuc the tung URL khai o tools/cum-chu-de.json muc "trang"; tools/vai-tro-trang.mjs muc 8 kiem khop.
+//
 // Chay:  node tools/them-about-cam-nang.mjs              chi kiem
 //        node tools/them-about-cam-nang.mjs --write      ghi trang VI/EN
 //        node tools/dich/tach.mjs && node tools/them-about-cam-nang.mjs --kho    ghi ban dich ten vao kho
@@ -49,11 +56,20 @@ const DICH = {
   'Quảng trường Lâm Viên': ['林园广场', '럼비엔 광장', 'ラムヴィエン広場', 'Площадь Ламвьен', 'จัตุรัสเลิมเวียน'],
   'Thiền viện Trúc Lâm': ['竹林禅院', '쭉럼 선원', 'チュックラム禅院', 'Дзен-монастырь Чуклам', 'วัดเซนจุ๊กเลิม'],
   'Wonderland Đà Lạt': ['大叻 Wonderland', 'Wonderland 달랏', 'Wonderland ダラット', 'Wonderland в Далате', 'Wonderland ดาลัด'],
+  // 04-12 lan 2: bang thuat ngu muc 7 (Da Lat, cho dem, Tet) + chu da dung trong ban dich bai thang 12 (Festival Hoa)
+  'Đà Lạt': ['大叻', '달랏', 'ダラット', 'Далат', 'ดาลัด'],
+  'Chợ đêm Đà Lạt': ['大叻夜市', '달랏 야시장', 'ダラット・ナイトマーケット', 'Ночной рынок Далата', 'ตลาดกลางคืนดาลัด'],
+  'Festival Hoa Đà Lạt': ['大叻花卉节', '달랏 꽃 축제', 'ダラット花祭り', 'Фестиваль цветов Далата', 'เทศกาลดอกไม้ดาลัด'],
+  'Giáng sinh': ['圣诞节', '크리스마스', 'クリスマス', 'Рождество', 'คริสต์มาส'],
+  'Giao thừa': ['跨年夜', '새해 전야', '大晦日', 'Канун Нового года', 'คืนส่งท้ายปีเก่า'],
+  'Tết Nguyên đán': ['春节', '베트남 설(뗏)', 'テト（旧正月）', 'Тэт (Лунный Новый год)', 'เทศกาลเต๊ด (ตรุษญวน)'],
 };
 const MA = ['zh', 'ko', 'ja', 'ru', 'th'];
 
 // Mot the (thuc the duoc noi toi). sameAs rong = Wikidata khong co muc dung dia diem do.
 const the = (loai, vi, en, sameAs = [], them = {}) => ({ loai, vi, en, sameAs, them });
+// Tham chieu tran toi node Restaurant (node day du o trang chu + /duong-di/) — khong co chu nao can dich
+const QUAN = { id: 'https://xomleo.vn/#restaurant', vi: '#restaurant', sameAs: [] };
 const BAI = {
   'chua-linh-phuoc-toa-do-tam-linh-doc-dao': { about: [the('BuddhistTemple', 'Chùa Linh Phước', 'Linh Phuoc Pagoda', [WD('Q10748461'), VIWIKI('Chùa Linh Phước'), ENWIKI('Linh Phước Temple')])] },
   'cong-troi-bali-da-lat-diem-goc-song-ao-dep-tua-bali': { about: [the('TouristAttraction', 'Cổng Trời Bali', 'Heaven’s Gate Bali')] },
@@ -80,7 +96,33 @@ const BAI = {
   'quang-truong-lam-vien-bieu-tuong-doc-dao-giua-da-lat': { about: [the('TouristAttraction', 'Quảng trường Lâm Viên', 'Lam Vien Square', [WD('Q56072444'), VIWIKI('Quảng trường Lâm Viên'), ENWIKI('Lam Vien Square')])] },
   'thien-vien-truc-lam': { about: [the('BuddhistTemple', 'Thiền viện Trúc Lâm', 'Truc Lam Zen Monastery', [WD('Q7847137'), VIWIKI('Thiền viện Trúc Lâm Đà Lạt'), ENWIKI('Trúc Lâm Monastery of Da Lat')])] },
   'wonderland-da-lat-dia-diem-vui-choi-song-ao-hot-nhat': { about: [the('TouristAttraction', 'Wonderland Đà Lạt', 'Wonderland Da Lat')] },
+  ...BAI_CHU_DE(),
 };
+
+// 04-12 lan 2 — thuc the chu de (Wikidata soat 04-12: Q25281 toa do 11.94,108.44; Q16976122 P31 festival;
+// Q19809 Christmas; Q11269 New Year's Eve 31/12; Q912988 Tet). "Cho dem Da Lat" khong co muc rieng (Q10748819 la
+// toa nha Cho Da Lat) -> chi khai ten.
+function BAI_CHU_DE() {
+  const DL = the('City', 'Đà Lạt', 'Da Lat', [WD('Q25281'), VIWIKI('Đà Lạt'), ENWIKI('Da Lat')]);
+  const GS = the('Thing', 'Giáng sinh', 'Christmas', [WD('Q19809'), VIWIKI('Lễ Giáng sinh'), ENWIKI('Christmas')]);
+  const FH = the('Thing', 'Festival Hoa Đà Lạt', 'Da Lat Flower Festival', [WD('Q16976122'), VIWIKI('Festival Hoa Đà Lạt'), ENWIKI('Dalat Flower Festival')]);
+  const GT = the('Thing', 'Giao thừa', 'New Year’s Eve', [WD('Q11269'), VIWIKI('Giao thừa'), ENWIKI('New Year\'s Eve')]);
+  const TET = the('Thing', 'Tết Nguyên đán', 'Tết', [WD('Q912988'), VIWIKI('Tết Nguyên Đán'), ENWIKI('Tết')]);
+  const CHO_DEM = the('TouristAttraction', 'Chợ đêm Đà Lạt', 'Da Lat Night Market');
+  const o = {};
+  for (const s of ['kham-pha-da-lat-2-ngay-1-dem', 'cam-nang-du-lich-da-lat', 'da-lat-choi-o-dau-kham-pha-10-diem-den-hap-dan-nhat',
+    'da-lat-ve-dem-top-nhung-noi-phai-den', 'goi-y-homestay-da-lat-cho-chuyen-di-3-ngay-2-dem', 'kham-pha-da-lat-thanh-pho-suong-mu',
+    'mon-ngon-da-lat', 'quan-ca-phe-dep-o-da-lat', 'thang-3-da-lat-co-gi', 'top-11-dia-diem-chill-o-da-lat-de-thu-gian',
+    'top-30-dia-diem-an-sang-o-da-lat', 'top-5-canh-dong-hoa-cam-tu-cau-da-lat']) o[s] = { about: [DL] };
+  o['kham-pha-cho-dem-da-lat'] = { about: [CHO_DEM] };
+  o['da-lat-thang-12-giang-sinh'] = { about: [DL, GS, FH] };
+  o['noel-da-lat'] = { about: [GS, DL] };
+  o['countdown-da-lat'] = { about: [GT, DL] };
+  o['quan-an-da-lat-mo-cua-tet'] = { about: [TET, DL], mentions: [QUAN] };
+  for (const s of ['quan-nuong-da-lat-tiem-nuong-va-chill-xom-leo', 'dat-tiec-sinh-nhat-o-da-lat', 'quan-nuong-da-lat-cho-nhom-dong',
+    'thuc-don-nhau-da-lat', 'chi-phi-an-uong-o-da-lat', 'chon-quan-nuong-da-lat', 'dat-ban-truoc-o-da-lat-co-can-khong']) o[s] = { about: [DL], mentions: [QUAN] };
+  return o;
+}
 
 // Trang chinh sach / dieu khoan: bo WebPage.about -> #restaurant
 const BO_ABOUT = ['chinh-sach-bao-mat', 'dieu-khoan-su-dung', 'en/privacy-policy', 'en/terms-of-use'];
@@ -90,6 +132,7 @@ const bao = (s) => { console.log(`  ! ${s}`); loi++; };
 const conCho = (v) => typeof v === 'string';
 
 function nut(t, en) {
+  if (t.id) return { '@id': t.id };
   const o = { '@type': t.loai, name: en ? t.en : t.vi };
   if (en && t.en !== t.vi) o.alternateName = t.vi;
   Object.assign(o, t.them);
@@ -97,7 +140,8 @@ function nut(t, en) {
   return o;
 }
 const giaTri = (ds, en) => (ds.length === 1 ? nut(ds[0], en) : ds.map((t) => nut(t, en)));
-const khoiJson = (khoa, v, eol) => `  "${khoa}": ${JSON.stringify(v, null, 2).split('\n').map((l, i) => (i ? '  ' + l : l)).join(eol)},${eol}`;
+// ind = thut le cap ngoai cung cua khoi (trang cu 2 dau cach, bai sinh bang tao-bai-nhap 1 dau cach)
+const khoiJson = (khoa, v, eol, ind = '  ') => `${ind}"${khoa}": ${JSON.stringify(v, null, ind.length).split('\n').map((l, i) => (i ? ind + l : l)).join(eol)},${eol}`;
 const RE_LD = /(<script[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g;
 
 function themVaoTrang(file, muc, en) {
@@ -111,11 +155,13 @@ function themVaoTrang(file, muc, en) {
     if (j['@type'] !== 'Article') return all;
     gap++;
     if (j.about || j.mentions) { daCo++; return all; }
-    const moc = `${eol}  "author": {`;
+    const ind = (body.match(/\n( +)"@type":/) || [])[1];
+    if (!ind) { bao(`${file}: khong do duoc thut le khoi Article`); return all; }
+    const moc = `${eol}${ind}"author": {`;
     if (body.split(moc).length !== 2) { bao(`${file}: khong thay dung mot "author" cap ngoai cung`); return all; }
-    let chen = khoiJson('about', giaTri(muc.about, en), eol);
-    if (muc.mentions) chen += khoiJson('mentions', giaTri(muc.mentions, en), eol);
-    const body2 = body.replace(moc, `${eol}${chen}  "author": {`);
+    let chen = khoiJson('about', giaTri(muc.about, en), eol, ind);
+    if (muc.mentions) chen += khoiJson('mentions', giaTri(muc.mentions, en), eol, ind);
+    const body2 = body.replace(moc, `${eol}${chen}${ind}"author": {`);
     let j2; try { j2 = JSON.parse(body2); } catch (e) { bao(`${file}: JSON hong sau khi chen: ${e.message}`); return all; }
     if (JSON.stringify(j2.about) !== JSON.stringify(giaTri(muc.about, en)) || !j2.author) { bao(`${file}: kiem lai about lech`); return all; }
     return mo + body2 + dong;
@@ -144,6 +190,7 @@ function boAbout(file) {
 // Kiem du lieu: khong con mau cho, ten VI nao cung co ban dich
 for (const [slug, muc] of Object.entries(BAI)) {
   for (const t of [...muc.about, ...(muc.mentions || [])]) {
+    if (t.id) continue; // tham chieu @id, khong co ten can dich
     if (conCho(t.sameAs)) bao(`${slug}: ${t.vi} chua dien sameAs (${t.sameAs})`);
     if (!DICH[t.vi]) bao(`${slug}: ${t.vi} chua co ban dich ten trong DICH`);
   }
@@ -151,7 +198,7 @@ for (const [slug, muc] of Object.entries(BAI)) {
 
 if (KHO) {
   const { doan } = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/dich/nguon.json'), 'utf8'));
-  const ten = new Set(Object.values(BAI).flatMap((m) => [...m.about, ...(m.mentions || [])]).map((t) => t.vi));
+  const ten = new Set(Object.values(BAI).flatMap((m) => [...m.about, ...(m.mentions || [])]).filter((t) => !t.id).map((t) => t.vi));
   for (const [k, ma] of MA.entries()) {
     const f = path.join(ROOT, 'tools/dich/kho', `${ma}.json`);
     const kho = JSON.parse(fs.readFileSync(f, 'utf8'));

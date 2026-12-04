@@ -13,7 +13,8 @@
     "  'nguoi' (ai tim), 'canBiet' (cau hoi / noi lo truoc khi quyet), 'bangChung' (trang dich phai cho thay gi), 'cta' (hanh dong ke tiep: dat-ban | goi | chi-duong | menu — vai-tro-trang.mjs kiem link that trong <main> trang dich), 'kpi' (do bang gi).",
     "  Cum tham-quan dung chung 'macDinh.tham-quan' (khong co bac / CTA dat ban rieng).",
     "  'nguoi' la GIA THUYET: kiem bang generate_lead (guests, occasion) theo trang vao trong GA4 — sai thi sua o day, dung giu cho dep.",
-    "Mot y dinh = mot URL: nhieu cum co the cung tro mot trang (bien the, dong nghia), nhung mot trang moi phai co cum rieng hoac khai ly do trong 'trangKhongCum'."
+    "Mot y dinh = mot URL: nhieu cum co the cung tro mot trang (bien the, dong nghia), nhung mot trang moi phai co cum rieng hoac khai ly do trong 'trangKhongCum'.",
+    "04-12-2026 — muc \"trang\": ho so tung URL (tu khoa chinh, nguon, thuc the) — xem trang._ghi_chu; tools/vai-tro-trang.mjs muc 6–8 kiem."
   ],
   "thuongHieu": "x[oô]m\\.? ?l[eè]o|xomleo|som leo|xom\\.leo",
   "cum": [
@@ -619,7 +620,7 @@
       "ten": "Đà Lạt chơi gì / điểm tham quan khác (Cầu Đất, đồi chè, check-in…)",
       "loai": "tham-quan",
       "dich": "/da-lat-choi-o-dau-kham-pha-10-diem-den-hap-dan-nhat/",
-      "mau": "co gi choi|cau dat|doi che|lac hu|thon 330|an son|doc thi|check in|dia diem|du lich|tham quan|choi gi|di dau|travel|things to do|hot tourist|thanh pho ngan hoa|nghieng nghieng|photo ?booth|tourist"
+      "mau": "choi o dau|co gi choi|cau dat|doi che|lac hu|thon 330|an son|doc thi|check in|dia diem|du lich|tham quan|choi gi|di dau|travel|things to do|hot tourist|thanh pho ngan hoa|nghieng nghieng|photo ?booth|tourist"
     },
     {
       "key": "luu-tru",
@@ -678,5 +679,377 @@
     "/blog/": "Trang tổng (hub) — nhu cầu \"blog/cẩm nang\" đi vào cụm cam-nang",
     "/chinh-sach-bao-mat/": "Pháp lý",
     "/dieu-khoan-su-dung/": "Pháp lý"
+  },
+  "trang": {
+    "_ghi_chu": [
+      "Ho so tung URL tieng Viet (04-12-2026, theo bai \"Primary Keyword / Search Intent / Entity\"): truoc khi toi uu mot URL phai biet no canh tranh tu khoa nao, dap y dinh nao, cung co thuc the nao. Y dinh = bac DLN (data-dln + \"bac\" cua cum). Ban EN / 5 ban dich di theo ban VI.",
+      "tuKhoa: MOT cum tu chinh URL can canh tranh (viet nhu nguoi go, co dau). Mot tu khoa = mot URL — tools/vai-tro-trang.mjs muc 7 bao khi hai URL trung tu khoa, hoac tu khoa khong nam tron trong title hay H1 (so tung chu, bo dau).",
+      "nguon: chu-chot = chu site chon (ke-hoach-26-bai.json / ghiChu cum, kem so Google Ads); ads = so Google Ads ghi trong ghiChu cum hoac ke-hoach; gsc = truy van nhieu hien thi nhat DUNG Y DINH trong cac cum tro ve URL, export GSC 18/6–17/9/2026 (bo truy van lac de: ten homestay khac, cau tieng Anh tren trang VI) — so lieu GSC KHONG ghi vao day vi repo cong khai; gia-thuyet = chua co so (trang moi sau thang 9 hoac cum khong co truy van): cum tu dau H1. Gia thuyet thi kiem lai khi co export GSC / Ads moi, sai thi sua o day.",
+      "thucThe: thuc the URL xay dung — ten (VI) hoac @id (\"#restaurant\", \"#menu\") phai co trong about / mainEntity / mentions cua node chinh (Article hoac WebPage) trong JSON-LD trang VI; muc 8 vai-tro-trang kiem. Ten + sameAs Wikidata khai o tools/them-about-cam-nang.mjs, #restaurant o tools/them-about-quan.mjs."
+    ],
+    "/": {
+      "tuKhoa": "tiệm nướng xóm lèo",
+      "nguon": "gsc",
+      "thucThe": [
+        "#restaurant"
+      ]
+    },
+    "/about/": {
+      "tuKhoa": "hình ảnh tiệm nướng xóm lèo",
+      "nguon": "gsc",
+      "thucThe": [
+        "#restaurant"
+      ]
+    },
+    "/menu/": {
+      "tuKhoa": "thực đơn xóm lèo",
+      "nguon": "gsc",
+      "thucThe": [
+        "#menu"
+      ]
+    },
+    "/duong-di/": {
+      "tuKhoa": "địa chỉ xóm lèo đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "#restaurant"
+      ]
+    },
+    "/chon-quan-nuong-da-lat/": {
+      "tuKhoa": "quán nướng ngon đà lạt",
+      "nguon": "chu-chot",
+      "thucThe": [
+        "Đà Lạt",
+        "#restaurant"
+      ]
+    },
+    "/quan-nuong-da-lat-view-xe-lua/": {
+      "tuKhoa": "quán nướng đà lạt view xe lửa",
+      "nguon": "gsc",
+      "thucThe": [
+        "#restaurant"
+      ]
+    },
+    "/tiem-nuong-da-lat-duoc-yeu-thich/": {
+      "tuKhoa": "món nướng xóm lèo",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "#restaurant"
+      ]
+    },
+    "/check-in-noel-da-lat-xom-leo/": {
+      "tuKhoa": "check in noel đà lạt",
+      "nguon": "chu-chot",
+      "thucThe": [
+        "#restaurant"
+      ]
+    },
+    "/noel-da-lat/": {
+      "tuKhoa": "noel đà lạt",
+      "nguon": "ads",
+      "thucThe": [
+        "Giáng sinh",
+        "Đà Lạt"
+      ]
+    },
+    "/countdown-da-lat/": {
+      "tuKhoa": "countdown đà lạt",
+      "nguon": "ads",
+      "thucThe": [
+        "Giao thừa",
+        "Đà Lạt"
+      ]
+    },
+    "/da-lat-thang-12-giang-sinh/": {
+      "tuKhoa": "đà lạt tháng 12",
+      "nguon": "ads",
+      "thucThe": [
+        "Đà Lạt",
+        "Giáng sinh",
+        "Festival Hoa Đà Lạt"
+      ]
+    },
+    "/dat-ban-truoc-o-da-lat-co-can-khong/": {
+      "tuKhoa": "đặt bàn trước đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt",
+        "#restaurant"
+      ]
+    },
+    "/dat-tiec-sinh-nhat-o-da-lat/": {
+      "tuKhoa": "đặt tiệc sinh nhật đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt",
+        "#restaurant"
+      ]
+    },
+    "/quan-nuong-da-lat-cho-nhom-dong/": {
+      "tuKhoa": "quán nướng đà lạt nhóm đông",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt",
+        "#restaurant"
+      ]
+    },
+    "/thuc-don-nhau-da-lat/": {
+      "tuKhoa": "thực đơn nhậu đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt",
+        "#restaurant"
+      ]
+    },
+    "/chi-phi-an-uong-o-da-lat/": {
+      "tuKhoa": "chi phí ăn uống đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt",
+        "#restaurant"
+      ]
+    },
+    "/quan-an-da-lat-mo-cua-tet/": {
+      "tuKhoa": "quán ăn đà lạt mở cửa tết",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Tết Nguyên đán",
+        "Đà Lạt",
+        "#restaurant"
+      ]
+    },
+    "/quan-nuong-da-lat-tiem-nuong-va-chill-xom-leo/": {
+      "tuKhoa": "lịch trình đà lạt 1 ngày",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt",
+        "#restaurant"
+      ]
+    },
+    "/kham-pha-da-lat-2-ngay-1-dem/": {
+      "tuKhoa": "đà lạt 2 ngày 1 đêm",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt"
+      ]
+    },
+    "/cam-nang-du-lich-da-lat/": {
+      "tuKhoa": "cẩm nang du lịch đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt"
+      ]
+    },
+    "/da-lat-choi-o-dau-kham-pha-10-diem-den-hap-dan-nhat/": {
+      "tuKhoa": "đà lạt chơi ở đâu",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt"
+      ]
+    },
+    "/da-lat-ve-dem-top-nhung-noi-phai-den/": {
+      "tuKhoa": "đà lạt về đêm",
+      "nguon": "gsc",
+      "thucThe": [
+        "Đà Lạt"
+      ]
+    },
+    "/goi-y-homestay-da-lat-cho-chuyen-di-3-ngay-2-dem/": {
+      "tuKhoa": "homestay đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt"
+      ]
+    },
+    "/kham-pha-cho-dem-da-lat/": {
+      "tuKhoa": "chợ đêm đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Chợ đêm Đà Lạt"
+      ]
+    },
+    "/kham-pha-da-lat-thanh-pho-suong-mu/": {
+      "tuKhoa": "sương mù đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt"
+      ]
+    },
+    "/mon-ngon-da-lat/": {
+      "tuKhoa": "món ngon đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Đà Lạt"
+      ]
+    },
+    "/quan-ca-phe-dep-o-da-lat/": {
+      "tuKhoa": "quán cà phê đẹp đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Đà Lạt"
+      ]
+    },
+    "/thang-3-da-lat-co-gi/": {
+      "tuKhoa": "đà lạt tháng 3",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt"
+      ]
+    },
+    "/top-11-dia-diem-chill-o-da-lat-de-thu-gian/": {
+      "tuKhoa": "đà lạt chill",
+      "nguon": "gsc",
+      "thucThe": [
+        "Đà Lạt"
+      ]
+    },
+    "/top-30-dia-diem-an-sang-o-da-lat/": {
+      "tuKhoa": "ăn sáng đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Đà Lạt"
+      ]
+    },
+    "/top-5-canh-dong-hoa-cam-tu-cau-da-lat/": {
+      "tuKhoa": "cánh đồng hoa cẩm tú cầu đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Đà Lạt"
+      ]
+    },
+    "/chua-linh-phuoc-toa-do-tam-linh-doc-dao/": {
+      "tuKhoa": "chùa linh phước",
+      "nguon": "gsc",
+      "thucThe": [
+        "Chùa Linh Phước"
+      ]
+    },
+    "/cong-troi-bali-da-lat-diem-goc-song-ao-dep-tua-bali/": {
+      "tuKhoa": "cổng trời bali đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Cổng Trời Bali"
+      ]
+    },
+    "/dalat-fairytale-land-bo-tui-kinh-nghiem-vui-choi/": {
+      "tuKhoa": "dalat fairytale land",
+      "nguon": "gsc",
+      "thucThe": [
+        "Dalat Fairytale Land"
+      ]
+    },
+    "/deo-prenn-da-lat-cung-duong-quyen-ru/": {
+      "tuKhoa": "đèo prenn đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Đèo Prenn"
+      ]
+    },
+    "/dinh-bao-dai-da-lat-di-tich-kien-truc-dac-sac/": {
+      "tuKhoa": "dinh bảo đại đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Dinh I",
+        "Dinh III"
+      ]
+    },
+    "/dinh-langbiang/": {
+      "tuKhoa": "đỉnh langbiang",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Núi Langbiang"
+      ]
+    },
+    "/doi-robin-ngam-toan-canh-da-lat-mong-mo-tu-tren-cao/": {
+      "tuKhoa": "đồi robin đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đồi Robin"
+      ]
+    },
+    "/duong-ham-dieu-khac-tuyet-tac-kien-truc/": {
+      "tuKhoa": "đường hầm điêu khắc đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Đường hầm điêu khắc"
+      ]
+    },
+    "/ga-xe-lua-da-lat-goc-song-ao-co-kinh-bac-nhat-da-lat/": {
+      "tuKhoa": "ga xe lửa đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Ga Đà Lạt"
+      ]
+    },
+    "/kham-pha-cao-dang-su-pham-da-lat-kien-truc-co/": {
+      "tuKhoa": "cao đẳng sư phạm đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Cao đẳng Sư phạm Đà Lạt"
+      ]
+    },
+    "/kham-pha-ho-than-tho-da-lat-canh-dep-va-trai-nghiem/": {
+      "tuKhoa": "hồ than thở đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Hồ Than Thở"
+      ]
+    },
+    "/kham-pha-ho-tuyen-lam/": {
+      "tuKhoa": "hồ tuyền lâm đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Hồ Tuyền Lâm"
+      ]
+    },
+    "/kham-pha-ho-xuan-huong-da-lat-kem-review-chi-tiet/": {
+      "tuKhoa": "hồ xuân hương đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Hồ Xuân Hương"
+      ]
+    },
+    "/kham-pha-thac-datanla-da-lat-thien-duong-phieu-luu/": {
+      "tuKhoa": "thác datanla đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Thác Datanla"
+      ]
+    },
+    "/kham-pha-thung-lung-tinh-yeu-2025/": {
+      "tuKhoa": "thung lũng tình yêu đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Thung lũng Tình Yêu"
+      ]
+    },
+    "/nha-tho-con-ga/": {
+      "tuKhoa": "nhà thờ con gà đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Nhà thờ Con Gà"
+      ]
+    },
+    "/quang-truong-lam-vien-bieu-tuong-doc-dao-giua-da-lat/": {
+      "tuKhoa": "quảng trường lâm viên đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Quảng trường Lâm Viên"
+      ]
+    },
+    "/thien-vien-truc-lam/": {
+      "tuKhoa": "thiền viện trúc lâm đà lạt",
+      "nguon": "gsc",
+      "thucThe": [
+        "Thiền viện Trúc Lâm"
+      ]
+    },
+    "/wonderland-da-lat-dia-diem-vui-choi-song-ao-hot-nhat/": {
+      "tuKhoa": "wonderland đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Wonderland Đà Lạt"
+      ]
+    }
   }
 }

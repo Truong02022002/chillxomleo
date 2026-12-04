@@ -61,6 +61,11 @@ lệch).
 một dữ kiện chưa trang nào có; lợi thế trùng bài khác thì viết thành mục trong bài đó. Nhiều
 trang cùng dẫn về quán mà chỉ đổi đối tượng là doorway. Danh sách slug đã bỏ / đã gộp ở
 `hang-doi/ke-hoach-26-bai.json` — đừng đề xuất lại.
+**Hồ sơ từng URL** (mục `trang` của `cum-chu-de.json`, 04-12-2026): một **từ khoá chính** (`tuKhoa` + `nguon`:
+chu-chot / ads / gsc / gia-thuyet — số GSC không ghi vào repo), **ý định** = bậc DLN, **thực thể** (`thucThe`: tên
+VI hoặc `#restaurant` / `#menu`, phải có trong `about` / `mainEntity` / `mentions` của JSON-LD). Xác lập trước rồi
+mới tối ưu; đổi title / H1 thì soát lại `tuKhoa`. `about` có `sameAs` Wikidata ở `tools/them-about-cam-nang.mjs`
+(điểm tham quan, Đà Lạt, lễ), `#restaurant` ở `tools/them-about-quan.mjs`; lễ / sự kiện khai `Thing`, không `Event`.
 
 **Viết thật, cho đi trước:**
 - Tiêu đề hỏi thì câu đầu trả lời thẳng (answer-first). Mỗi bài có "Tóm tắt nhanh" ở đầu.
@@ -113,7 +118,7 @@ node tools/kiem-sitemap.mjs --sua     # chạy ĐÚNG NGÀY push (lastmod); ch�
 
 **Kiểm trước khi báo xong** (CI chạy lại 10 workflow trong `.github/workflows/`):
 `kiem-schema.mjs` (0/0), `audit-links.mjs` (TỔNG 0), `kiem-do-luong.mjs` (đủ phép thử),
-`vai-tro-trang.mjs` (0 ở 5 mục), `tools/dich/dung.mjs --kiem`, `build-css.js` (lệch 12 = nháp
+`vai-tro-trang.mjs` (0 ở mục 1–6 và 8; mục 7 là tín hiệu từ khoá — 04-12 còn 2: `/duong-di/`, `/about/`, chờ chủ), `tools/dich/dung.mjs --kiem`, `build-css.js` (lệch 12 = nháp
 hang-doi, bình thường), `mua-le.mjs`, `cache-bust.js`. Soi trình duyệt bằng server tĩnh +
 playwright-cli (từ cwd scratchpad) ở 1280px và 390px: console 0 lỗi, bảng không tràn.
 
@@ -134,7 +139,9 @@ playwright-cli (từ cwd scratchpad) ở 1280px và 390px: console 0 lỗi, bả
 5. `anh-ti-le.mjs --sharp <thư mục có sharp> --ld` → chuỗi ở trên → dịch ít nhất 4 đoạn thẻ
    blog (nhãn ngày, tiêu đề, tóm tắt, alt) để 5 trang `/xx/blog/` có thẻ; thân bài dịch khi
    chủ site yêu cầu.
-6. Thêm cụm cho bài vào `cum-chu-de.json` (script đăng bài cảnh báo nếu thiếu).
+6. Thêm cụm cho bài vào `cum-chu-de.json` (script đăng bài cảnh báo nếu thiếu) **và hồ sơ URL** ở mục `trang`
+   (từ khoá chính + nguồn + thực thể); thêm `about` cho bài qua `them-about-cam-nang.mjs` (BAI_CHU_DE) rồi
+   `vai-tro-trang.mjs` mục 6–8.
 
 **Dịch (tools/dich):** `tach.mjs` → `chia-viec.mjs` (**xoá cả `viec/`** — sao lưu trước, đổi
 số gói mới, chép gói cũ lại; hoặc viết tay `viec/viec-NN.json` từ `nguon.json`) → dịch vào
