@@ -1,6 +1,6 @@
 {
   "nguon": "https://script.google.com/macros/s/AKfycbz5aHAgYHNyt0vaAYQ0jLpq0Zue9deVcm2iY2c7Ew7O6gjkDqUdfel3Vf00u3PTKgS-Ig/exec",
-  "capNhat": "2026-12-07",
+  "capNhat": "2026-12-08",
   "trang": {
     "/about/": {
       "n": 1,
@@ -15,7 +15,7 @@
       "tb": 5
     },
     "/menu/": {
-      "n": 11,
+      "n": 12,
       "tb": 4.4
     },
     "/quan-an-da-lat-mo-cua-tet/": {
