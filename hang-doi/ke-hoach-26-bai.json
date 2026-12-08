@@ -112,6 +112,12 @@
       "viSao": "Bai chon-quan-nuong-da-lat khuyen khach HOI ba cau nay nhung site chua co cau tra loi cua chinh quan — day la du kien moi lam nen URL bac A",
       "traLoi": "Chu site 16-11-2026: (1) GIU BAN 30 PHUT tinh tu gio hen; (2) CHON DUOC KHU, quan giu dung khu khach xin; (3) ban duoi 10 nguoi KHONG COC, huy / doi gio bao qua hotline + Zalo 076 452 7336 (doan tu 10 nguoi van co coc nhu CLAUDE.md muc 2); (4) anh bia = doi-ban-an-nuong-canh-toa-tau-xom-leo (ban E4, anh dang dung o bai view xe lua). Da ghi CLAUDE.md muc 2 dong 'Dat ban'. Form dat ban chi co gio 15:30-17:00 va 19:30-21:00 (chu site bo 18:00/19:00 ngay 09-04-2026) — bai ghi dung nhu vay, gio khac thi goi / Zalo.",
       "muc": "XONG"
+    },
+    {
+      "hoi": "Dat ban ngay le tet: trang dang ghi \"1/1, 30/4-1/5, 2/9 va mung 2-10 Tet khong nhan dat ban, tru doan tu 10 nguoi\" (chot 17-11) - chu site 08-12 bao 1/1 co nhan dat, va Tet khong nhan dat thi sao lai tru doan tu 10 nguoi",
+      "viSao": "Chu site dan anh 2 bang bai /dat-ban-truoc-o-da-lat-co-can-khong/ (dong 1/1 + dong mung 2-10 Tet) va noi hai cho sai; 30/4-1/5 va 2/9 nam chung mot cau nen phai hoi them",
+      "traLoi": "Chu site 08-12-2026: CHI mung 2-10 Tet Nguyen dan khong nhan dat ban, KE CA DOAN (khach toi truoc xep ban truoc); 1/1, 30/4-1/5, 2/9 (va dem 24/12, 31/12) NHAN DAT BAN NHU NGAY THUONG. Da sua CLAUDE.md muc 2 dong Dat ban, 10 bai VI + 10 EN + 5 ban dich, ban luu hang-doi, cum check-in-noel trong cum-chu-de.json.",
+      "muc": "XONG"
     }
   ],
   "_khongMoUrlMoi": "Ba viec duoi day phuc vu mua cuoi nam ma KHONG them URL nao — lam truoc vi re va khong co rui ro doorway: (1) sua/xac nhan cau 'ke ca ngay le' o JSON-LD FAQPage trang chu; (2) them mot muc goi mon cho doan vao /menu/ (trang bac R san co) roi tro sang thuc-don-nhau-da-lat khi bai len; (3) noi 36 trang bac O sang cac bai C/R mua nay, dung dung khoi <aside aria-label='Bai viet lien quan'> nhu dot dd910a26 da lam.",
