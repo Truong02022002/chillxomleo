@@ -725,7 +725,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Apps Script (Sheet + tin báo nhân viên) vẫn là đường CHÍNH: báo khách "đã gửi" hay "lỗi" chỉ
   // theo Apps Script. Bản gửi app để nhân viên thấy đơn web ngay trong app (khỏi gõ tay lại từ tin
   // nhắn) và để quán tự nhắn Zalo OA chào khách. App chậm / lỗi / mất mạng: khách không thấy gì khác,
-  // chỉ console.warn. Hai đường chạy SONG SONG; đợi app tối đa 8 giây.
+  // chỉ console.warn. Hai đường chạy SONG SONG; đợi app tối đa 4 giây (quá thì lệnh gửi vẫn chạy tiếp nhờ keepalive).
   //  - Thân text/plain = "simple request": không có preflight OPTIONS. App đọc JSON bất kể kiểu thân,
   //    nhận quán qua brand + Origin xomleo.vn, tự gộp đơn trùng (cùng SĐT + ngày + giờ) trong 5 phút.
   //  - connect-src của CSP phải có https://app.tramdungchill.vn (sửa ở index.html rồi csp-hash --write).
@@ -737,7 +737,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return new Promise((xong) => {
       let daXong = false;
       const ket = (kq) => { if (!daXong) { daXong = true; xong(kq); } };
-      const hen = setTimeout(() => ket('cham'), 8000);
+      const hen = setTimeout(() => ket('cham'), 4000);
       try {
         fetch(APP_DAT_BAN, {
           method: 'POST',
@@ -1111,7 +1111,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (ketQua === 'loi') console.error('Lỗi gửi đặt bàn:', err);
       }
 
-      // Apps Script đã nhận thì đợi nốt bản gửi app (thường xong trước, tối đa 8 giây) rồi mới hiện
+      // Apps Script đã nhận thì đợi nốt bản gửi app (thường xong trước, tối đa 4 giây) rồi mới hiện
       // phiếu: phiếu có nút mở Zalo, webview trong app Zalo/Facebook có thể rời trang ngay khi khách
       // bấm. Apps Script lỗi thì không đợi: khách sẽ gửi lại, app tự gộp đơn trùng trong 5 phút.
       if (ketQua !== 'loi') await donApp;
