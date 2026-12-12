@@ -122,6 +122,10 @@ const CHAN = /google-analytics\.com|analytics\.google\.com|googletagmanager\.com
 //   'loi_mang'   moi request deu that bai                     -> bao loi cho khach
 let appsScript = 'ok';
 let soChan = 0, soAppsScript = 0;
+// App quan ly dat ban (12-12-2026: form gui THEM mot ban don vao app.tramdungchill.vn): request ra app KHONG
+// bao gio di that — giu lai, ghi than don vao donApp, tra loi gia theo appDatBan ('ok' | 'server_loi' | 'loi_mang').
+let appDatBan = 'ok';
+const donApp = [];
 const b64 = (s) => Buffer.from(s).toString('base64');
 const CORS = [{ name: 'Access-Control-Allow-Origin', value: '*' }, { name: 'Content-Type', value: 'application/json; charset=utf-8' }];
 
@@ -146,6 +150,12 @@ ws.addEventListener('message', async (e) => {
       else if (!post) await goi('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: CORS, body: b64('{"status":"ok"}') });
       else if (appsScript === 'khong_doc') await goi('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'text/html' }], body: b64('<html>ok</html>') });
       else await goi('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: CORS, body: b64(appsScript === 'server_loi' ? '{"status":"error","message":"sheet"}' : '{"status":"success"}') });
+    } else if (request.url.startsWith('https://app.tramdungchill.vn/')) {
+      if (request.method === 'POST') {
+        try { donApp.push(JSON.parse(request.postData || '{}')); } catch (err) { donApp.push({ khongDocDuoc: String(request.postData).slice(0, 200) }); }
+      }
+      if (appDatBan === 'loi_mang') await goi('Fetch.failRequest', { requestId, errorReason: 'Failed' });
+      else await goi('Fetch.fulfillRequest', { requestId, responseCode: appDatBan === 'server_loi' ? 500 : 200, responseHeaders: CORS, body: b64(appDatBan === 'server_loi' ? '{"error":"Server error"}' : '{"ok":true,"id":"kiem-thu"}') });
     } else await goi('Fetch.continueRequest', { requestId });
   } catch (err) { /* request da bi huy */ }
 });
@@ -249,6 +259,7 @@ const giaoDien = () => ev(`JSON.stringify({
 
 appsScript = 'ok';
 await xoaGhi();
+const truocApp1 = donApp.length;
 const g1 = await thuGuiForm(GIA_HOP_LE);
 await sleep(2500);
 {
@@ -264,6 +275,12 @@ await sleep(2500);
     JSON.stringify(t));
   const vanTay = await ev(`localStorage.getItem('xomleo_don_da_gui') || ''`);
   bao('Van tay don KHONG chua SDT/ten tho', vanTay.length > 0 && !vanTay.includes('0912345678') && !/kiem/i.test(vanTay), vanTay.slice(0, 80));
+  const d = donApp[donApp.length - 1] || {};
+  bao('Gui THEM dung 1 ban don vao app quan ly (brand xom_leo, nguon de trong cho app tu ghi xomleo.vn)',
+    donApp.length - truocApp1 === 1 && d.brand === 'xom_leo' && d.name === 'Nguyen Van Kiem Thu' && d.phone === '0912345678'
+      && d.date === NGAY_THU && d.time === '19:30' && d.guests === 4 && d.occasion === 'Sinh nhật' && d.source === ''
+      && typeof d.first_source === 'string' && d.first_source.length > 0 && /^http:\/\/127\.0\.0\.1:\d+\//.test(d.landing_url || ''),
+    'ban gui app: +' + (donApp.length - truocApp1) + ' ' + JSON.stringify(d));
 }
 // Dong thong bao "Da gui" (bam X; bo dem 8 giay goi dung ham dong nay) -> form reset nhung con mot
 // dong co dinh duoi nut kieu "xong" (29-10-2026): truoc day dong xong la khong con dau vet don da di.
@@ -287,13 +304,13 @@ appsScript = 'ok';
 await moTrang('/');
 await xoaGhi();
 {
-  const truoc = soAppsScript;
+  const truoc = soAppsScript, truocApp = donApp.length;
   await thuGuiForm(GIA_HOP_LE, true);
   await sleep(1500);
   const coLead = (await docEvent()).some((x) => x.ten === 'generate_lead');
   const s = await dongTrangThai();
   bao('Gui lai y het don da xac nhan (24 gio, tab khac) -> KHONG goi webhook, KHONG lead, bao da gui',
-    soAppsScript === truoc && !coLead && /đã gửi lúc/.test(s.cau) && s.xong, 'webhook +' + (soAppsScript - truoc) + ' | ' + JSON.stringify(s));
+    soAppsScript === truoc && donApp.length === truocApp && !coLead && /đã gửi lúc/.test(s.cau) && s.xong, 'webhook +' + (soAppsScript - truoc) + ' app +' + (donApp.length - truocApp) + ' | ' + JSON.stringify(s));
 }
 await moTrang('/');
 await xoaGhi();
@@ -335,6 +352,24 @@ await sleep(2500);
   // thanh don trung. Nhung chua co xac nhan nen KHONG tinh lead.
   bao('Khong doc duoc tra loi, mang van thong -> bao da gui, KHONG tinh lead', !coLead && gd.daGui && !gd.baoLoi, JSON.stringify(gd));
 }
+
+// App quan ly loi / mat mang (12-12-2026): Apps Script van la duong chinh -> khach van thay da gui, van dung 1
+// generate_lead, khong bao loi (don van vao Sheet + tin bao nhan vien nhu cu).
+for (const [che, nhan] of [['server_loi', 'App quan ly tra 500'], ['loi_mang', 'App quan ly mat mang']]) {
+  appsScript = 'ok';
+  appDatBan = che;
+  await moTrang('/');
+  await xoaGhi();
+  const truocApp = donApp.length;
+  await thuGuiForm(GIA_HOP_LE);
+  await sleep(2500);
+  const e = await docEvent();
+  const gd = await giaoDien();
+  bao(nhan + ' -> khach VAN thay da gui, dung 1 generate_lead, khong bao loi',
+    donApp.length === truocApp + 1 && e.filter((x) => x.ten === 'generate_lead').length === 1 && gd.daGui && !gd.baoLoi,
+    'app +' + (donApp.length - truocApp) + ' event: ' + JSON.stringify(e.map((x) => x.ten)) + ' ' + JSON.stringify(gd));
+}
+appDatBan = 'ok';
 
 console.log('\n=== NGUON TRUY CAP GHI VAO DON DAT BAN ===');
 // Co UTM thi nguon = "<trang vao>/<utm_source>" va medium nam o khoa rieng — ghep medium
@@ -437,7 +472,7 @@ await moTrang('/en/');
 bao('Trang chu khong co khoi cham sao', await ev(`!document.querySelector('.sao-bai')`));
 
 console.log('\n=== MANG ===');
-console.log('  request toi Google bi chan: ' + soChan + ' | request Apps Script bi giu lai: ' + soAppsScript);
+console.log('  request toi Google bi chan: ' + soChan + ' | request Apps Script bi giu lai: ' + soAppsScript + ' | ban don gui app (gia lap): ' + donApp.length);
 if (soChan === 0) bao('Harness co that su chan request ra Google', false, 'khong chan duoc lan nao — hoac trang khong con the GA');
 else bao('Khong co request nao ra Google lot luoi', true);
 

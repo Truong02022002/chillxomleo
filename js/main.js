@@ -721,6 +721,44 @@ document.addEventListener('DOMContentLoaded', () => {
     sessionStorage.setItem('xomleo_last_booking', Date.now().toString());
   }
 
+  // --- Gửi THÊM đơn vào app quản lý đặt bàn của quán (12-12-2026, chủ quán chốt) ---
+  // Apps Script (Sheet + tin báo nhân viên) vẫn là đường CHÍNH: báo khách "đã gửi" hay "lỗi" chỉ
+  // theo Apps Script. Bản gửi app để nhân viên thấy đơn web ngay trong app (khỏi gõ tay lại từ tin
+  // nhắn) và để quán tự nhắn Zalo OA chào khách. App chậm / lỗi / mất mạng: khách không thấy gì khác,
+  // chỉ console.warn. Hai đường chạy SONG SONG; đợi app tối đa 4 giây (quá thì lệnh gửi vẫn chạy tiếp nhờ keepalive).
+  //  - Thân text/plain = "simple request": không có preflight OPTIONS. App đọc JSON bất kể kiểu thân,
+  //    nhận quán qua brand + Origin xomleo.vn, tự gộp đơn trùng (cùng SĐT + ngày + giờ) trong 5 phút.
+  //  - connect-src của CSP phải có https://app.tramdungchill.vn (sửa ở index.html rồi csp-hash --write).
+  //  - source để rỗng: app ghi nguồn "xomleo.vn" như đơn nhân viên vẫn tạo tay; nhãn nguồn chi tiết
+  //    đi ở first_source (app lưu trong attribution), Sheet vẫn có cột nguồn như cũ.
+  //  - App KHÔNG báo pixel Meta/TikTok cho đơn Xóm Lèo (pixel đó là của Trạm Dừng Chill).
+  const APP_DAT_BAN = 'https://app.tramdungchill.vn/api/webhook/booking';
+  function guiDonVaoApp(don) {
+    return new Promise((xong) => {
+      let daXong = false;
+      const ket = (kq) => { if (!daXong) { daXong = true; xong(kq); } };
+      const hen = setTimeout(() => ket('cham'), 4000);
+      try {
+        fetch(APP_DAT_BAN, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify(don),
+          keepalive: true
+        }).then((res) => {
+          if (!res.ok) console.warn('App đặt bàn trả mã lỗi:', res.status);
+          ket(res.ok ? 'ok' : 'loi');
+        }).catch((err) => {
+          console.warn('App đặt bàn không nhận đơn:', err);
+          ket('loi');
+        }).finally(() => clearTimeout(hen));
+      } catch (err) {
+        clearTimeout(hen);
+        console.warn('App đặt bàn không gửi được:', err);
+        ket('loi');
+      }
+    });
+  }
+
   // --- Chống trùng đơn (26-10-2026) ---
   // Khoá 30 s ở trên chỉ chặn bấm liên tay trong MỘT tab. Khách sốt ruột gửi lại sau vài
   // phút, hoặc mở tab khác gửi lần nữa, thì quán nhận 2 đơn và GA4 đếm 2 lead. Nhớ vân tay
@@ -1041,6 +1079,20 @@ document.addEventListener('DOMContentLoaded', () => {
       // Đọc được vì webhook trả JSON kèm `Access-Control-Allow-Origin: *` (doGet trả
       // {"status":"ok",...}, kiểm 19-09-2026). Body URLSearchParams là "simple
       // request" nên không có preflight OPTIONS — thứ Apps Script không xử lý được.
+      // Bản gửi app quản lý đặt bàn (xem guiDonVaoApp) — chạy song song với Apps Script.
+      const trangVaoApp = sessionStorage.getItem('xomleo_landing_page') || (window.location.pathname + window.location.search);
+      const donApp = guiDonVaoApp({
+        brand: 'xom_leo',
+        name, phone, date, time,
+        guests: parseInt(guests, 10) || 2,
+        occasion: (occasion === 'Không có' || occasion === 'None') ? '' : occasion,
+        note,
+        source: '',
+        medium, campaign, content,
+        first_source: source,
+        referrer: sessionStorage.getItem('xomleo_landing_referrer') || document.referrer || '',
+        landing_url: window.location.origin + trangVaoApp
+      });
       let ketQua = 'loi';
       try {
         const res = await fetch(scriptURL, { method: 'POST', body: formData });
@@ -1058,6 +1110,11 @@ document.addEventListener('DOMContentLoaded', () => {
         try { if ((await fetch(scriptURL)).ok) ketQua = 'khong_ro'; } catch (e) { /* mất mạng thật */ }
         if (ketQua === 'loi') console.error('Lỗi gửi đặt bàn:', err);
       }
+
+      // Apps Script đã nhận thì đợi nốt bản gửi app (thường xong trước, tối đa 4 giây) rồi mới hiện
+      // phiếu: phiếu có nút mở Zalo, webview trong app Zalo/Facebook có thể rời trang ngay khi khách
+      // bấm. Apps Script lỗi thì không đợi: khách sẽ gửi lại, app tự gộp đơn trùng trong 5 phút.
+      if (ketQua !== 'loi') await donApp;
 
       if (ketQua === 'loi') {
         hienLoiDatBan(isEnglish);
