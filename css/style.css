@@ -4621,7 +4621,7 @@ html {
 }
 .bg-hn-nhan {
   padding: 0.4em 0.85em 0.34em;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -7086,7 +7086,7 @@ main > section:is(.ve-quan, .thuc-don-go, .khong-gian, .dai-dat-ban)::after {
   .ve-giay p {
     margin-top: 0.35rem;
     font-size: 1.22rem;
-    line-height: 1.25;
+    line-height: 1.3;
     color: #3B2A18;
   }
 
@@ -8230,6 +8230,65 @@ main > .sao-bai {
   margin-top: 0.5rem;
   font-size: 0.875rem;
   color: var(--muted);
+}
+
+/* ---------------------------------------------------------------------------
+   SAN CO CHU 11PX + DO DAI DONG (15-12-2026, chu site dan bao cao Impeccable
+   trang chu, "sai skill upslop fix web nay")
+   Impeccable bao 29 chu chuc nang 9-10px tren trang chu: nhan o form dat ban,
+   dong bao mat duoi nut gui, link "Xem tat ca ... danh gia", dong nguon duoi ten
+   nguoi danh gia, nhan muc in hoa, "Cuon xuong", huy hieu "Hot", nut + nhan
+   chan trang. Chu nam trong HTML bang lop Tailwind text-[10px] / text-[9px];
+   7 trang chu (VI, EN + 5 thu tieng dung tu ban Viet) va chan trang 356 trang
+   cung markup, nen nang o day theo vung thay vi sua markup: mot cho sua, khong
+   doi doan dich, khong phai dung lai trang dich.
+   Nhan trang tri (in hoa gian rong) -> 11px; chu de doc / bam (nhan o form,
+   link, nut, ghi chu) -> 12px. Chi nang co: khong phan tu nao o day co lop
+   md: / lg: text-* (soat 15-12). Logo "Tiem Nuong &" (8/10px) la mot khoi
+   chu-hinh, Impeccable khong bao, giu nguyen. #faq co o 28 trang (nhan "Giai
+   dap nhanh" cua bai cam nang cung kieu) -> cung len 11px. Them nhan "Nguon
+   tham khao & cong dong" (aside#sources, Impeccable bo sot).
+   --------------------------------------------------------------------------- */
+.hero-cinematic .animate-bounce .text-\[9px\],
+#menu .text-\[10px\],
+#reviews .text-\[10px\],
+#booking .text-\[10px\],
+#faq .text-\[10px\],
+#about-trai-mat .text-\[10px\],
+#sources .text-\[10px\],
+footer.bg-surface .text-\[10px\] {
+  font-size: 0.6875rem;
+}
+#reviews a.text-\[10px\],
+#booking label.text-\[10px\],
+#booking p.text-\[10px\],
+footer.bg-surface a.text-\[10px\] {
+  font-size: 0.75rem;
+}
+/* nhan o form 12px: bot gian chu 0.2em -> 0.16em cho "ZALO HOAC WHATSAPP *"
+   khong rong them qua nhieu */
+#booking label.text-\[10px\] {
+  letter-spacing: 0.16em;
+}
+
+/* Do dai dong: doan mo dau form dat ban ~90 ky tu/dong, hai cot khu Trai Mat
+   ~86 ky tu/dong (Impeccable: nen duoi 80). Man 390px hep hon nen khong doi. */
+#booking .text-center > p.text-sm {
+  max-width: 62ch;
+  margin-inline: auto;
+}
+#about-trai-mat article .space-y-4 > p {
+  max-width: 66ch;
+}
+
+/* Dong bao mat duoi nut gui form nam lot vao goc hoa van duoi cua khung (.premium-form-inner::before:
+   cach mep 22px, moi goc 56px -> chiem 22-78px tinh tu day khung) tren man duoi 768px — loi co tu truoc,
+   ban live 15-12 o 390px cung de chu len hoa van. Day khung chi co p-6 / sm:p-10 (24 / 40px) nen nong
+   day len 5rem (80px) cho chu nam tron tren goc. Tu md: p-16 + chu mot dong o giua, khong cham goc. */
+@media (max-width: 767px) {
+  #booking .premium-form-inner {
+    padding-bottom: 5rem;
+  }
 }
 
 /* ---------------------------------------------------------------------------

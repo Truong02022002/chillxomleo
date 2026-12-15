@@ -9,6 +9,15 @@
   ],
   "dot": [
     {
+      "key": "2026-12-spam",
+      "ten": "December 2026 spam update",
+      "loai": "spam",
+      "batDau": "2026-12-08",
+      "xong": "2026-12-09",
+      "nguon": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z",
+      "ghiChu": "08-12 00:29 PST: 'Released the December 2026 spam update, which applies globally and to all languages. The rollout may take up to a week to complete.' 09-12 04:43 PST: 'The rollout was complete as of December 9, 2026.' (soat dashboard 15-12-2026; issue #19 mo 08-12 chua ai dien file). Giu yen site toi het 16-12; ky sau 10-12 -> 16-12, xuat GSC tu 19-12."
+    },
+    {
       "key": "2026-11-core",
       "ten": "November 2026 core update",
       "loai": "core",
