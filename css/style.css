@@ -998,7 +998,7 @@ input:focus, select:focus, textarea:focus {
   color: white;
   text-decoration: none;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
 }
 
@@ -4666,7 +4666,9 @@ html {
   color: var(--primary);
 }
 
-/* Form dat ban: goi y gio theo hoang hon cua ngay da chon */
+/* Form dat ban: goi y gio theo hoang hon cua ngay da chon.
+   15-12-2026: bo khung (nen + vien net dut) — hop trong the form la the long the (Impeccable "nested cards");
+   giu dang dong ghi chu co icon mat troi dan dau. */
 #zaloBookingForm > .goi-y-hh {
   margin-top: 0.85rem;
 }
@@ -4674,14 +4676,10 @@ html {
   display: flex;
   gap: 0.55rem;
   align-items: flex-start;
-  padding: 0.7rem 0.9rem;
   font-size: 0.82rem;
   line-height: 1.5;
   text-align: left;
   color: var(--muc);
-  background: rgba(217, 164, 92, 0.14);
-  border: 1px dashed rgba(138, 100, 40, 0.55);
-  border-radius: 3px;
 }
 .goi-y-hh::before {
   content: "";
@@ -5598,9 +5596,8 @@ article.container div.relative.w-full.overflow-hidden[class*="aspect-["]::before
 .bang-gio {
   color: var(--foreground);
   background-color: #0B0705;
-  background-image:
-    radial-gradient(ellipse 55% 130% at 50% -30%, rgba(242, 162, 60, 0.16), transparent 62%),
-    var(--van-go-dam);
+  /* 15-12-2026: bo quang den radial tren bang (Impeccable "radial spotlight glow"), giu van go */
+  background-image: var(--van-go-dam);
   box-shadow: inset 0 1px 0 rgba(201, 161, 94, 0.55), inset 0 4px 0 #0B0705, inset 0 5px 0 rgba(201, 161, 94, 0.25),
               inset 0 -1px 0 rgba(201, 161, 94, 0.55), inset 0 -4px 0 #0B0705, inset 0 -5px 0 rgba(201, 161, 94, 0.25);
 }
@@ -5707,8 +5704,6 @@ textarea:focus,
 
 .goi-y-hh {
   color: var(--foreground);
-  background: rgba(201, 161, 94, 0.08);
-  border-color: rgba(201, 161, 94, 0.5);
 }
 
 /* Doan tau quanh form + man hinh loading: than tau toi tren nen toi -> vien sang dong */
@@ -7148,15 +7143,6 @@ main > section:is(.ve-quan, .thuc-don-go, .khong-gian, .dai-dat-ban)::after {
   font-weight: 600;
 }
 
-.nhan-giay {
-  font-family: var(--font-hoa);
-  font-weight: 500;
-  font-size: 0.85rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--nau-nhan);
-}
-
 main section h2.tieu-de-giay {
   margin-top: 0.3rem;
   font-family: var(--font-hoa);
@@ -7418,9 +7404,8 @@ main section h2.tieu-de-go {
   position: relative;
   padding: 4rem 0 4.5rem;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 42% 55% at 94% 22%, rgba(240, 166, 78, 0.16), transparent 70%),
-    linear-gradient(180deg, transparent, rgba(8, 5, 3, 0.35));
+  /* 15-12-2026: bo quang den radial goc phai (Impeccable "radial spotlight glow") */
+  background: linear-gradient(180deg, transparent, rgba(8, 5, 3, 0.35));
 }
 
 .kg-luoi {
@@ -7688,7 +7673,10 @@ footer.bg-surface > div:last-child > div::after {
    opacity (chay tren compositor) — hoat anh BEN TRONG svg buoc ve lai ca buc tranh moi khung hinh. Khong <text>,
    khong filter, khong anh url() trong man hinh dau (xem ghi chu LCP o NANG CAP 8).
    Them: dom dom bay tren hero (moi co man hinh, .dom-dom-hero), trang + sao tren rung thong chan trang.
-   Giam chuyen dong: khoi cuoi file cat hoat anh -> moi thu dung yen o vi tri goc (tau giua cau). */
+   Giam chuyen dong: khoi cuoi file cat hoat anh -> moi thu dung yen o vi tri goc (tau giua cau).
+   15-12-2026 (bao cao Impeccable "marquee" + "pulsing dot": hoat anh lap vo han): canh dien MOT LAN khi vao trang
+   thay vi lap mai — tau chay vao cau roi dung giua cau (dung vi tri goc), dom dom nhap nhay 4 luot roi tat dan,
+   sao lap lanh 4,5 luot roi sang han. Het lap vo han tren hero + do ton CPU/pin khi khach doc trang. */
 @media (min-width: 1024px) {
   .canh-co-tich {
     position: absolute;
@@ -7733,7 +7721,8 @@ footer.bg-surface > div:last-child > div::after {
     bottom: 0;
     width: 58.3%;
     transform: translateX(36%);
-    animation: cs-chay 19s linear infinite;
+    /* Vao cau mot lan sau man cho (preloader desktop >= 1,2s), ham dan roi dung giua cau */
+    animation: cs-den 7s cubic-bezier(0.16, 1, 0.3, 1) 1.4s both;
   }
 
   .cs-tau svg {
@@ -7754,7 +7743,7 @@ footer.bg-surface > div:last-child > div::after {
     margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
     background: #F3D893;
     clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
-    animation: cs-lap 3.8s ease-in-out var(--d) infinite;
+    animation: cs-lap 3.8s ease-in-out var(--d) 4.5 both;
   }
 
   /* Tau chui sau to ve giay; den dau treo canh vom */
@@ -7783,7 +7772,17 @@ footer.bg-surface > div:last-child > div::after {
   border-radius: 50%;
   background: radial-gradient(circle, #FFF6CC 0, rgba(247, 211, 107, 0.85) 32%, rgba(247, 211, 107, 0) 70%);
   opacity: 0.6;
-  animation: cs-bay var(--t, 7s) ease-in-out var(--d, 0s) infinite alternate;
+  animation: cs-bay var(--t, 7s) ease-in-out var(--d, 0s) 4 both;
+}
+
+/* Giam chuyen dong: khoi cuoi file ep 1 luot 0,01ms nhung van giu delay + "both" -> dom dom dung o khung cuoi
+   (tat han), tau an 1,4s roi moi hien. Bo han hoat anh: dom dom dung yen sang 0,6, tau dung giua cau ngay tu dau. */
+@media (prefers-reduced-motion: reduce) {
+  .cs-dom,
+  .dom-dom-hero i,
+  .cs-tau {
+    animation: none;
+  }
 }
 
 /* Dom dom tren hero: tren lop toi (scrim), duoi chu */
@@ -7809,15 +7808,17 @@ footer.bg-surface > div:last-child > div::after {
   }
 }
 
-@keyframes cs-chay {
+@keyframes cs-den {
   from { transform: translateX(-100%); }
-  to { transform: translateX(171.5%); }
+  to { transform: translateX(36%); }
 }
 
+/* Moi luot: hien len, troi len (x, y), tat o cuoi -> luot sau hien lai o goc khong bi giat */
 @keyframes cs-bay {
-  0% { transform: translate(0, 0) scale(0.8); opacity: 0.15; }
-  45% { opacity: 1; }
-  100% { transform: translate(var(--x, 10px), var(--y, -16px)) scale(1); opacity: 0.4; }
+  0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+  30% { opacity: 1; }
+  70% { opacity: 0.8; }
+  100% { transform: translate(var(--x, 10px), var(--y, -16px)) scale(1); opacity: 0; }
 }
 
 @keyframes cs-lap {
@@ -8249,12 +8250,11 @@ main > .sao-bai {
    dap nhanh" cua bai cam nang cung kieu) -> cung len 11px. Them nhan "Nguon
    tham khao & cong dong" (aside#sources, Impeccable bo sot).
    --------------------------------------------------------------------------- */
-.hero-cinematic .animate-bounce .text-\[9px\],
+.hero-cinematic .text-\[9px\],
 #menu .text-\[10px\],
 #reviews .text-\[10px\],
 #booking .text-\[10px\],
 #faq .text-\[10px\],
-#about-trai-mat .text-\[10px\],
 #sources .text-\[10px\],
 footer.bg-surface .text-\[10px\] {
   font-size: 0.6875rem;
@@ -8278,7 +8278,20 @@ footer.bg-surface a.text-\[10px\] {
   margin-inline: auto;
 }
 #about-trai-mat article .space-y-4 > p {
-  max-width: 66ch;
+  max-width: 62ch; /* 15-12 lan 2: 66ch van ~86 ky tu/dong o ban EN (chu Anh hep hon "0") */
+}
+
+/* Chu mo coi o dong cuoi doan tren trang chu (Impeccable "straggler", 390px: the review, goi y hoang hon,
+   dong xe may; EN: chu thich anh khong gian, mo ta mon, dong ban quyen chan trang). .prose da pretty tu
+   24-09 nhung trang chu khong dung .prose. */
+#menu p,
+footer.bg-surface p,
+#reviews p,
+.goi-y-hh,
+.khong-gian p,
+#about-trai-mat p,
+#about-trai-mat li {
+  text-wrap: pretty;
 }
 
 /* Dong bao mat duoi nut gui form nam lot vao goc hoa van duoi cua khung (.premium-form-inner::before:
