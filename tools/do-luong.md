@@ -192,17 +192,17 @@ Cloudflare, cache SW). Có thêm form gửi kiểu truyền thống thì phải 
   Đơn rơi vào nhánh "không đọc được trả lời" **không** được ghi vân tay — đơn đó có thể chưa
   tới, chặn gửi lại là mất đơn. Giới hạn: chỉ chống trùng trên cùng trình duyệt; khách gửi từ
   hai máy vẫn ra hai dòng trong sheet (lọc theo SĐT + ngày ở Apps Script nếu cần).
-- **Dòng "đã gửi" còn lại dưới nút (29-10-2026).** Thông báo "Đã gửi" đóng (bấm X, Esc, hoặc
-  tự tắt sau 8 giây khi vé tàu không tải được) thì form reset, nhưng dưới nút còn dòng
+- **Dòng "đã gửi" còn lại dưới nút (29-10-2026).** Thông báo "Đã gửi" đóng (bấm X, Esc; từ
+  17-12-2026 không tự tắt nữa) thì form reset, nhưng dưới nút còn dòng
   `#booking-trang-thai.o-xong` "Đơn này đã gửi lúc HH:MM…" (cùng câu với dòng 1 bảng trên, màu
-  nhãn + dấu tích, không phải kiểu lỗi). Trước đó đóng xong là không còn dấu vết: khách quay lại,
+  nhãn + dấu tích, không phải kiểu lỗi), từ 17-12-2026 có link nhắn Zalo OA (`chat_open`, `toast`). Trước đó đóng xong là không còn dấu vết: khách quay lại,
   hoặc agent AI đặt bàn hộ chụp màn hình chậm hơn 8 giây, thấy form trống và tưởng chưa gửi được.
   Không bắn event nào.
 - **Số liệu chia cho hai property** chừng nào connected tag ở mục 2 còn đó.
 
 ## 7. Kiểm lại trước khi publish
 
-    node tools/kiem-do-luong.mjs        # 41 phép thử, Chrome headless
+    node tools/kiem-do-luong.mjs        # 46 phép thử, Chrome headless
     node tools/kiem-do-luong.mjs --giu  # giữ Chrome lại để tự xem
 
 Phép thử chặn mọi request tới Google ở tầng CDP và trả 200 giả cho endpoint Apps Script
@@ -450,6 +450,7 @@ Commit cụ thể: `git log -- js/main.js tools/do-luong.md`.
 | 04-12-2026 | **Site đổi lớn ngay trước December 2026 core update** (Google báo trước 24-11, chưa "Released" lúc đẩy — chủ chọn đẩy trước khi đợt chạy): tác giả ~300 trang Person → Organization (dòng tác giả hiển thị đổi), bỏ chữ "nhất" ở H1 / title trang chủ VI/EN, title / H1 `/duong-di/` ×6, nâng `/chon-quan-nuong-da-lat/` ×7 (title / H1 / mục mới / FAQ), `about` + `sameAs` Wikidata cho 19 bài cẩm nang ×7, VideoObject `/duong-di/` + `/en/directions/`. Khi đối chiếu đợt tháng 12: **kỳ trước chưa sạch** nếu chạm 04-12 → đọc nhóm trang không đổi (`/menu/`, `/menu-en/`, trang dịch menu) và truy vấn tên quán trước. `kiem-do-luong.mjs`: ngày thử form ghi cứng `2026-12-01` (quá ngày → 10 phép thử form hỏng) → hôm nay + 7. `theo-doi-dot-google.mjs`: đợt báo trước không còn bị coi là đã bắt đầu (mảng `baoTruoc`). Cùng ngày (lần đẩy sau): sửa ngày khai mạc Festival Hoa 19/12 → 20/12/2026 (Thông báo 854-TB/TU ngày 23/11 của Tỉnh ủy Lâm Đồng) ở `/da-lat-thang-12-giang-sinh/` ×7, `/dat-ban-truoc-o-da-lat-co-can-khong/` ×7, `/noel-da-lat/` ×2 (dữ kiện sai, `dateModified` 04-12) + bảng thời tiết EN tràn 36px ở 390px. Cũng lần đẩy đó (soi theo bài "Primary Keyword / Search Intent / Entity"): JSON-LD `about` cho 28 trang ×7 còn thiếu (`/about/` + 3 bài về quán → `#restaurant`; 12 bài Đà Lạt chung → Đà Lạt Q25281; chợ đêm; bài tháng 12 / Noel / countdown / Tết → lễ + Đà Lạt; 7 bài dịch vụ → Đà Lạt + `mentions` quán) — không đổi chữ hiển thị; hồ sơ từ khoá chính / thực thể 50 URL ở `cum-chu-de.json` mục `trang`. Sự kiện, tham số GA4 không đổi. |
 | 15-12-2026 | **Đẩy trong cửa sổ December 2026 spam update** (Released 08-12, xong 09-12 giờ Pacific → giữ yên tới hết 16-12; chủ bảo "push" sau khi được báo): chỉ CSS — `css/style.css` khối "SAN CO CHU 11PX + DO DAI DONG", soi theo báo cáo Impeccable trang chủ (47 mục → 16 khi quét lại): chữ 9–10px ở trang chủ ×7 thứ tiếng (form đặt bàn, đánh giá, FAQ, khu Trại Mát, nguồn) + chân trang 356 trang → 11px nhãn / 12px nhãn ô form, link, nút, ghi chú; độ dài dòng đoạn mở form + hai cột Trại Mát ≤ ~66 ký tự; khung form đệm đáy 5rem dưới 768px (dòng bảo mật đè hoa văn góc). Không đổi chữ, URL, title, H1, JSON-LD — 357 HTML chỉ đổi dòng CSS nhúng. Khi đối chiếu đợt spam tháng 12 (kỳ sau 10 → 16-12): thay đổi này là giao diện, không tính là đổi nội dung. Thêm `2026-12-spam` vào `tools/dot-cap-nhat-google.json`. Sự kiện, tham số GA4 không đổi. |
 | 16-12-2026 | **Đẩy ngày cuối cửa sổ December 2026 spam update** (giữ yên tới hết 16-12; đã đề nghị đợi 17-12, chủ vẫn bảo "push"): lần 2 theo báo cáo Impeccable trang chủ, làm bằng skill Impeccable (polish), quét lại bản local 1280px 16 → 3 mục (còn lại là cảnh cổ tích chủ đặt 09-10). Trang chủ ×7 thứ tiếng: bỏ 6 nhãn nhỏ phía trên h2 (Về chúng tôi, Đánh giá, Reserve a Table, Câu hỏi thường gặp, Về khu vực, Hướng dẫn đường đi), lớp noise 10% ở `#booking`, bounce "Cuộn xuống" — title, H1, các h2, FAQ, JSON-LD giữ nguyên. CSS toàn site: tàu trong khung cổ tích chạy vào cầu một lần rồi dừng, đom đóm 4 lượt rồi tắt (hết hoạt ảnh lặp vô hạn trên hero), gợi ý hoàng hôn trong form bỏ khung hộp, bỏ quầng đèn mục Không gian + bảng giờ, easing nút gọi / Zalo, `text-wrap: pretty`. Khi đối chiếu đợt spam tháng 12: trang chủ bớt 6 nhãn ngày 16-12 (trong kỳ sau 10 → 16-12) — đổi chữ nhẹ, không đổi nội dung chính. Sự kiện, tham số GA4 không đổi. |
+| 17-12-2026 | **Gửi form xong thì dặn khách nhắn Zalo OA của quán** (chủ chốt: nhân viên trò chuyện để xem bàn và gửi định vị), thay "nhân viên sẽ liên hệ lại": thông báo "Còn một bước: nhắn quán trên Zalo", nút Zalo lên đầu và về OA `2088563665550091969` (trước là số 0764527336), phiếu + "Lưu phiếu" xuống dưới, không tự tắt sau 8 giây; con dấu trên phiếu "Nhắn Zalo để xác nhận"; dòng còn lại dưới nút có link Zalo; câu trên form + nút "Xác Nhận Đặt Bàn" → "Gửi Thông Tin Đặt Bàn" (VI/EN + 5 bản dịch). Tên sự kiện, tham số không đổi: bấm nút Zalo này vẫn là `chat_open`, `cta_position` = `toast` — so tỉ lệ `chat_open` (toast) / `generate_lead` trước và sau 17-12 để biết khách có nhắn nhiều hơn không. `kiem-do-luong.mjs` 44 → 46. |
 
 ## 13. Khi Google tung đợt cập nhật xếp hạng (core / spam)
 

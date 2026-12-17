@@ -632,7 +632,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loi = (o, vi, en, ...bien) => errors.push({ o, loi: isEnglish ? dichJs(en, ...bien) : vi });
     // Name: 1-50 chars, no dangerous chars
     if (!name || name.trim().length === 0) {
-      loi('book_name', 'Vui lòng nhập tên để quán gọi lại xác nhận', 'Please enter your name so we can confirm');
+      loi('book_name', 'Vui lòng nhập tên để quán xác nhận bàn cho bạn', 'Please enter your name so we can confirm');
     } else if (name.length > 50) {
       loi('book_name', 'Tên không quá 50 ký tự', 'Name must be under 50 characters');
     } else if (/[<>{}\[\]\\]/.test(name)) {
@@ -821,6 +821,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Zalo Booking Form Submit ---
+  // Zalo OA "Tiệm Nướng & Chill Xóm Lèo" — chỉ dùng cho lời dặn SAU KHI GỬI FORM (17-12-2026, chủ quán chốt): quán tự
+  // gửi tin cho khách đặt web từ OA này, khách nhắn vào cùng khung chat thì nhân viên thấy đủ đơn. Các nút Zalo
+  // khác trên site vẫn là số hotline 076 452 7336.
+  const ZALO_OA = 'https://zalo.me/2088563665550091969';
   const zaloForm = document.getElementById('zaloBookingForm');
   const KHOA_NHAP = 'xomleo_nhap_dat_ban';
   const O_NHAP = ['book_name', 'book_phone', 'book_date', 'book_time', 'book_guests', 'book_occasion', 'book_note'];
@@ -873,13 +877,17 @@ document.addEventListener('DOMContentLoaded', () => {
         else zaloForm.appendChild(trangThai);
       }
       trangThai.classList.toggle('o-xong', xong);
-      trangThai.textContent = cau;
+      // Cau "da gui" co link Zalo nen chen HTML (bien duy nhat la gio gui); boc span vi .o-loi la flex.
+      if (xong) trangThai.innerHTML = `<span>${cau}</span>`;
+      else trangThai.textContent = cau;
     };
     // Dung chung cho don y het da gui (chong trung don) va cho dong con lai sau khi thong bao
-    // "Da gui" dong: cung mot cau da dich san trong js/ngon-ngu.js.
+    // "Da gui" dong: cung mot cau da dich san trong js/ngon-ngu.js. Tu 17-12-2026 dan khach nhan Zalo
+    // (truoc do: "quan se goi xac nhan") — dong thong bao roi thi day la cho duy nhat con loi dan.
+    const moLinkZalo = `<a href="${ZALO_OA}" target="_blank" rel="noopener noreferrer" class="underline font-bold">`;
     const baoDaGui = (luc, isEnglish) => baoTrangThai(isEnglish
-      ? dichJs('This booking was already sent at {0} — the restaurant will call to confirm. To change it, call +84 76 452 7336.', luc)
-      : `Đơn này đã gửi lúc ${luc} — quán sẽ gọi xác nhận. Muốn đổi thông tin thì gọi 076 452 7336.`, true);
+      ? dichJs('This booking was sent at {0} but is not confirmed yet — {1}message us on Zalo{2} with your phone number so our staff can check your table. To change it, call +84 76 452 7336.', luc, moLinkZalo, '</a>')
+      : `Đơn này đã gửi lúc ${luc} nhưng bàn chưa được xác nhận — ${moLinkZalo}nhắn Zalo cho quán</a> kèm số điện thoại để nhân viên kiểm tra bàn. Muốn đổi thông tin thì gọi 076 452 7336.`, true);
     const gioGui = (ms, isEnglish) => new Date(ms).toLocaleTimeString(isEnglish ? 'en-GB' : 'vi-VN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
 
     // Chặn chọn ngày quá khứ ở native date picker
@@ -1178,19 +1186,24 @@ document.addEventListener('DOMContentLoaded', () => {
       const safePhone = escapeHTML(phone);
       const safeGuests = escapeHTML(guests);
 
-      // Hẹn thời điểm xác nhận theo giờ Việt Nam (UTC+7), không theo múi giờ máy khách:
+      // Hẹn thời điểm trả lời theo giờ Việt Nam (UTC+7), không theo múi giờ máy khách:
       // trong giờ mở cửa 15:00–23:00 thì "trong ít phút", ngoài giờ thì "khi quán mở cửa".
       const vnHour = new Date(Date.now() + 7 * 3600 * 1000).getUTCHours();
       const trongGio = vnHour >= 15 && vnHour < 23;
-      const henXacNhan = isEnglish
+      const henTraLoi = isEnglish
         ? (trongGio ? dichJs('within a few minutes') : dichJs('once we open at 3pm (Vietnam time)'))
         : (trongGio ? 'trong ít phút' : 'khi quán mở cửa lúc 15:00');
-      const toastTitle = isEnglish ? dichJs('✨ Booking Request Sent!') : '✨ Đã gửi thông tin đặt bàn';
-      const toastDesc = isEnglish
-        ? dichJs('Thank you {0} for your reservation!', `<strong class="text-primary">${safeName}</strong>`) + '<br>' +
-          dichJs('Our staff will contact you at {0} {1} to confirm your booking.', `<strong class="text-primary">${safePhone}</strong>`, henXacNhan) +
-          `<br><span class="text-foreground/50 text-xs mt-1 block">📅 ${formattedDate} • 🕐 ${time} • 👥 ${dichJs('{0} guests', safeGuests)}</span>`
-        : `Cảm ơn <strong class="text-primary">${safeName}</strong> đã gửi thông tin đặt bàn!<br>Nhân viên của Tiệm Nướng & Chill Xóm Lèo sẽ liên hệ lại qua số <strong class="text-primary">${safePhone}</strong> ${henXacNhan} để xác nhận cho bạn nhé.<br><span class="text-foreground/50 text-xs mt-1 block">📅 ${formattedDate} • 🕐 ${time} • 👥 ${safeGuests} khách</span>`;
+      // 17-12-2026 (chủ quán chốt): dặn khách NHẮN ZALO cho quán, thay câu "nhân viên sẽ liên hệ lại" — khách đọc
+      // câu cũ là ngồi chờ, trong khi quán cần trò chuyện để xem bàn và gửi định vị. Trang tiếng nước ngoài thêm
+      // câu cho khách không dùng Zalo (form nhận cả số WhatsApp).
+      const dam = (chu) => `<strong class="text-primary">${chu}</strong>`;
+      const toastTitle = isEnglish ? dichJs('One more step: message us on Zalo') : 'Còn một bước: nhắn quán trên Zalo';
+      const toastDesc = (isEnglish
+        ? [dichJs('We have your details, {0}, but your table is not confirmed yet.', dam(safeName)),
+          dichJs('Tap the button and send us a short message with your number {0} — our staff will check your table and send you our location {1}.', dam(safePhone), henTraLoi),
+          dichJs('No Zalo? We will contact you at that number.')].join(/^(zh|ja)$/.test(XL_NN) ? '' : ' ')
+        : `Quán đã nhận thông tin của ${dam(safeName)} nhưng bàn ${dam('chưa được xác nhận')}. Bạn bấm nút dưới, nhắn quán một câu kèm số ${dam(safePhone)} để nhân viên kiểm tra bàn và gửi định vị cho bạn ${henTraLoi} nhé.`)
+        + `<span class="text-foreground/70 text-xs mt-2 block">📅 ${formattedDate} • 🕐 ${time} • 👥 ${isEnglish ? dichJs('{0} guests', safeGuests) : safeGuests + ' khách'}</span>`;
 
       const toast = document.createElement('div');
       toast.className = 'toast-dat-ban fixed top-10 left-1/2 -translate-x-1/2 bg-surface border border-primary/30 p-6 rounded-lg shadow-[0_10px_40px_rgba(160,63,0,0.15)] z-[9999] flex flex-col items-center text-center animate-fade-in max-w-sm w-11/12';
@@ -1200,36 +1213,30 @@ document.addEventListener('DOMContentLoaded', () => {
         <button type="button" data-toast-close class="absolute top-2 right-2 p-2 text-foreground/50 hover:text-foreground transition-colors" aria-label="${isEnglish ? dichJs('Close notification') : 'Đóng thông báo'}">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
-        <div data-ve-cho class="w-14 h-14 rounded-full bg-primary/10 flex flex-col items-center justify-center text-primary mb-4">
-          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-        </div>
-        <h4 class="text-lg font-serif text-primary mb-2">${toastTitle}</h4>
+        <h4 class="text-lg font-serif text-primary mt-4 mb-2">${toastTitle}</h4>
         <p class="text-sm text-foreground/80 font-light mb-4 leading-relaxed">${toastDesc}</p>
-        <a href="https://zalo.me/0764527336" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#0068FF] hover:bg-[#0055DD] text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 mb-3 shadow-lg hover:shadow-[#0068FF]/30 hover:-translate-y-0.5">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-          ${isEnglish ? dichJs('Chat via Zalo') : 'Nhắn qua Zalo'}
+        <a href="${ZALO_OA}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-[#0068FF] hover:bg-[#0055DD] text-white px-5 py-4 rounded-full text-sm font-bold uppercase tracking-wider transition-all duration-300 mb-4 shadow-lg hover:shadow-[#0068FF]/30 hover:-translate-y-0.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          ${isEnglish ? dichJs('Message us on Zalo') : 'Nhắn Zalo cho quán'}
         </a>
-        <div class="w-full bg-muted/20 h-1 mt-2 relative overflow-hidden rounded"><div class="absolute top-0 left-0 h-full w-full bg-primary animate-progress" style="transform-origin: left center; transform: scaleX(1);"></div></div>
       `;
       document.body.appendChild(toast);
 
       // Cập nhật lại Text nút submit
-      submitBtn.textContent = isEnglish ? dichJs('✓ BOOKING SENT!') : '✓ ĐÃ GỬI ĐẶT BÀN!';
+      submitBtn.textContent = isEnglish ? dichJs('✓ REQUEST SENT') : '✓ ĐÃ GỬI THÔNG TIN';
       submitBtn.removeAttribute('aria-busy');
 
-      // Dong toast: dung chung cho nut X va cho bo dem, de du dong bang cach nao thi form
-      // van duoc mo khoa lai (khong de nguoi dung ket o trang thai nut submit disabled).
-      // Form reset xong thi de lai mot dong co dinh duoi nut (29-10-2026): truoc day toast tu tat
-      // sau 8 giay (khi ve tau khong tai duoc) la khong con dau vet nao, khach quay lai — hoac agent
-      // AI dat ban ho, chup man hinh cham hon 8 giay — thay form trong tron, tuong chua gui duoc.
+      // Dong toast bang nut X hoac Esc thi form duoc mo khoa lai (khong de nguoi dung ket o trang
+      // thai nut submit disabled) va de lai mot dong co dinh duoi nut (29-10-2026): khach quay lai
+      // khong thay form trong tron ma tuong chua gui duoc.
+      // Toast KHONG tu tat (17-12-2026; truoc do tu tat sau 8 giay neu phieu khong tai duoc): no co nut
+      // khach phai bam (WCAG 2.2.1), tat mat thi khach khong biet phai nhan quan.
       const lucGui = gioGui(Date.now(), isEnglish);
       let daDong = false;
-      let hetGio;
       const bamEsc = (e) => { if (e.key === 'Escape') dongToast(); };
       const dongToast = () => {
         if (daDong) return;
         daDong = true;
-        clearTimeout(hetGio);
         document.removeEventListener('keydown', bamEsc);
         if (document.body.contains(toast)) {
           toast.style.opacity = '0';
@@ -1246,41 +1253,10 @@ document.addEventListener('DOMContentLoaded', () => {
       toast.querySelector('[data-toast-close]').addEventListener('click', dongToast);
       document.addEventListener('keydown', bamEsc);
 
-      // Tu dong an sau 8 giay — nhung DUNG DEM khi khach re chuot vao hoac Tab vao thong bao
-      // (vd dang doc lai so dien thoai, sap bam Zalo). Truoc 05-10-2026: 5 giay cung, khong
-      // dung duoc, ~40 chu + so dien thoai khong kip doc. Thanh chay ve bang scaleX
-      // (compositor) thay cho width.
-      const thanhChay = toast.querySelector('.animate-progress');
-      let conLai = 8000;
-      let batDau = 0;
-      let dangDem = false;
-      let giuLai = false; // da hien ve tau + nut "Luu ve" -> khong tu dong nua
-      const chayTiep = () => {
-        if (daDong || dangDem || giuLai) return;
-        dangDem = true;
-        batDau = Date.now();
-        thanhChay.style.transition = `transform ${conLai}ms linear`;
-        thanhChay.style.transform = 'scaleX(0)';
-        hetGio = setTimeout(dongToast, conLai);
-      };
-      const tamDung = () => {
-        if (daDong || !dangDem) return;
-        dangDem = false;
-        clearTimeout(hetGio);
-        conLai = Math.max(1200, conLai - (Date.now() - batDau));
-        thanhChay.style.transition = 'none';
-        thanhChay.style.transform = getComputedStyle(thanhChay).transform;
-      };
-      toast.addEventListener('pointerenter', tamDung);
-      toast.addEventListener('pointerleave', chayTiep);
-      toast.addEventListener('focusin', tamDung);
-      toast.addEventListener('focusout', (e) => { if (!toast.contains(e.relatedTarget)) chayTiep(); });
-      requestAnimationFrame(() => requestAnimationFrame(chayTiep));
-
-      // Ve tau (js/ve-tau.js): ve xong thi thay dau tich bang anh phieu "Yeu cau dat ban" + nut "Luu phieu"
-      // (truoc 29-10-2026: "Ve dat ban" / "Luu ve tau" — khach tuong da dat xong). Thong bao da
-      // co nut can bam thi KHONG duoc tu bien mat (WCAG 2.2.1) — tat bo dem, khach tu dong bang X / Esc.
-      // Khong tai duoc file ve thi thong bao giu nguyen nhu truoc (dau tich + tu dong sau 8 giay).
+      // Ve tau (js/ve-tau.js): ve xong thi them anh phieu "Yeu cau dat ban" + nut "Luu phieu" (truoc
+      // 29-10-2026: "Ve dat ban" / "Luu ve tau" — khach tuong da dat xong). Tu 17-12-2026 phieu nam DUOI nut
+      // Zalo: viec can lam truoc la nhan quan, va phieu hien cham khong day nut chay khoi ngon tay khach.
+      // Khong tai duoc file ve thi thong bao chi khong co phieu.
       const tenVe = String(name).trim();
       let VE = null;
       // Ve in CHU hien thi cua lua chon dip (trang /zh/… dich chu nhung value van tieng Viet de
@@ -1294,28 +1270,21 @@ document.addEventListener('DOMContentLoaded', () => {
         anh.width = 1080;
         anh.height = 1350;
         anh.alt = isEnglish
-          ? dichJs('Booking request from {0}: {1} at {2}, {3} guests — awaiting a confirmation call', tenVe, formattedDate, time, guests)
-          : `Yêu cầu đặt bàn của ${tenVe}: ngày ${formattedDate} lúc ${time}, ${guests} khách — chờ quán gọi xác nhận`;
+          ? dichJs('Booking request from {0}: {1} at {2}, {3} guests — not confirmed yet, message us on Zalo', tenVe, formattedDate, time, guests)
+          : `Yêu cầu đặt bàn của ${tenVe}: ngày ${formattedDate} lúc ${time}, ${guests} khách — chưa xác nhận, nhắn Zalo cho quán để xác nhận`;
         anh.src = c.toDataURL('image/jpeg', 0.86);
-        const cho = toast.querySelector('[data-ve-cho]');
-        if (cho) cho.replaceWith(anh);
         const nut = document.createElement('button');
         nut.type = 'button';
-        nut.className = 'inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3';
+        // Nut phu (vien, khong nen): nut chinh cua thong bao la nut Zalo.
+        nut.className = 'inline-flex items-center gap-2 border border-primary/30 text-primary px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider';
         nut.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>'
           + (isEnglish ? dichJs('Save request') : 'Lưu phiếu');
-        const zalo = toast.querySelector('a[href*="zalo.me"]');
-        if (zalo) zalo.insertAdjacentElement('beforebegin', nut);
-        else toast.appendChild(nut);
+        toast.append(anh, nut);
         nut.addEventListener('click', async () => {
           const cach = await VE.luu(c, isEnglish);
           if (cach !== 'cancel') XL_DO.gui('save_ticket', { method: cach });
         });
-        giuLai = true;
-        dangDem = false;
-        clearTimeout(hetGio);
-        if (thanhChay && thanhChay.parentElement) thanhChay.parentElement.remove();
-      }).catch(() => { /* khong ve duoc thi giu thong bao nhu cu */ });
+      }).catch(() => { /* khong ve duoc thi thong bao khong co phieu */ });
     });
   }
 
