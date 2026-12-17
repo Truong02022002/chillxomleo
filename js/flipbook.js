@@ -34,6 +34,9 @@
 
   var BASE = sec.getAttribute('data-fb-base') || '';
   var WORD = sec.getAttribute('data-fb-word') || 'Trang';
+  // Thay anh trong img/menu-pages/ ma giu ten file (vi du sua gia) thi tang so nay. sw.js tra ban da luu
+  // truoc roi moi tai ban moi, nen URL khong doi thi khach tung xem menu con thay gia cu o lan vao ke tiep.
+  var ANH_V = '?v2';
 
   var pages = Array.prototype.slice.call(srcList.querySelectorAll('li')).map(function (li) {
     return {
@@ -100,9 +103,9 @@
     var im = imgs[i];
     if (!im || im.getAttribute('src')) return;
     var n = pages[i].img;
-    im.srcset = BASE + n + '-sm.webp 640w, ' + BASE + n + '.webp 1086w';
+    im.srcset = BASE + n + '-sm.webp' + ANH_V + ' 640w, ' + BASE + n + '.webp' + ANH_V + ' 1086w';
     im.sizes = hiRes ? SIZES_HI : SIZES_LO;
-    im.src = BASE + n + '-sm.webp';
+    im.src = BASE + n + '-sm.webp' + ANH_V;
   }
 
   function setHiRes(on) {
