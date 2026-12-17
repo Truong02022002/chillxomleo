@@ -12,6 +12,8 @@
 // 22-11-2026 (chu site, xem anh khach chup): "Yeu cau dat ban" van bi doc thanh dat xong -> tieu de 2 dong
 // "Yeu cau dat ban / da duoc gui", con dau "Da gui · cho goi xac nhan" -> "Chua xac nhan · cho quan lien he lai"
 // (chu site chot chu "lien he lai", khong phai "goi lai" — quan co the nhan Zalo chu khong chi goi).
+// 17-12-2026 (chu site): dong duoi con dau "Cho quan lien he lai" -> "Nhan Zalo de xac nhan" — quan muon khach
+// nhan truoc de xem ban va gui dinh vi, khong de khach ngoi cho.
 window.XL_VE = (function () {
   const W = 1080, H = 1350;
   // Theo giao dien 10-10-2026 ("go + giay da", style.css NANG CAP 9) tu 29-10-2026: tieu de + so = Oswald
@@ -165,7 +167,7 @@ window.XL_VE = (function () {
     x.textAlign = 'center';
     x.fillText(vua(x, en ? t('NOT CONFIRMED') : 'CHƯA XÁC NHẬN', '600 {c}px ' + HOA, 36, 216, 24), 0, 4);
     // Dong duoi: dai qua khung trong (216px) thi bot gian chu roi bot co chu
-    const duoi = en ? t('AWAITING CALL-BACK') : 'CHỜ QUÁN LIÊN HỆ LẠI';
+    const duoi = en ? t('MESSAGE US ON ZALO') : 'NHẮN ZALO ĐỂ XÁC NHẬN';
     let coDuoi = 15, gianDuoi = en ? 1.5 : 3;
     const rongDuoi = () => { x.font = '700 ' + coDuoi + 'px ' + SANS; return [...duoi].reduce((a, k) => a + x.measureText(k).width, 0) + gianDuoi * ([...duoi].length - 1); };
     while (rongDuoi() > 216 && gianDuoi > 1) gianDuoi -= 0.5;

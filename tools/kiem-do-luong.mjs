@@ -282,11 +282,28 @@ await sleep(2500);
       && typeof d.first_source === 'string' && d.first_source.length > 0 && /^http:\/\/127\.0\.0\.1:\d+\//.test(d.landing_url || ''),
     'ban gui app: +' + (donApp.length - truocApp1) + ' ' + JSON.stringify(d));
 }
-// Dong thong bao "Da gui" (bam X; bo dem 8 giay goi dung ham dong nay) -> form reset nhung con mot
-// dong co dinh duoi nut kieu "xong" (29-10-2026): truoc day dong xong la khong con dau vet don da di.
+// 17-12-2026 (chu quan chot): gui xong thi dan khach NHAN ZALO OA cua quan — cung khung chat voi tin tu dong
+// quan gui khach dat web — chu khong dan ngoi cho quan goi lai. Nut Zalo phai la nut DAU TIEN cua thong bao.
+const ZALO_OA = 'https://zalo.me/2088563665550091969';
+const HUA_GOI_LAI = /liên hệ lại|gọi lại|gọi xác nhận/;
+{
+  const n = JSON.parse(await ev(`JSON.stringify((function(){
+    var t = document.querySelector('.toast-dat-ban');
+    if (!t) return { co: false };
+    var nut = t.querySelector('a[href], button:not([data-toast-close])');
+    return { co: true, nutDau: nut ? (nut.getAttribute('href') || nut.textContent) : '', chu: t.textContent.replace(/\\s+/g, ' ').trim(), alt: (t.querySelector('img') || {}).alt || '' };
+  })())`));
+  bao('Gui xong -> noi ro ban CHUA xac nhan, nut dau tien mo Zalo OA cua quan, khong hua goi lai',
+    n.co && n.nutDau === ZALO_OA && /chưa được xác nhận/.test(n.chu) && !HUA_GOI_LAI.test(n.chu + ' ' + n.alt), JSON.stringify(n));
+}
+await thuBam('Nut Zalo trong thong bao da gui -> chat_open/zalo/toast', '.toast-dat-ban a[href*="zalo.me"]', 'chat_open',
+  (t) => (t.chat_channel === 'zalo' && t.cta_position === 'toast' ? null : 'tham so sai: ' + JSON.stringify(t)));
+// Dong thong bao "Da gui" (bam X) -> form reset nhung con mot dong co dinh duoi nut kieu "xong"
+// (29-10-2026): truoc day dong xong la khong con dau vet don da di. Tu 17-12-2026 dong nay co link Zalo OA.
 const dongTrangThai = () => ev(`JSON.stringify((function(){
   var p = document.getElementById('booking-trang-thai');
-  return { cau: p ? p.textContent : '', xong: !!p && p.classList.contains('o-xong'), hien: !!p && getComputedStyle(p).display !== 'none' };
+  var a = p && p.querySelector('a[href]');
+  return { cau: p ? p.textContent : '', link: a ? a.getAttribute('href') : '', xong: !!p && p.classList.contains('o-xong'), hien: !!p && getComputedStyle(p).display !== 'none' };
 })())`).then(JSON.parse);
 {
   await ev(`(function(){ var b = document.querySelector('.toast-dat-ban [data-toast-close]'); if (b) b.click(); return !!b; })()`);
@@ -294,8 +311,8 @@ const dongTrangThai = () => ev(`JSON.stringify((function(){
   const s = await dongTrangThai();
   const conToast = await ev(`!!document.querySelector('.toast-dat-ban')`);
   const tenTrong = await ev(`(document.getElementById('book_name') || {}).value === ''`);
-  bao('Dong thong bao "Da gui" -> form reset, CON dong "da gui luc" kieu xong duoi nut',
-    /đã gửi lúc/.test(s.cau) && s.xong && s.hien && !conToast && tenTrong, JSON.stringify({ ...s, conToast, tenTrong }));
+  bao('Dong thong bao "Da gui" -> form reset, CON dong "da gui luc" kieu xong duoi nut, co link nhan Zalo OA',
+    /đã gửi lúc/.test(s.cau) && s.xong && s.hien && !conToast && tenTrong && s.link === ZALO_OA && !HUA_GOI_LAI.test(s.cau), JSON.stringify({ ...s, conToast, tenTrong }));
 }
 
 // Chong trung don (26-10-2026): mo lai trang (nhu tab moi), het khoa 30 s, gui y het don vua
