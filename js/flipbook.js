@@ -36,7 +36,7 @@
   var WORD = sec.getAttribute('data-fb-word') || 'Trang';
   // Thay anh trong img/menu-pages/ ma giu ten file (vi du sua gia) thi tang so nay. sw.js tra ban da luu
   // truoc roi moi tai ban moi, nen URL khong doi thi khach tung xem menu con thay gia cu o lan vao ke tiep.
-  var ANH_V = '?v2';
+  var ANH_V = '?v3';
 
   var pages = Array.prototype.slice.call(srcList.querySelectorAll('li')).map(function (li) {
     return {

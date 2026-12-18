@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://xomleo.vn/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/en/" />
@@ -16,7 +16,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/en/" />
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/about/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/about/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/about-en/" />
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/about-en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/about/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/about-en/" />
@@ -1199,7 +1199,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/zh/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/en/" />
@@ -1212,7 +1212,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/ko/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/en/" />
@@ -1225,7 +1225,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/ja/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/en/" />
@@ -1238,7 +1238,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/ru/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/en/" />
@@ -1251,7 +1251,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/th/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/en/" />
@@ -1264,7 +1264,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/zh/about/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/about/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/about-en/" />
@@ -1277,7 +1277,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/ko/about/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/about/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/about-en/" />
@@ -1290,7 +1290,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/ja/about/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/about/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/about-en/" />
@@ -1303,7 +1303,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/ru/about/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/about/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/about-en/" />
@@ -1316,7 +1316,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/th/about/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/about/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/about-en/" />
@@ -4332,7 +4332,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong-en/" />
@@ -4345,7 +4345,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong-en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong-en/" />
@@ -4462,7 +4462,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/ru/chon-quan-nuong-da-lat/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/chon-quan-nuong-da-lat/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/chon-quan-nuong-da-lat-en/" />
@@ -4488,7 +4488,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/zh/dat-ban-truoc-o-da-lat-co-can-khong/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong-en/" />
@@ -4501,7 +4501,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/ko/dat-ban-truoc-o-da-lat-co-can-khong/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong-en/" />
@@ -4514,7 +4514,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/ja/dat-ban-truoc-o-da-lat-co-can-khong/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong-en/" />
@@ -4527,7 +4527,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/ru/dat-ban-truoc-o-da-lat-co-can-khong/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong-en/" />
@@ -4540,7 +4540,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/th/dat-ban-truoc-o-da-lat-co-can-khong/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/dat-ban-truoc-o-da-lat-co-can-khong-en/" />
