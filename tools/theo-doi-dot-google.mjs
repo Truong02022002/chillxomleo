@@ -60,10 +60,17 @@ export function ngayXong(inc) {
 // "Released the ..." phai dung dau cau va viet hoa: cau bao truoc co "scheduled to be released" (chu thuong).
 const daChay = (t) => /^\s*Released\b/.test(t) || /\b(began|begun|started) rolling out\b|\bis (now )?rolling out\b|\brollout (has )?(began|begun|started)\b/i.test(t);
 const RE_BAO_TRUOC = /\bpre-?announce|\bscheduled to (be )?(release|roll)|\bwill (begin|start) (rolling|to roll)|\bcoming (weeks|days)\b/i;
+// Google co the bao muon: ban cap nhat dang 16-12-2026 ghi "Released the December 2026 core update on December 2,
+// 2026." -> ngay chay la 02-12 trong cau, khong phai ngay dang thong bao (issue #25 bao nham 16-12, keo theo sai
+// ky truoc de xuat GSC). Bo URL <...> truoc khi do de dau cham trong URL khong cat cau.
+const ngayTrongCau = (t) => {
+  const m = t.replace(/<[^>]*>/g, '').match(/^\s*Released\b[^.]*?\bon ([A-Z][a-z]+) (\d{1,2}), (\d{4})/);
+  return m && THANG[m[1]] ? `${m[3]}-${String(THANG[m[1]]).padStart(2, '0')}-${m[2].padStart(2, '0')}` : null;
+};
 export function ngayBatDau(inc) {
   const ds = [...(inc.updates || []), inc.most_recent_update].filter((u) => u && u.text);
-  const chay = ds.filter((u) => daChay(u.text) && (u.when || u.created)).map((u) => u.when || u.created).sort();
-  if (chay.length) return { ngay: ngayPacific(chay[0]) };
+  const chay = ds.filter((u) => daChay(u.text)).map((u) => ngayTrongCau(u.text) || ((u.when || u.created) ? ngayPacific(u.when || u.created) : null)).filter(Boolean).sort();
+  if (chay.length) return { ngay: chay[0] };
   if (ds.some((u) => RE_BAO_TRUOC.test(u.text))) return { baoTruoc: ngayPacific(inc.begin) };
   return { ngay: ngayPacific(inc.begin) };
 }

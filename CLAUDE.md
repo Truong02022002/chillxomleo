@@ -37,7 +37,7 @@ trang đang nhắc tới nó (VI, EN, 5 bản dịch, JSON-LD, bản lưu hang-d
 | Giá | Trung bình **250.000–300.000đ/người** cho bữa đầy đủ, ăn gọn 150.000–180.000đ. Giá in trên thực đơn **đã gồm VAT**. **Giá từng món theo máy tính tiền của quán** (chủ chốt 17-12-2026), chữ và số trên ảnh `img/menu-pages/` đã sửa theo; nhận file mới của thợ in thì soi lại giá trước khi thay, thay ảnh giữ tên thì tăng `ANH_V` trong `js/flipbook.js`; 68 món, 12.000–320.000đ; lẩu 300.000–320.000đ cho 4–6 người. **Không phụ thu cuối tuần, lễ.** Không combo / set menu theo đầu người. |
 | Tết | Phụ thu **8%** từ mùng 2 đến mùng 10. Tết Đinh Mùi 2027: **nghỉ 23 tháng Chạp (T7 30/1) đến hết mùng 1 (T7 6/2)**, mở lại mùng 2 (CN 7/2) đúng 15:00–23:00. Lịch này nằm ở 5 nơi — xem mục 4. |
 | Noel | Mùa Noel 2026: **góc check-in Noel riêng ở khu ngoài trời**, nhìn xuống thung lũng nhà kính — cây thông Noel, đèn trang trí sáng buổi tối, hộp quà / tuần lộc / ông già Noel, thêm bảng phấn + hoa trên bàn. Đang có, **gỡ sau 1/1/2027**; **chỉ dành cho khách ăn tại quán**. Đêm 24/12 như ngày thường (cùng thực đơn, giá, giờ). Bảng phấn "Noel no Anh No Money" trong ảnh chỉ là khẩu hiệu, không phải ưu đãi. Chưa có ảnh chụp chính góc Noel (chủ chốt 17-11-2026, bài `/check-in-noel-da-lat-xom-leo/`). |
-| Bếp, bàn | Nướng than tại bàn, **mỗi bàn đơn một bếp than rời**; ghép bàn thì bấy nhiêu bếp. Bàn gỗ dài kèm băng ghế. Bếp đốt **than hoa (than củi)**; **thịt ướp tại quán mỗi ngày**, không mua thịt ướp sẵn; **nước chấm bếp quán tự pha** (chủ chốt 26-11-2026). Chưa xác nhận, đừng viết: nhân viên nướng giúp khách; "ướp thảo mộc địa phương", "sốt độc quyền" (câu cũ ở trang chủ, /about/). |
+| Bếp, bàn | Nướng than tại bàn, **mỗi bàn đơn một bếp than rời**; ghép bàn thì bấy nhiêu bếp. Bàn gỗ dài kèm băng ghế. Bếp đốt **than hoa (than củi)**; **thịt ướp tại quán mỗi ngày**, không mua thịt ướp sẵn; **nước chấm bếp quán tự pha** (chủ chốt 26-11-2026). Chưa xác nhận, đừng viết: nhân viên nướng giúp khách; "ướp thảo mộc địa phương", "sốt độc quyền" (đã bỏ khỏi trang chủ và /about/ ở 7 thứ tiếng, 17-12-2026). |
 | Khu ngồi | Khu trong nhà + khu mái che ngoài trời, cùng nhìn xuống thung lũng nhà kính Trại Mát. Ngoài trời **lạnh nhanh từ khoảng 19:00**; có mền và trà nóng. |
 | Đậu xe | Bãi trong khuôn viên **khoảng 15 ô tô**, xe máy miễn phí, lối vào đủ cho xe 16–29 chỗ quay đầu. |
 | Đoàn | Tối đa **60 người**; từ 10 người gọi trước. **Có đặt cọc**, mức không cố định (theo số người và có đặt món trước hay không). Trang trí sinh nhật / liên hoan **miễn phí**, báo lúc đặt bàn. Hoá đơn VAT: viết "hỏi và cung cấp thông tin lúc đặt bàn", chủ site không trả lời thêm. |
@@ -97,8 +97,8 @@ Drive bộ KOL). Ảnh AI (`E:\mon-an`, `E:\anh-mon-moi`, PNG 1086×1448 trong D
 dùng. Tên file tả nội dung ảnh, chữ-thường-gạch-ngang, không tên theo công dụng (`og-`,
 `hero-`) hay tiêu đề mục. WebP kèm biến thể `-640w/-960w/-1280w` và ba bản cắt `-16x9/-4x3/-1x1`
 cho ảnh bìa (`tools/anh-ti-le.mjs`). Alt tả đúng thứ trong ảnh, không trùng alt. Không cắt ảnh
-cho web (bộ TripAdvisor là ngoại lệ). Ảnh đổi tên từ 15-09 giữ tên cũ tới 2026-12-15
-(`tools/anh-doi-ten.json`).
+cho web (bộ TripAdvisor là ngoại lệ). Ảnh đổi tên từ 15-09 giữ tên cũ tới khi Search Console
+nhận ảnh tên mới (`tools/anh-doi-ten.json`; 17-12-2026 chưa kiểm được nên chưa xoá).
 
 **Đa ngôn ngữ:** tên quán, tên món, địa danh giữ tiếng Việt như kho; văn phong từng tiếng
 theo `tools/dich/HUONG-DAN.md`. Đổi một chữ ở bản VI là đổi id đoạn → phải dịch lại đoạn đó.
@@ -255,7 +255,10 @@ sửa hàng loạt.
   Tấn Phát, Phường 11", giá 100.000–200.000đ, Fanpage `nuongxomleo`, không link site (giờ 15–23 đúng).
   Wanderlog `place/details/118275` "Tiệm Nướng Xóm Lèo" là bản ghi trộn: place ID `ChIJQcvL-n2OpzER-x9SuaGmArk`
   (cid 13331401060499202043 — Maps mở ra ô trống) + điểm 4,1/9.189, mô tả thác nước / hồ Tuyền Lâm của nơi
-  khác, giờ 16–22, xếp "Campgrounds" → chủ báo sửa trên Wanderlog. Không có thảo luận về quán trên
+  khác, giờ 16–22, xếp "Campgrounds" → chủ báo sửa trên Wanderlog. Soát 17-12: 24h.com.vn (06-02-2026, "Nguồn:
+  tcdulichtphcm.vn") ghi giờ 16:00–23:00, "Khu quy hoạch Huỳnh Tấn Phát, Phường 11", không số nhà, không link;
+  zoomtravel.vn (06-04-2023) đúng số nhà nhưng giờ 16h–22h, Fanpage `nuongxomleo`, không link site
+  → chủ xin sửa giờ + thêm link. Không có thảo luận về quán trên
   Reddit / Foody / Lemon8. Không seed cộng đồng, không đăng bài lên Medium / LinkedIn / Substack để lấy hạng.
 - Không có số liệu đối thủ kiểu Ahrefs (DR, referring domain, tốc độ backlink): connector chưa
   cấp quyền; site quán địa phương không chạy chỉ tiêu "N backlink/tháng".
@@ -274,7 +277,13 @@ sửa hàng loạt.
   03-12 trước khi đợt tháng 12 chạy** (04-12), gộp `tools/them-about-cam-nang.mjs`: `Article.about` cho 19 bài cẩm
   nang về một điểm tham quan (sameAs Wikidata / Wikipedia soát toạ độ từng mục, 43 link 200; bài Dinh Bảo Đại
   `mentions` Person vua Bảo Đại — người được nhắc tới, không phải tác giả) + bỏ `about` trang chính sách / điều
-  khoản. Kỳ trước của đợt tháng 12 vì vậy chưa sạch (`tools/do-luong.md` mục 12, dòng 04-12).
+  khoản. **Soát 17-12: đợt này thật ra chạy từ 02-12** — Google đăng muộn ngày 16-12 ("Released … on December 2,
+  2026 … may take up to 3 weeks"), **chưa xong** → giữ yên site tới hết 7 ngày sau khi xong (nếu xong 23-12 thì
+  hết 30-12). Kỳ trước để xuất GSC là **25/11–01/12** (sạch: 7 ngày đó không đổi nội dung trang nào), không phải
+  09–15/12 như issue #25 / tin Telegram; kỳ sau không sạch vì các lần đẩy 04-12, 08-12, 15 → 17-12 nằm trong cửa
+  sổ. `theo-doi-dot-google.mjs` đã sửa để đọc ngày trong câu "Released … on <ngày>".
+- **January 2027 core update**: Google báo trước 16-12 (nhấn "freshness" và câu hỏi dài), chưa chạy → ở
+  `baoTruoc`. Khoảng trống giữa hai đợt có thể rất ngắn: việc chờ "sau D+7" gom sẵn, đẩy một lần ngay khi hết cửa sổ.
 - **03-12-2026 đã áp cùng một đợt** (chủ bảo sau khi soi theo bài "Schema Person / Profile page"): (2) đổi cụm
   từ `/duong-di/` + FAQ trang chủ, cả bốn script 11-11/12-11 dưới đây và việc 26-11 — chuỗi tach → dung → cache-bust
   → csp-hash → kiểm → kiem-sitemap --sua: kiem-schema 0/0, audit-links 0, vai-tro-trang 0×5, kiem-do-luong 41/41

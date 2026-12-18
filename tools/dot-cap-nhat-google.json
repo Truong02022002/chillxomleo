@@ -9,6 +9,15 @@
   ],
   "dot": [
     {
+      "key": "2026-12-core",
+      "ten": "December 2026 core update",
+      "loai": "core",
+      "batDau": "2026-12-02",
+      "xong": null,
+      "nguon": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
+      "ghiChu": "Google bao muon: ban cap nhat dang 16-12 08:35 PST ghi 'Released the December 2026 core update on December 2, 2026. ... The rollout may take up to 3 weeks to complete.' -> bat dau 02-12, du kien xong truoc khoang 23-12 (soat dashboard 17-12-2026: chua xong). Issue #25 ghi 'bat dau 2026-12-16' + ky truoc 09 -> 15-12 la SAI (lay nham ngay dang thong bao; da sua theo-doi-dot-google.mjs). Ky truoc dung: 25-11 -> 01-12, trung ky sau cua dot thang 11, site khong doi noi dung trong 7 ngay do. Trong cua so da co cac lan day 04-12 (lon), 08-12, 15-12, 16-12, 17-12 vi luc do dashboard chua bao dot da chay -> ky sau khong sach. Dot spam thang 12 (08 -> 09-12) nam gon ben trong."
+    },
+    {
       "key": "2026-12-spam",
       "ten": "December 2026 spam update",
       "loai": "spam",
@@ -61,6 +70,14 @@
     }
   ],
   "baoTruoc": [
+    {
+      "key": "2027-01-core",
+      "ten": "January 2027 core update",
+      "loai": "core",
+      "thongBao": "2026-12-16",
+      "nguon": "https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp",
+      "ghiChu": "16-12 14:51 PST: 'Preannounced the January 2027 core update, which focuses on improving how our systems evaluate content, including freshness, especially when people ask longer, more complex questions. ... This update is scheduled to be released in January 2027.' Soat dashboard 17-12-2026: chua chay. Dot thang 12 cho thay Google co the bao 'Released' tre 2 tuan -> khong doi thong bao moi ngung sua lon."
+    },
     {
       "key": "2026-12-core",
       "ten": "December 2026 core update",
