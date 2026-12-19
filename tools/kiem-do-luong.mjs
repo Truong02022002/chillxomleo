@@ -286,6 +286,12 @@ await sleep(2500);
 // quan gui khach dat web — chu khong dan ngoi cho quan goi lai. Nut Zalo phai la nut DAU TIEN cua thong bao.
 const ZALO_OA = 'https://zalo.me/2088563665550091969';
 const HUA_GOI_LAI = /liên hệ lại|gọi lại|gọi xác nhận/;
+// 19-12-2026 (chu quan chot): MOI nut / link Zalo tren site (nut noi, chan trang, link trong bai) dan Zalo OA
+// cua quan — khong con link Zalo ca nhan cua so hotline.
+{
+  const z = JSON.parse(await ev(`JSON.stringify([].map.call(document.querySelectorAll('a[href*="zalo.me"]'), function (a) { return a.getAttribute('href'); }))`));
+  bao('Moi link Zalo tren trang chu -> Zalo OA cua quan (nut noi + chan trang)', z.length >= 2 && z.every((h) => h === ZALO_OA), JSON.stringify(z));
+}
 {
   const n = JSON.parse(await ev(`JSON.stringify((function(){
     var t = document.querySelector('.toast-dat-ban');

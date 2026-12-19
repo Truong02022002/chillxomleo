@@ -810,7 +810,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : 'Đường truyền trục trặc nên quán chưa nhận được yêu cầu của bạn. Thông tin bạn nhập vẫn còn nguyên — bạn thử gửi lại, hoặc gọi/nhắn Zalo để quán giữ bàn ngay nhé.'}</p>
       <div class="flex flex-wrap justify-center gap-3">
         <a href="tel:0764527336" class="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">${isEnglish ? dichJs('Call +84 76 452 7336') : 'Gọi 076 452 7336'}</a>
-        <a href="https://zalo.me/0764527336" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#0068FF] hover:bg-[#0055DD] text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">${isEnglish ? dichJs('Chat via Zalo') : 'Nhắn qua Zalo'}</a>
+        <a href="https://zalo.me/2088563665550091969" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#0068FF] hover:bg-[#0055DD] text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider">${isEnglish ? dichJs('Chat via Zalo') : 'Nhắn qua Zalo'}</a>
       </div>
     `;
     document.body.appendChild(toast);
@@ -821,9 +821,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Zalo Booking Form Submit ---
-  // Zalo OA "Tiệm Nướng & Chill Xóm Lèo" — chỉ dùng cho lời dặn SAU KHI GỬI FORM (17-12-2026, chủ quán chốt): quán tự
+  // Zalo OA "Tiệm Nướng & Chill Xóm Lèo" — lời dặn SAU KHI GỬI FORM (17-12-2026, chủ quán chốt): quán tự
   // gửi tin cho khách đặt web từ OA này, khách nhắn vào cùng khung chat thì nhân viên thấy đủ đơn. Các nút Zalo
-  // khác trên site vẫn là số hotline 076 452 7336.
+  // khác trên site cũng dẫn về OA này từ 19-12-2026 (chủ quán chốt): nút nổi, chân trang, báo lỗi gửi form, link
+  // "Zalo" trong bài. Số 076 452 7336 vẫn là hotline gọi điện.
   const ZALO_OA = 'https://zalo.me/2088563665550091969';
   const zaloForm = document.getElementById('zaloBookingForm');
   const KHOA_NHAP = 'xomleo_nhap_dat_ban';
@@ -1376,7 +1377,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
           </svg>
         </a>
-        <a href="https://zalo.me/0764527336" target="_blank" rel="noopener noreferrer" class="floating-btn btn-zalo" data-tooltip="${nhan.zalo}" aria-label="${nhan.zaloDay}">
+        <a href="https://zalo.me/2088563665550091969" target="_blank" rel="noopener noreferrer" class="floating-btn btn-zalo" data-tooltip="${nhan.zalo}" aria-label="${nhan.zaloDay}">
           <svg viewBox="0 7.4 24 9.2" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></svg>
         </a>
       </div>
