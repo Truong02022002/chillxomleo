@@ -1368,8 +1368,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // `pathname.includes('/en/')` nhu khoi dat ban: bai viet ban EN nam o duong
     // dan dang `/thien-vien-truc-lam-en/`, khong co '/en/' nen se doan sai.
     const nhan = !XL_LA_VI
-      ? { vung: dichJs('Quick contact'), goi: dichJs('Call'), goiDay: dichJs('Call 076 452 7336'), zalo: dichJs('Chat on Zalo'), zaloDay: dichJs('Chat on Zalo 076 452 7336'), len: dichJs('Back to top') }
-      : { vung: 'Liên hệ nhanh', goi: 'Gọi ngay', goiDay: 'Gọi điện 076 452 7336', zalo: 'Chat Zalo', zaloDay: 'Chat Zalo 076 452 7336', len: 'Cuộn lên đầu trang' };
+      ? { vung: dichJs('Quick contact'), goi: dichJs('Call'), goiDay: dichJs('Call 076 452 7336'), zalo: dichJs('Chat on Zalo'), zaloDay: dichJs('Message the Xóm Lèo Zalo OA'), len: dichJs('Back to top') }
+      : { vung: 'Liên hệ nhanh', goi: 'Gọi ngay', goiDay: 'Gọi điện 076 452 7336', zalo: 'Chat Zalo', zaloDay: 'Nhắn Zalo OA Xóm Lèo', len: 'Cuộn lên đầu trang' };
     const floatingHTML = `
       <div class="floating-contact" role="complementary" aria-label="${nhan.vung}">
                 <a href="tel:0764527336" class="floating-btn btn-call" data-tooltip="${nhan.goi}" aria-label="${nhan.goiDay}">
