@@ -29,11 +29,11 @@ const escTT = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/<
 // hỗ trợ, số liệu lấy theo bản Việt, và có link về bản gốc (Google: nên nói rõ cách dùng AI khi điều đó
 // giúp người đọc đánh giá nội dung). {goc} = URL bản Việt. CSS: .ghi-chu-dich trong css/style.css.
 const GHI_CHU_DICH = {
-  zh: '本页由越南语原文翻译而成（AI 辅助翻译）。价格、营业时间以<a href="{goc}" hreflang="vi">越南语原文</a>为准；发现译文有误，请通过 Zalo 076 452 7336 告诉我们。',
-  ko: '이 페이지는 베트남어 원문을 AI의 도움을 받아 번역한 것입니다. 가격과 영업시간은 <a href="{goc}" hreflang="vi">베트남어 원문</a>을 기준으로 하며, 번역 오류는 Zalo 076 452 7336으로 알려 주세요.',
-  ja: 'このページはベトナム語の原文をAIの補助で翻訳したものです。料金・営業時間は<a href="{goc}" hreflang="vi">ベトナム語原文</a>を正とします。誤訳に気づいたら Zalo 076 452 7336 までお知らせください。',
-  ru: 'Эта страница переведена с вьетнамского оригинала с помощью ИИ. Цены и часы работы — по <a href="{goc}" hreflang="vi">вьетнамскому оригиналу</a>; об ошибках перевода сообщите в Zalo 076 452 7336.',
-  th: 'หน้านี้แปลจากต้นฉบับภาษาเวียดนามโดยมี AI ช่วย ราคาและเวลาเปิดทำการยึดตาม<a href="{goc}" hreflang="vi">ต้นฉบับภาษาเวียดนาม</a> พบคำแปลผิดแจ้งได้ทาง Zalo 076 452 7336',
+  zh: '本页由越南语原文翻译而成（AI 辅助翻译）。价格、营业时间以<a href="{goc}" hreflang="vi">越南语原文</a>为准；发现译文有误，请通过本店的 <a href="https://zalo.me/2088563665550091969" target="_blank" rel="noopener">Zalo OA</a> 告诉我们。',
+  ko: '이 페이지는 베트남어 원문을 AI의 도움을 받아 번역한 것입니다. 가격과 영업시간은 <a href="{goc}" hreflang="vi">베트남어 원문</a>을 기준으로 하며, 번역 오류는 저희 <a href="https://zalo.me/2088563665550091969" target="_blank" rel="noopener">Zalo OA</a>로 알려 주세요.',
+  ja: 'このページはベトナム語の原文をAIの補助で翻訳したものです。料金・営業時間は<a href="{goc}" hreflang="vi">ベトナム語原文</a>を正とします。誤訳に気づいたら当店の <a href="https://zalo.me/2088563665550091969" target="_blank" rel="noopener">Zalo OA</a> までお知らせください。',
+  ru: 'Эта страница переведена с вьетнамского оригинала с помощью ИИ. Цены и часы работы — по <a href="{goc}" hreflang="vi">вьетнамскому оригиналу</a>; об ошибках перевода сообщите в наш <a href="https://zalo.me/2088563665550091969" target="_blank" rel="noopener">Zalo OA</a>.',
+  th: 'หน้านี้แปลจากต้นฉบับภาษาเวียดนามโดยมี AI ช่วย ราคาและเวลาเปิดทำการยึดตาม<a href="{goc}" hreflang="vi">ต้นฉบับภาษาเวียดนาม</a> พบคำแปลผิดแจ้งได้ทาง <a href="https://zalo.me/2088563665550091969" target="_blank" rel="noopener">Zalo OA</a> ของร้าน',
 };
 function chenGhiChuDich(html, n, duongVi) {
   const chu = GHI_CHU_DICH[n.ma];
