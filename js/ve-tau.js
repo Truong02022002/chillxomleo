@@ -181,7 +181,7 @@ window.XL_VE = (function () {
     x.fillText('113 Huỳnh Tấn Phát', C1, 1094);
     x.fillStyle = MAU.nau; x.font = '400 27px ' + SANS;
     x.fillText(en ? t('Trai Mat, Da Lat · open 15:00–23:00') : 'Trại Mát, Đà Lạt · mở cửa 15:00–23:00', C1, 1140);
-    x.fillText(en ? t('Call / Zalo +84 76 452 7336') : 'Gọi / Zalo 076 452 7336', C1, 1180);
+    x.fillText(en ? t('Call +84 76 452 7336 · our Zalo OA') : 'Gọi 076 452 7336 · Zalo OA của quán', C1, 1180);
 
     x.fillStyle = MAU.dongSang; x.font = '600 26px ' + SANS;
     chuGian(x, 'XOMLEO.VN', W / 2, 1300, 9, 'center');
