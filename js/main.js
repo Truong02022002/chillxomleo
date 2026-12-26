@@ -1633,6 +1633,115 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // --- Giao dien 3D "sach dung noi" (26-12-2026, css/style.css NANG CAP 10) ---
+  // (a) Hero may tinh: tach svg tranh vom thanh 5 lop + thanh khung day, de HTML 7 trang chu khong phai doi.
+  // (b) Nghieng theo chuot: chi chuot that, tat khi giam chuyen dong; vong rAF tu dung khi da ve yen.
+  const tranhVom = document.querySelector('.canh-co-tich');
+  const manRong = window.matchMedia('(min-width: 1024px)');
+  const dungHop = () => {
+    const svg = tranhVom.querySelector('.cs-nen');
+    const canh = svg && svg.querySelector('g[clip-path]');
+    const ray = tranhVom.querySelector('.cs-ray');
+    if (!canh || !ray || canh.children.length !== 17) return; // tranh doi cau truc -> giu ban phang
+    const NS = 'http://www.w3.org/2000/svg';
+    const khungSvg = (lop) => {
+      const s = document.createElementNS(NS, 'svg');
+      s.setAttribute('viewBox', '0 0 440 470');
+      s.setAttribute('focusable', 'false');
+      if (lop) s.setAttribute('class', lop);
+      return s;
+    };
+    const con = Array.from(canh.children);
+    const hop = document.createElement('div');
+    hop.className = 'cs-hop';
+    // troi trang sao | rung xa | rung giua + nha kinh | cau (tau chay o day) | rung gan + nha go
+    [[0, 4], [4, 5], [5, 8], [8, 9], [9, 17]].forEach(([tu, den], i) => {
+      const lop = document.createElement('div');
+      lop.className = 'cs-lop cs-lop' + (i + 1);
+      const s = khungSvg();
+      con.slice(tu, den).forEach((n) => s.appendChild(n));
+      lop.appendChild(s);
+      if (i === 0) tranhVom.querySelectorAll('.cs-lap').forEach((n) => lop.appendChild(n));
+      if (i === 3) lop.appendChild(ray);
+      hop.appendChild(lop);
+    });
+    const vom = svg.querySelector(':scope > path');
+    const thanh = document.createDocumentFragment();
+    for (let z = 8; z >= 1; z--) {
+      const v = khungSvg('cs-vanh');
+      const p = vom.cloneNode();
+      p.setAttribute('stroke', z % 4 === 0 ? '#8E6B36' : '#4A3518');
+      p.setAttribute('stroke-width', '5');
+      v.appendChild(p);
+      v.style.transform = 'translateZ(' + (-4 * z) + 'px)';
+      thanh.appendChild(v);
+    }
+    vom.setAttribute('stroke-width', '5');
+    canh.remove();
+    svg.classList.add('cs-khung');
+    tranhVom.insertBefore(hop, svg);
+    tranhVom.insertBefore(thanh, svg);
+    tranhVom.classList.add('co-3d');
+  };
+  if (tranhVom) {
+    if (manRong.matches) dungHop();
+    else manRong.addEventListener('change', dungHop, { once: true });
+  }
+
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const itDong = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Mot vat: gia tri hien tai (x, y) duoi theo dich (dx, dy), ghi ra bien CSS qua ham ve
+    const taoVat = (ve, xong) => {
+      const v = { x: 0, y: 0, dx: 0, dy: 0, chay: false };
+      const buoc = () => {
+        v.x += (v.dx - v.x) * 0.12;
+        v.y += (v.dy - v.y) * 0.12;
+        if (Math.abs(v.dx - v.x) + Math.abs(v.dy - v.y) < 0.004) { v.x = v.dx; v.y = v.dy; v.chay = false; }
+        ve(v.x, v.y);
+        if (v.chay) requestAnimationFrame(buoc);
+        else if (xong && !v.dx && !v.dy) xong();
+      };
+      v.toi = (dx, dy) => {
+        v.dx = dx; v.dy = dy;
+        if (!v.chay) { v.chay = true; requestAnimationFrame(buoc); }
+      };
+      return v;
+    };
+    const viTri = (e, el) => {
+      const r = el.getBoundingClientRect();
+      return [((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1];
+    };
+
+    const hero = document.querySelector('.hero-go');
+    const phai = hero && hero.querySelector('.hero-go-phai');
+    if (phai) {
+      const vat = taoVat((x, y) => {
+        phai.style.setProperty('--mx', x.toFixed(3));
+        phai.style.setProperty('--my', y.toFixed(3));
+      });
+      hero.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'mouse' && manRong.matches && !itDong.matches) vat.toi(...viTri(e, hero));
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => vat.toi(0, 0));
+    }
+
+    // The: vung nhan chuot (host) dung yen, vat nghieng la con neu co
+    document.querySelectorAll('.the-mon-luoi > li, .review-card, .blog-item').forEach((host) => {
+      const el = host.querySelector(':scope > .the-mon') || host;
+      const goc = el === host ? 5 : 11;
+      const vat = taoVat((x, y) => {
+        el.style.setProperty('--rx', (-y * goc).toFixed(2) + 'deg');
+        el.style.setProperty('--ry', (x * goc).toFixed(2) + 'deg');
+      }, () => el.classList.remove('n3d'));
+      host.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || itDong.matches) return;
+        el.classList.add('n3d');
+        vat.toi(...viTri(e, host));
+      }, { passive: true });
+      host.addEventListener('pointerleave', () => vat.toi(0, 0));
+    });
+  }
+
   // --- Sao danh gia bai viet (27-10-2026) ---
   // Khoi <section class="sao-bai"> cuoi bai do tools/sao-bai.mjs chen va ghi so: diem + so luot chi
   // hien (va chi khai schema) khi bai co tu 5 phieu that. Khoi nay chi lo phan BAM: hien 5 nut sao,
