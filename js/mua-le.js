@@ -94,12 +94,7 @@
         ? [t('Happy Lunar New Year'), t('Chúc Mừng Năm Mới · Year of the {0} {1}', t(giap.en), namTet)]
         : ['Cung Chúc Tân Xuân', 'Xuân ' + giap.vi + ' ' + namTet + ' · Ga Xóm Lèo'];
     }
-    // Noel keo tu 1/12 den het 1/1: tu 27/12 doi sang chuc nam moi.
-    var x = new Date(nay), m = x.getUTCMonth(), dd = x.getUTCDate();
-    var namMoi = m === 11 ? x.getUTCFullYear() + 1 : x.getUTCFullYear();
-    var tet = (m === 11 && dd >= 27) || (m === 0 && dd === 1);
-    if (en) return tet ? [t('Happy New Year {0}', namMoi), t('Bonne Année · Xom Leo Station')] : [t('Merry Christmas'), t('Joyeux Noël · Xom Leo Station')];
-    return tet ? ['Chúc Mừng Năm Mới ' + namMoi, 'Bonne Année · Ga Xóm Lèo'] : ['Giáng Sinh An Lành', 'Joyeux Noël · Ga Xóm Lèo'];
+    return en ? [t('Merry Christmas'), t('Joyeux Noël · Xom Leo Station')] : ['Giáng Sinh An Lành', 'Joyeux Noël · Ga Xóm Lèo'];
   }
 
   // ---------- Lich Tet: pha hien tai ----------

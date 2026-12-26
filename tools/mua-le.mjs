@@ -4,14 +4,15 @@
  *
  * Doan script (DOAN ben duoi) chay truoc khi trang hien, tinh ngay theo GIO VIET NAM (UTC+7,
  * khach o nuoc ngoai van thay dung mua cua quan) va:
- *   - Noel : 1/12 -> het 1/1 (tu 27/12 loi chuc doi sang chuc nam moi — js/mua-le.js)
- *   - Tet  : 16 ngay truoc mung 1 (~ra ram thang Chap) -> het ram thang Gieng (mung 1 + 14)
+ *   - Noel : 1/12 -> het 25/12
+ *   - Tet  : 26/12 -> het ram thang Gieng (mung 1 + 14). Chu site doi 26-12-2026: het Noel la qua Tet
+ *            luon (truoc do Noel keo toi 1/1, Tet bat 16 ngay truoc mung 1).
  *   - con lai: khong lam gi, khong tai them byte nao.
  * Trong mua: dat <html data-mua="noel|tet"> ngay, nhung CHI nap css/mua-le.min.css + js/mua-le.min.js
  * (chen do trang tri + thong bao lich Tet) SAU su kien 'load'. Do A/B 27-09-2026 (Slow 4G + CPU x4,
  * 6 vong xen ke): nap ngay tu <head> thi hai file tranh bang thong voi font tieu de -> LCP h1
  * cham 200-300ms; doi 'load' thi het. Ngoai mua: LCP y nhu truoc (2444 vs 2460ms).
- * Tet va Noel khong bao gio trung nhau (mung 1 som nhat 21/1 -> Tet bat som nhat 5/1).
+ * Tet noi ngay sau Noel, khong trung nhau.
  *
  * Ngay mung 1 Tet (duong lich, lich am Viet Nam UTC+7) ghi san toi 2036 — BANG_TET. Het bang
  * thi chi con Noel. Lich NGHI Tet cua quan nam o LICH_TET trong js/mua-le.js (tung nam, chu
@@ -58,7 +59,7 @@ function doan() {
     'q=/[?&]mua=([a-z-]*)/.exec(location.search),p=q&&/^(noel|tet|thuong)$/.test(q[1])?q[1]:"";' +
     'for(k in T){t=Date.parse(k+"-"+T[k]+"T00:00:00Z");if(t+15*N>n)break;t=0}' +
     'k=new Date(n);k=k.getUTCMonth()*100+k.getUTCDate();' +
-    'm=t&&n>=t-16*N?"tet":k>=1101||k<2?"noel":"";' +
+    'm=t&&n>=Date.UTC(new Date(t).getUTCFullYear()-1,11,26)?"tet":k>=1101&&k<1126?"noel":"";' +
     'try{if(q){if(p)sessionStorage.setItem("mua",p);else sessionStorage.removeItem("mua")}else p=sessionStorage.getItem("mua")||""}catch(e){}' +
     'if(p){m=p=="thuong"?"":p;h.setAttribute("data-mua-thu",p)}' +
     'window.xomleoMua={mua:m,tet:t};' +
@@ -106,10 +107,10 @@ if (process.argv.includes('--lich')) {
   // Moc chuyen mua dung 00:00 gio Viet Nam, bat ke mui gio cua may khach.
   const moc = [
     ['2026-11-30T23:59:59+07:00', ''], ['2026-12-01T00:00:00+07:00', 'noel'],
-    ['2027-01-01T23:59:59+07:00', 'noel'], ['2027-01-02T00:00:00+07:00', ''],
-    ['2027-01-20T23:59:59+07:00', ''], ['2027-01-21T00:00:00+07:00', 'tet'],
+    ['2026-12-25T23:59:59+07:00', 'noel'], ['2026-12-26T00:00:00+07:00', 'tet'],
+    ['2027-01-01T12:00:00+07:00', 'tet'],
     ['2027-02-20T23:59:59+07:00', 'tet'], ['2027-02-21T00:00:00+07:00', ''],
-    ['2027-12-24T20:00:00-08:00', 'noel'], ['2028-01-09T23:59:59+07:00', ''], ['2028-01-10T00:00:00+07:00', 'tet'],
+    ['2027-12-24T20:00:00-08:00', 'noel'], ['2027-12-25T23:59:59+07:00', 'noel'], ['2027-12-26T00:00:00+07:00', 'tet'],
   ];
   let sai = 0;
   for (const [t, mong] of moc) {

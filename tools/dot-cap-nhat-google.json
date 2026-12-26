@@ -13,9 +13,9 @@
       "ten": "December 2026 core update",
       "loai": "core",
       "batDau": "2026-12-02",
-      "xong": null,
+      "xong": "2026-12-18",
       "nguon": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
-      "ghiChu": "Google bao muon: ban cap nhat dang 16-12 08:35 PST ghi 'Released the December 2026 core update on December 2, 2026. ... The rollout may take up to 3 weeks to complete.' -> bat dau 02-12, du kien xong truoc khoang 23-12 (soat dashboard 17-12-2026: chua xong). Issue #25 ghi 'bat dau 2026-12-16' + ky truoc 09 -> 15-12 la SAI (lay nham ngay dang thong bao; da sua theo-doi-dot-google.mjs). Ky truoc dung: 25-11 -> 01-12, trung ky sau cua dot thang 11, site khong doi noi dung trong 7 ngay do. Trong cua so da co cac lan day 04-12 (lon), 08-12, 15-12, 16-12, 17-12 vi luc do dashboard chua bao dot da chay -> ky sau khong sach. Dot spam thang 12 (08 -> 09-12) nam gon ben trong."
+      "ghiChu": "Google bao muon: ban cap nhat dang 16-12 08:35 PST ghi 'Released the December 2026 core update on December 2, 2026. ... The rollout may take up to 3 weeks to complete.' -> bat dau 02-12, du kien xong truoc khoang 23-12 (soat dashboard 17-12-2026: chua xong). 18-12 02:09 PST: 'The rollout was complete as of December 18, 2026.' (soat 26-12-2026) -> giu yen site toi het 25-12, ky sau 19-12 -> 25-12. Issue #25 ghi 'bat dau 2026-12-16' + ky truoc 09 -> 15-12 la SAI (lay nham ngay dang thong bao; da sua theo-doi-dot-google.mjs). Ky truoc dung: 25-11 -> 01-12, trung ky sau cua dot thang 11, site khong doi noi dung trong 7 ngay do. Trong cua so da co cac lan day 04-12 (lon), 08-12, 15-12, 16-12, 17-12 vi luc do dashboard chua bao dot da chay -> ky sau khong sach. Dot spam thang 12 (08 -> 09-12) nam gon ben trong."
     },
     {
       "key": "2026-12-spam",

@@ -236,7 +236,7 @@ sửa hàng loạt.
 | Giám sát uptime, Telegram | `tools/giam-sat-uptime.md` |
 | Bản đồ tên ảnh cũ → mới | `tools/anh-doi-ten.json` |
 | Khung bài mới (nav, footer, JSON-LD) | `tools/tao-bai-nhap.mjs` (bài khung `quan-nuong-da-lat-view-xe-lua`) |
-| Mùa lễ Noel/Tết (tự bật theo ngày) | `js/mua-le.js`, `css/mua-le.css`, `tools/mua-le.mjs` |
+| Mùa lễ Noel/Tết (tự bật theo ngày: Noel 1/12 → 25/12, Tết 26/12 → rằm tháng Giêng — chủ chốt 26-12-2026) | `js/mua-le.js`, `css/mua-le.css`, `tools/mua-le.mjs` |
 
 ## 8. Việc cố ý để nguyên hoặc đang chờ chủ site
 
@@ -282,6 +282,7 @@ sửa hàng loạt.
   hết 30-12). Kỳ trước để xuất GSC là **25/11–01/12** (sạch: 7 ngày đó không đổi nội dung trang nào), không phải
   09–15/12 như issue #25 / tin Telegram; kỳ sau không sạch vì các lần đẩy 04-12, 08-12, 15 → 17-12 nằm trong cửa
   sổ. `theo-doi-dot-google.mjs` đã sửa để đọc ngày trong câu "Released … on <ngày>".
+  **Đã xong 18-12** (soát dashboard 26-12) → cửa sổ giữ yên hết 25-12; kỳ sau 19-12 → 25-12.
 - **January 2027 core update**: Google báo trước 16-12 (nhấn "freshness" và câu hỏi dài), chưa chạy → ở
   `baoTruoc`. Khoảng trống giữa hai đợt có thể rất ngắn: việc chờ "sau D+7" gom sẵn, đẩy một lần ngay khi hết cửa sổ.
 - **03-12-2026 đã áp cùng một đợt** (chủ bảo sau khi soi theo bài "Schema Person / Profile page"): (2) đổi cụm
