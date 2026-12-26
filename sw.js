@@ -5,7 +5,7 @@
 
 // Doi CACHE_VERSION moi khi bump cache-buster cua CSS/JS: handler 'activate'
 // se xoa het cache khong khop prefix, tranh de lai entry cua phien ban cu.
-const CACHE_VERSION = 'xomleo-a29f2f16';
+const CACHE_VERSION = 'xomleo-02decfe2';
 // Truoc day co them STATIC_CACHE rieng, nhung moi duong DOC deu dung RUNTIME_CACHE
 // nen 5 asset precache tai ve xong khong ai doc, sau do bi tai lai lan nua.
 // Dung chung mot cache de precache thuc su co tac dung.
@@ -24,7 +24,7 @@ const STATIC_PATTERNS = [
   /\/css\//,
   /\/js\//,
   /\/fonts\/.*\.woff2?$/,   // 3 file font self-host, truoc day khong khop pattern nao
-  /\/img\/.*\.(webp|jpg|jpeg|png|ico|svg)$/,  // gom 18 trang menu lat gio
+  /\/img\/.*\.(webp|jpg|jpeg|png|ico|svg)$/,  // gom 20 trang menu lat gio
   /\/uploads\/.*\.(webp|jpg|jpeg|png|ico|svg|mp4|webm|woff2?)$/
 ];
 

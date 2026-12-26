@@ -10,7 +10,7 @@
  * De o HTML chu khong nhet vao JS de /menu-en/ dung lai y nguyen file nay,
  * chi khac phan chu.
  *
- * Anh KHONG dat loading="lazy": 18 to giay chong len nhau cung mot cho nen
+ * Anh KHONG dat loading="lazy": 20 to giay chong len nhau cung mot cho nen
  * trinh duyet coi tat ca deu trong tam nhin va tai het mot luc. Thay vao do
  * chi gan src cho cac trang quanh vi tri dang xem (xem preload()).
  */
@@ -36,7 +36,7 @@
   var WORD = sec.getAttribute('data-fb-word') || 'Trang';
   // Thay anh trong img/menu-pages/ ma giu ten file (vi du sua gia) thi tang so nay. sw.js tra ban da luu
   // truoc roi moi tai ban moi, nen URL khong doi thi khach tung xem menu con thay gia cu o lan vao ke tiep.
-  var ANH_V = '?v3';
+  var ANH_V = '?v4';
 
   var pages = Array.prototype.slice.call(srcList.querySelectorAll('li')).map(function (li) {
     return {
@@ -64,7 +64,7 @@
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   function maxFlip() {
-    // Che 2 trang: lat het 9 to con thay bia sau nam ben trai.
+    // Che 2 trang: lat het 10 to con thay bia sau nam ben trai.
     // Che 1 trang: to cuoi phai o nguyen, lat no di la man hinh trong.
     return spread ? leaves.length : leaves.length - 1;
   }
