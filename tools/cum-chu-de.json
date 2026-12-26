@@ -83,11 +83,8 @@
       "bac": "R",
       "nguoi": "Người đã biết tên quán, xem giá trước khi đi",
       "canBiet": "Giá từng món, đã gồm VAT chưa, gọi bao nhiêu là đủ cho nhóm mình",
-      "bangChung": "Giá in trên cuốn menu (đã gồm VAT), ba mức gọi món tính sẵn theo đầu người",
-      "cta": [
-        "dat-ban",
-        "goi"
-      ],
+      "bangChung": "Giá in trên cuốn menu. Khối chữ dưới menu (kèm link đặt bàn / gọi) chủ bảo bỏ 26-12-2026: khách bấm nút Đặt bàn, số điện thoại ở thanh trên cùng.",
+      "cta": [],
       "kpi": "click_booking_cta, click_call, generate_lead có trang vào /menu/"
     },
     {
@@ -133,10 +130,8 @@
       "bac": "R",
       "nguoi": "Người biết quán, hỏi quán có đồ uống / cà phê không",
       "canBiet": "Có món uống gì, giá bao nhiêu",
-      "bangChung": "Trang đồ uống trong cuốn menu, giá in",
-      "cta": [
-        "dat-ban"
-      ],
+      "bangChung": "Trang đồ uống trong cuốn menu, giá in. Khối chữ dưới menu (kèm link đặt bàn / gọi) chủ bảo bỏ 26-12-2026: khách bấm nút Đặt bàn, số điện thoại ở thanh trên cùng.",
+      "cta": [],
       "kpi": "click_booking_cta có trang vào /menu/"
     },
     {
