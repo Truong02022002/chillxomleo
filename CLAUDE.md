@@ -157,8 +157,8 @@ trong `js/ngon-ngu.js`; câu lịch Tết trong 2 bài quán nướng; thẻ `/b
 
 **Form đặt bàn gửi HAI đường song song (từ 29-12-2026).** Đường chính: app quản lý đặt bàn (`APP_DAT_BAN`
 trong `js/main.js`); app nhận đơn là báo khách "đã gửi" ngay, app tự báo nhóm Zalo nhân viên. Đường dự phòng:
-Apps Script → Sheet + Telegram, URL ở `_0x` cùng tệp; app lỗi hoặc quá 4 giây thì mới xét Apps Script
-(`choKetQuaGui`). Đổi đường nào cũng `build-js` + `cache-bust`. Code Apps Script chỉ ở Google, chủ phải
+Apps Script → Sheet + Telegram, URL ở `_0x` cùng tệp; app hỏng cả hai lần gửi hoặc quá 4 giây thì mới xét Apps
+Script (`choKetQuaGui`). Chỉ báo "đã gửi" khi một trong hai nơi XÁC NHẬN, không đoán. Đổi đường nào cũng `build-js` + `cache-bust`. Code Apps Script chỉ ở Google, chủ phải
 triển khai lại sau khi sửa. URL Apps Script của sao đánh giá chỉ ở `tools/sao/diem.json`.
 
 **Sau khi push:** chờ HTML live đổi sang hash mới **rồi mới** gọi URL asset — gọi sớm là

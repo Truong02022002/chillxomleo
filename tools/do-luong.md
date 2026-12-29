@@ -175,14 +175,16 @@ Cloudflare, cache SW). Có thêm form gửi kiểu truyền thống thì phải 
   Trước 19-09-2026, mất mạng cũng hiện "Đã gửi": khách tưởng đã đặt được bàn mà quán
   không nhận được gì.
 - **Từ 29-12-2026 `generate_lead` đổi nghĩa lần nữa: app quản lý đặt bàn là đường chính.** App nhận đơn
-  (HTTP 200) là hiện "Đã gửi" + bắn `generate_lead` ngay, không chờ Apps Script. Bảng trên chỉ còn dùng khi
-  app lỗi, hoặc quá 4 giây app chưa trả lời mà Apps Script đã xác nhận. Khách chỉ thấy báo lỗi khi **cả hai**
-  đường cùng hỏng. So lead trước / sau mốc này: đơn mà Apps Script trả lời không đọc được trước đây không
-  tính, nay app nhận là tính, nên số có thể nhích lên mà không phải do thêm khách.
-- ⚠ **Nhánh "xác nhận" mới kiểm với webhook giả lập.** Kiểm với `doPost` thật thì phải
-  gửi một đơn thật, nên chưa làm. `doGet` của cùng webhook trả JSON nên nhiều khả năng
-  `doPost` cũng vậy. Nếu không, mọi đơn rơi vào nhánh thứ ba: khách vẫn thấy "Đã gửi"
-  nhưng `generate_lead` về 0. Cách kiểm và cách sửa ở mục 8.
+  (HTTP 200) là hiện "Đã gửi" + bắn `generate_lead` ngay, không chờ Apps Script. App hỏng thì form tự gửi lại
+  một lần sau 1,5 giây (với app, cùng SĐT + ngày + giờ là một đơn nên không ra hai đơn). Apps Script chỉ được xét khi app
+  hỏng cả hai lần, hoặc quá 4 giây app chưa trả lời mà Apps Script đã xác nhận. Quá 25 giây thì báo lỗi.
+  **Bỏ nhánh thứ ba của bảng trên**: không đọc được trả lời thì không đoán "chắc đã tới" nữa mà báo lỗi. Mạng
+  đứt đúng lúc bấm rồi thông lại là GET vẫn thông, khách thấy "Đã gửi" mà đơn không nằm ở đâu. Từ mốc này
+  "Đã gửi" luôn đi kèm xác nhận. So lead trước / sau: đơn thuộc nhánh thứ ba trước đây không tính, nay app nhận
+  là tính, nên số có thể nhích lên mà không phải do thêm khách.
+- ⚠ **Nhánh Apps Script xác nhận mới kiểm với webhook giả lập.** Kiểm với `doPost` thật thì phải gửi một đơn
+  thật, nên chưa làm. `doGet` của cùng webhook trả JSON nên nhiều khả năng `doPost` cũng vậy. Nếu không, lúc app
+  hỏng khách sẽ thấy báo lỗi dù đơn đã vào Sheet, gửi lại thì Sheet dư một dòng. Cách kiểm và cách sửa ở mục 8.
 - **Chống trùng đơn (26-10-2026).** Khoá 30 giây cũ chỉ chặn bấm liên tay trong một tab;
   khách sốt ruột gửi lại sau vài phút hoặc mở tab khác thì quán nhận 2 đơn, GA4 đếm 2 lead.
   Nay `js/main.js` nhớ vân tay (SHA-256, không lưu SĐT thô) của đơn **đã được webhook xác
@@ -194,8 +196,8 @@ Cloudflare, cache SW). Có thêm form gửi kiểu truyền thống thì phải 
   | Cùng SĐT + ngày, đổi giờ hoặc số khách | gửi (quán cần biết thay đổi) | không tính thêm lead |
   | Khác ngày | gửi | `generate_lead` |
 
-  Đơn rơi vào nhánh "không đọc được trả lời" **không** được ghi vân tay — đơn đó có thể chưa
-  tới, chặn gửi lại là mất đơn. Giới hạn: chỉ chống trùng trên cùng trình duyệt; khách gửi từ
+  Đơn chưa được xác nhận **không** ghi vân tay — đơn đó có thể chưa
+  tới, chặn gửi lại là mất đơn. Trình duyệt chặn lưu dữ liệu thì form chỉ nhớ trong trang đang mở, đơn vẫn gửi được. Giới hạn: chỉ chống trùng trên cùng trình duyệt; khách gửi từ
   hai máy vẫn ra hai dòng trong sheet (lọc theo SĐT + ngày ở Apps Script nếu cần).
 - **Dòng "đã gửi" còn lại dưới nút (29-10-2026).** Thông báo "Đã gửi" đóng (bấm X, Esc; từ
   17-12-2026 không tự tắt nữa) thì form reset, nhưng dưới nút còn dòng
@@ -207,7 +209,7 @@ Cloudflare, cache SW). Có thêm form gửi kiểu truyền thống thì phải 
 
 ## 7. Kiểm lại trước khi publish
 
-    node tools/kiem-do-luong.mjs        # 46 phép thử, Chrome headless
+    node tools/kiem-do-luong.mjs        # 57 phép thử, Chrome headless (~2 phút)
     node tools/kiem-do-luong.mjs --giu  # giữ Chrome lại để tự xem
 
 Phép thử chặn mọi request tới Google ở tầng CDP và trả 200 giả cho endpoint Apps Script
@@ -458,6 +460,7 @@ Commit cụ thể: `git log -- js/main.js tools/do-luong.md`.
 | 17-12-2026 | **Gửi form xong thì dặn khách nhắn Zalo OA của quán** (chủ chốt: nhân viên trò chuyện để xem bàn và gửi định vị), thay "nhân viên sẽ liên hệ lại": thông báo "Còn một bước: nhắn quán trên Zalo", nút Zalo lên đầu và về OA `2088563665550091969` (trước là số 0764527336), phiếu + "Lưu phiếu" xuống dưới, không tự tắt sau 8 giây; con dấu trên phiếu "Nhắn Zalo để xác nhận"; dòng còn lại dưới nút có link Zalo; câu trên form + nút "Xác Nhận Đặt Bàn" → "Gửi Thông Tin Đặt Bàn" (VI/EN + 5 bản dịch). Tên sự kiện, tham số không đổi: bấm nút Zalo này vẫn là `chat_open`, `cta_position` = `toast` — so tỉ lệ `chat_open` (toast) / `generate_lead` trước và sau 17-12 để biết khách có nhắn nhiều hơn không. `kiem-do-luong.mjs` 44 → 46. |
 | 17-12-2026 | **December 2026 core update thật ra chạy từ 02-12** — Google đăng muộn ngày 16-12 ("Released the December 2026 core update on December 2, 2026 … may take up to 3 weeks"), soát 17-12 chưa xong. `theo-doi-dot-google.mjs` lấy ngày đăng thông báo nên issue #25 + tin Telegram ghi sai "bắt đầu 16-12, xuất kỳ trước 09–15/12" → sửa: đọc ngày trong câu "Released … on <ngày>", không có mới dùng ngày của bản cập nhật (thử lại 9 đợt trên dashboard: đúng cả). Khi đối chiếu: **kỳ trước = 25/11–01/12**, sạch (chỉ điểm sao `/menu/` đổi, không đổi nội dung trang nào); **kỳ sau không sạch** — các lần đẩy 04-12 (lớn), 08-12, 15-12, 16-12, 17-12 đều nằm trong cửa sổ vì lúc đó dashboard chưa báo; đợt spam 08–09/12 cũng nằm gọn bên trong. January 2027 core update đã báo trước (16-12), chưa chạy. Sự kiện, tham số GA4 không đổi. |
 | 17-12-2026 | **Sửa dữ kiện trong cửa sổ đợt tháng 12** (chủ bảo làm luôn): bỏ ba câu chưa xác nhận — "ướp thảo mộc địa phương" (trang chủ), "sốt độc quyền" và "hỗ trợ nướng tại bàn" (`/about/`) — thay bằng thịt ướp tại quán mỗi ngày, nước chấm quán tự pha, ngoài trời lạnh có mền và trà nóng; bài `/dat-ban-truoc-o-da-lat-co-can-khong/` thêm bước nhắn Zalo sau khi gửi form (thân bài, FAQ, FAQPage). VI + EN + 5 bản dịch = 21 trang, thêm một lỗi gõ ở `/ru/chon-quan-nuong-da-lat/`. Không đổi title, H1, URL. Khi đối chiếu đợt này, bỏ 22 trang đó khỏi nhóm đối chứng |
+| 29-12-2026 | **Form đặt bàn: app quản lý là đường chính, "Đã gửi" chỉ hiện khi có xác nhận** (mục 6). Trước đó khách chờ Apps Script, mà Apps Script chờ một máy nhắn tin bên ngoài. App hỏng thì tự gửi lại một lần; không nơi nào xác nhận trong 25 giây thì báo lỗi, giữ dữ liệu. Sửa kèm: trình duyệt chặn lưu dữ liệu vẫn gửi được đơn; gửi lại sau khi lỗi thì bảng lỗi cũ biến mất. Không đổi chữ, URL, title, JSON-LD: các trang chỉ đổi mã băm của `main.min.js`. `kiem-do-luong.mjs` 46 → 57 phép thử. Khi so `generate_lead` trước / sau: xem mục 6 |
 
 ## 13. Khi Google tung đợt cập nhật xếp hạng (core / spam)
 

@@ -708,9 +708,27 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ds.length) o.setAttribute('aria-describedby', ds.join(' ')); else o.removeAttribute('aria-describedby');
   }
 
+  // Kho phiên của form. Trình duyệt chặn lưu dữ liệu (tắt cookie, webview khoá) thì mọi lệnh sessionStorage NÉM lỗi: trước
+  // 29-12-2026 khách bấm gửi mà không có gì xảy ra. Bị chặn thì nhớ tạm trong trang, đơn vẫn đi.
+  const khoPhien = (() => {
+    try {
+      const that = window.sessionStorage;
+      that.setItem('xomleo_thu', '1');
+      that.removeItem('xomleo_thu');
+      return that;
+    } catch (e) {
+      const nho = new Map();
+      return {
+        getItem: (k) => (nho.has(k) ? nho.get(k) : null),
+        setItem: (k, v) => { nho.set(k, String(v)); },
+        removeItem: (k) => { nho.delete(k); },
+      };
+    }
+  })();
+
   // --- Rate Limiting (30s cooldown) ---
   function canSubmitForm() {
-    const lastSubmit = sessionStorage.getItem('xomleo_last_booking');
+    const lastSubmit = khoPhien.getItem('xomleo_last_booking');
     if (lastSubmit) {
       const elapsed = Date.now() - parseInt(lastSubmit);
       if (elapsed < 30000) return Math.ceil((30000 - elapsed) / 1000);
@@ -718,7 +736,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return 0;
   }
   function markFormSubmitted() {
-    sessionStorage.setItem('xomleo_last_booking', Date.now().toString());
+    khoPhien.setItem('xomleo_last_booking', Date.now().toString());
   }
 
   // --- Gửi đơn vào app quản lý đặt bàn của quán (12-12-2026) ---
@@ -727,7 +745,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // đường DỰ PHÒNG: app lỗi / mất mạng / chậm thì kết quả theo Apps Script (choKetQuaGui). Trước đó ngược lại: khách phải
   // chờ Apps Script, mà Apps Script còn gọi một máy nhắn tin bên ngoài — máy đó đứng là khách ngồi chờ theo.
   //  - Thân text/plain = "simple request": không có preflight OPTIONS. App đọc JSON bất kể kiểu thân,
-  //    nhận quán qua brand + Origin xomleo.vn, tự gộp đơn trùng (cùng SĐT + ngày + giờ) trong 5 phút.
+  //    nhận quán qua brand + Origin xomleo.vn, cùng SĐT + ngày + giờ là một đơn: gửi lại y hệt thì bỏ, khác số khách thì báo quán số mới.
   //  - keepalive: khách rời trang (bấm nút Zalo trong webview) thì lệnh gửi vẫn đi tiếp.
   //  - connect-src của CSP phải có https://app.tramdungchill.vn (sửa ở index.html rồi csp-hash --write).
   //  - source để rỗng: app ghi nguồn "xomleo.vn" như đơn nhân viên vẫn tạo tay; nhãn nguồn chi tiết
@@ -738,7 +756,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return new Promise((xong) => {
       let daXong = false;
       const ket = (kq) => { if (!daXong) { daXong = true; xong(kq); } };
-      const hen = setTimeout(() => ket('loi'), 15000); // app treo hẳn: thôi chờ, xem Apps Script
+      const hen = setTimeout(() => ket('loi'), 12000); // app treo: thôi chờ lượt này
       try {
         fetch(APP_DAT_BAN, {
           method: 'POST',
@@ -760,14 +778,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Kết quả chung của hai đường gửi ('xac_nhan' | 'khong_ro' | 'loi', nghĩa ở chỗ gọi):
-  //  - app nhận đơn → xác nhận ngay;
-  //  - app lỗi → theo Apps Script;
-  //  - quá 4 giây app chưa trả lời → Apps Script xác nhận thì cũng xong, còn không thì chờ tiếp app.
+  // Hỏng thì nghỉ một nhịp rồi gửi lại MỘT lần: điện thoại đổi từ wifi sang 4G đúng lúc bấm thì cả hai đường cùng đứt, mà
+  // chừng một giây sau mạng đã thông. Gửi lại không ra hai đơn: với app, cùng SĐT + ngày + giờ là một đơn.
+  function guiDonVaoAppHaiLan(don) {
+    return guiDonVaoApp(don).then((kq) => (kq === 'ok' ? kq
+      : new Promise((xong) => setTimeout(xong, 1500)).then(() => guiDonVaoApp(don))));
+  }
+
+  // Kết quả chung của hai đường gửi:
+  //  'xac_nhan'  app nhận đơn (báo khách ngay); hoặc app hỏng cả hai lần / quá 4 giây chưa trả lời mà Apps Script đã xác nhận.
+  //  'loi'       không nơi nào xác nhận, hoặc quá 25 giây — không để khách nhìn vòng quay mãi.
   function choKetQuaGui(donApp, bangTinh) {
     return new Promise((xong) => {
       donApp.then((kq) => { if (kq === 'ok') xong('xac_nhan'); else bangTinh.then(xong); });
       setTimeout(() => bangTinh.then((kq) => { if (kq === 'xac_nhan') xong(kq); }), 4000);
+      setTimeout(() => xong('loi'), 25000);
     });
   }
 
@@ -777,7 +802,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // (SHA-256, KHÔNG lưu số điện thoại thô) của đơn ĐÃ ĐƯỢC WEBHOOK XÁC NHẬN trong 24 giờ:
   //  - y hệt đơn cũ (SĐT + ngày + giờ + số khách) -> không gửi lại, báo đã gửi lúc mấy giờ;
   //  - cùng SĐT + ngày nhưng đổi giờ/số khách -> vẫn gửi (quán cần biết), không tính thêm lead.
-  // Chỉ ghi khi app hoặc webhook xác nhận: đơn 'khong_ro' có thể chưa tới, chặn gửi lại là mất đơn.
+  // Chỉ ghi khi app hoặc Apps Script xác nhận: đơn chưa chắc tới mà chặn gửi lại là mất đơn.
   const KHOA_DON = 'xomleo_don_da_gui';
   const HAN_DON = 24 * 3600 * 1000;
   async function vanTayDon(chuoi) {
@@ -847,7 +872,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const nhap = {};
         O_NHAP.forEach((id) => { const o = document.getElementById(id); if (o) nhap[id] = o.value; });
-        sessionStorage.setItem(KHOA_NHAP, JSON.stringify(nhap));
+        khoPhien.setItem(KHOA_NHAP, JSON.stringify(nhap));
       } catch (e) { /* bo qua */ }
     };
     // Ve tau (js/ve-tau.js) nap LUC CAN: khach cham vao form la bat dau tai (~4 KB), toi luc gui
@@ -917,7 +942,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // form trong tron. Luu tung o vao sessionStorage — chi tab nay doc duoc, dong tab la mat —
       // va dien lai khi quay ve. Gui thanh cong thi xoa. Ngay da qua thi bo, giu mac dinh hom nay.
       try {
-        const nhap = JSON.parse(sessionStorage.getItem(KHOA_NHAP) || 'null');
+        const nhap = JSON.parse(khoPhien.getItem(KHOA_NHAP) || 'null');
         if (nhap && typeof nhap === 'object') {
           O_NHAP.forEach((id) => {
             const o = document.getElementById(id);
@@ -1055,6 +1080,9 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.innerHTML = '<span class="quay-vong" aria-hidden="true"></span>' + (isEnglish ? dichJs('Sending…') : 'Đang gửi…');
       submitBtn.setAttribute('aria-busy', 'true');
       submitBtn.disabled = true;
+      // Gửi lại sau khi lỗi: gỡ bảng "Chưa gửi được" của lần trước, để đó thì gửi xong khách vẫn tưởng đơn hỏng.
+      const bangLoiCu = document.getElementById('booking-error-toast');
+      if (bangLoiCu) bangLoiCu.remove();
 
       // Mark rate limit
       markFormSubmitted();
@@ -1066,11 +1094,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const guests = guestsVal;
       const occasion = document.getElementById('book_occasion') ? document.getElementById('book_occasion').value : (isEnglish ? 'None' : 'Không có');
       const note = noteVal;
-      const source = sessionStorage.getItem('xomleo_traffic_source') || 'Không rõ';
-      const medium = sessionStorage.getItem('xomleo_utm_medium') || '';
-      const campaign = sessionStorage.getItem('xomleo_utm_campaign') || '';
-      const term = sessionStorage.getItem('xomleo_utm_term') || '';
-      const content = sessionStorage.getItem('xomleo_utm_content') || '';
+      const source = khoPhien.getItem('xomleo_traffic_source') || 'Không rõ';
+      const medium = khoPhien.getItem('xomleo_utm_medium') || '';
+      const campaign = khoPhien.getItem('xomleo_utm_campaign') || '';
+      const term = khoPhien.getItem('xomleo_utm_term') || '';
+      const content = khoPhien.getItem('xomleo_utm_content') || '';
 
       // Google Apps Script (obfuscated endpoint) — từ 29-12-2026 là đường dự phòng + ghi Sheet, xem guiDonVaoApp.
       // 20-10-2026 đổi sang bản triển khai AKfycbwkak…: bản cũ AKfycbzvcBVM… chạy code cũ còn
@@ -1083,27 +1111,26 @@ document.addEventListener('DOMContentLoaded', () => {
       const formData = new URLSearchParams({
         name, phone, date, time, guests, occasion, note,
         source, medium, campaign, term, content,
-        landing_page:     sessionStorage.getItem('xomleo_landing_page')     || window.location.pathname,
-        landing_referrer: sessionStorage.getItem('xomleo_landing_referrer') || document.referrer || '',
+        landing_page:     khoPhien.getItem('xomleo_landing_page')     || window.location.pathname,
+        landing_referrer: khoPhien.getItem('xomleo_landing_referrer') || document.referrer || '',
         submit_page:      window.location.pathname,
         brand: 'xomleo'
       });
 
-      // Kết quả gửi (mục 279 — chỉ tính lead khi hệ thống XÁC NHẬN):
-      //  'xac_nhan'  app nhận đơn, hoặc Apps Script trả JSON không báo lỗi → generate_lead + báo đã gửi.
-      //  'khong_ro'  app không nhận được; Apps Script đi được nhưng không đọc được trả lời, hoặc quá 20 giây
-      //              → báo đã gửi, KHÔNG tính lead.
-      //  'loi'       cả hai đường đều hỏng (mất mạng, hoặc cùng trả lỗi) → báo lỗi, giữ nguyên dữ liệu.
+      // Kết quả gửi (mục 279 — chỉ tính lead khi hệ thống XÁC NHẬN): xem choKetQuaGui.
       // Trước 19-09-2026 fetch dùng `mode:'no-cors'`, không đọc được gì: Apps Script
       // trả 500 hay bị gỡ triển khai thì khách VẪN thấy "Đã gửi" và event VẪN bắn;
       // mất mạng thì event không bắn nhưng khách cũng VẪN thấy "Đã gửi" → mất đơn
-      // mà khách tưởng đã đặt được bàn.
-      // Đọc được vì webhook trả JSON kèm `Access-Control-Allow-Origin: *` (doGet trả
+      // mà không ai hay.
+      // 19-09 → 29-12-2026 còn nhánh 'khong_ro' (gửi hỏng nhưng hỏi lại Apps Script thì thông → báo đã gửi): mạng đứt
+      // đúng lúc bấm rồi thông lại là khách thấy "Đã gửi" mà đơn không nằm ở đâu. Nay không nơi nào xác nhận là báo lỗi;
+      // khách gửi lại thì app gộp đơn trùng, chỉ dư nhiều nhất một dòng Sheet.
+      // Đọc được trả lời vì webhook trả JSON kèm `Access-Control-Allow-Origin: *` (doGet trả
       // {"status":"ok",...}, kiểm 19-09-2026). Body URLSearchParams là "simple
       // request" nên không có preflight OPTIONS — thứ Apps Script không xử lý được.
       // Đường chính: app quản lý đặt bàn (xem guiDonVaoApp) — chạy song song với Apps Script.
-      const trangVaoApp = sessionStorage.getItem('xomleo_landing_page') || (window.location.pathname + window.location.search);
-      const donApp = guiDonVaoApp({
+      const trangVaoApp = khoPhien.getItem('xomleo_landing_page') || (window.location.pathname + window.location.search);
+      const donApp = guiDonVaoAppHaiLan({
         brand: 'xom_leo',
         name, phone, date, time,
         guests: parseInt(guests, 10) || 2,
@@ -1112,57 +1139,43 @@ document.addEventListener('DOMContentLoaded', () => {
         source: '',
         medium, campaign, content,
         first_source: source,
-        referrer: sessionStorage.getItem('xomleo_landing_referrer') || document.referrer || '',
+        referrer: khoPhien.getItem('xomleo_landing_referrer') || document.referrer || '',
         landing_url: window.location.origin + trangVaoApp
       });
-      // Đường dự phòng: Apps Script (Sheet + Telegram). Giới hạn 20 giây để app hỏng mà Apps Script cũng chậm thì khách
-      // không phải nhìn vòng quay mãi; máy cũ không có AbortSignal.timeout thì gửi không giới hạn như trước.
+      // Đường dự phòng: Apps Script (Sheet + Telegram).
       const guiBangTinh = async () => {
-        let kq = 'loi';
         try {
           // keepalive: app nhận đơn là hiện phiếu ngay, khách bấm nút Zalo rời trang thì bản ghi Sheet vẫn đi tiếp.
-          const lenh = { method: 'POST', body: formData, keepalive: true };
-          if (window.AbortSignal && AbortSignal.timeout) lenh.signal = AbortSignal.timeout(20000);
-          const res = await fetch(scriptURL, lenh);
-          const text = await res.text();
-          let data = null;
-          try { data = JSON.parse(text); } catch (e) { /* không phải JSON */ }
-          if (!res.ok) kq = 'loi';
-          else if (!data || typeof data !== 'object') kq = 'khong_ro';
-          else kq = /err|fail|invalid/i.test(String(data.status || data.result || '')) ? 'loi' : 'xac_nhan';
-        } catch (err) {
-          // TypeError có hai nghĩa: mất mạng, HOẶC đơn đã tới Apps Script nhưng trình
-          // duyệt không cho đọc trả lời (hay quá 20 giây). Hỏi lại chính webhook bằng GET:
-          // trả lời được thì mạng vẫn thông, đơn nhiều khả năng đã tới — đừng báo lỗi kẻo
-          // khách gửi lại thành đơn trùng.
-          try { if ((await fetch(scriptURL)).ok) kq = 'khong_ro'; } catch (e) { /* mất mạng thật */ }
-          if (kq === 'loi') console.error('Lỗi gửi đặt bàn:', err);
+          const res = await fetch(scriptURL, { method: 'POST', body: formData, keepalive: true });
+          const data = JSON.parse(await res.text());
+          const hong = !res.ok || !data || typeof data !== 'object' || /err|fail|invalid/i.test(String(data.status || data.result || ''));
+          return hong ? 'loi' : 'xac_nhan';
+        } catch (err) { // mất mạng, hoặc trả lời không phải JSON (trang lỗi của Google)
+          console.warn('Apps Script không xác nhận đơn:', err);
+          return 'loi';
         }
-        return kq;
       };
       const ketQua = await choKetQuaGui(donApp, guiBangTinh());
 
       if (ketQua === 'loi') {
         hienLoiDatBan(isEnglish);
         // Mở khoá để khách gửi lại được ngay: đơn này chưa tới quán.
-        try { sessionStorage.removeItem('xomleo_last_booking'); } catch (e) { /* bỏ qua */ }
+        try { khoPhien.removeItem('xomleo_last_booking'); } catch (e) { /* bỏ qua */ }
         submitBtn.innerHTML = originalHTML;
         submitBtn.removeAttribute('aria-busy');
         submitBtn.disabled = false;
         return;
       }
       // Don da di: bo ban nhap de lan sau mo trang khong dien lai don cu.
-      try { sessionStorage.removeItem(KHOA_NHAP); } catch (e) { /* bo qua */ }
+      try { khoPhien.removeItem(KHOA_NHAP); } catch (e) { /* bo qua */ }
 
       // Honeypot, rate limit và lỗi nhập liệu đều đã `return` phía trên nên không
       // lọt vào đây. KHÔNG gửi tên/số điện thoại/ghi chú của khách vào GA4.
       // Lead tính theo SĐT + ngày đặt: khách gửi lại để đổi giờ/số khách là cùng một lead.
-      const tinhLead = ketQua === 'xac_nhan' && !donDaGui[khoaLead];
-      if (ketQua === 'xac_nhan') {
-        donDaGui[khoaDon] = Date.now();
-        if (tinhLead) donDaGui[khoaLead] = Date.now();
-        ghiDonDaGui(donDaGui);
-      }
+      const tinhLead = !donDaGui[khoaLead];
+      donDaGui[khoaDon] = Date.now();
+      if (tinhLead) donDaGui[khoaLead] = Date.now();
+      ghiDonDaGui(donDaGui);
       if (tinhLead) {
         const DIP = {
           'Không có': 'none', 'None': 'none',
