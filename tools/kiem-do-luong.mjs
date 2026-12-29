@@ -24,6 +24,7 @@
  */
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -40,7 +41,8 @@ if (!CHROME) { console.error('Khong tim thay Chrome.'); process.exit(2); }
 
 // Profile PHAI o duong dan ngan: duong dan dai vuot MAX_PATH 260 lam service
 // worker cua site chet gia (da vap 15-09-2026).
-const PROFILE = (process.platform === 'win32' ? 'C:/Users/PHANDU~1/AppData/Local/Temp/' : '/tmp/') + 'xl-do-' + Date.now();
+const TAM_NGAN = 'C:/Users/PHANDU~1/AppData/Local/Temp/'; // may khac thi dung thu muc tam cua may do
+const PROFILE = (process.platform === 'win32' ? (fs.existsSync(TAM_NGAN) ? TAM_NGAN : os.tmpdir().replace(/\\/g, '/') + '/') : '/tmp/') + 'xl-do-' + Date.now();
 const CDP_PORT = 9470 + (Date.now() % 90);
 const WEB_PORT = 8850 + (Date.now() % 90);
 
@@ -120,10 +122,13 @@ const CHAN = /google-analytics\.com|analytics\.google\.com|googletagmanager\.com
 //   'server_loi' POST tra {"status":"error"}                  -> bao loi cho khach
 //   'khong_doc'  POST tra 200 nhung THIEU CORS, GET van tra loi -> don co le da toi
 //   'loi_mang'   moi request deu that bai                     -> bao loi cho khach
+//   'treo'       POST khong bao gio duoc tra loi (GET van thong)
+// Tu 29-12-2026 app quan ly la duong CHINH: bon kich ban tren chi quyet ket qua khi app khong nhan duoc don.
 let appsScript = 'ok';
 let soChan = 0, soAppsScript = 0;
 // App quan ly dat ban (12-12-2026: form gui THEM mot ban don vao app.tramdungchill.vn): request ra app KHONG
-// bao gio di that — giu lai, ghi than don vao donApp, tra loi gia theo appDatBan ('ok' | 'server_loi' | 'loi_mang').
+// bao gio di that — giu lai, ghi than don vao donApp, tra loi gia theo appDatBan
+// ('ok' | 'server_loi' | 'loi_mang' | 'cham' = 5,5 giay moi tra ok | 'treo' = khong tra loi).
 let appDatBan = 'ok';
 const donApp = [];
 const b64 = (s) => Buffer.from(s).toString('base64');
@@ -145,6 +150,7 @@ ws.addEventListener('message', async (e) => {
       soAppsScript++;
       const post = request.method === 'POST';
       if (appsScript === 'loi_mang') await goi('Fetch.failRequest', { requestId, errorReason: 'Failed' });
+      else if (appsScript === 'treo' && post) return;
       // Phieu cham sao (tools/sao/Code.gs) tra {"status":"ok"}, khac webhook dat ban.
       else if (post && /(^|&)sao=/.test(request.postData || '')) await goi('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: CORS, body: b64(appsScript === 'server_loi' ? '{"status":"error","loi":"ban"}' : '{"status":"ok"}') });
       else if (!post) await goi('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: CORS, body: b64('{"status":"ok"}') });
@@ -154,6 +160,8 @@ ws.addEventListener('message', async (e) => {
       if (request.method === 'POST') {
         try { donApp.push(JSON.parse(request.postData || '{}')); } catch (err) { donApp.push({ khongDocDuoc: String(request.postData).slice(0, 200) }); }
       }
+      if (appDatBan === 'treo') return;
+      if (appDatBan === 'cham') await sleep(5500);
       if (appDatBan === 'loi_mang') await goi('Fetch.failRequest', { requestId, errorReason: 'Failed' });
       else await goi('Fetch.fulfillRequest', { requestId, responseCode: appDatBan === 'server_loi' ? 500 : 200, responseHeaders: CORS, body: b64(appDatBan === 'server_loi' ? '{"error":"Server error"}' : '{"ok":true,"id":"kiem-thu"}') });
     } else await goi('Fetch.continueRequest', { requestId });
@@ -268,7 +276,7 @@ await sleep(2500);
   const t = lead[0]?.tham || {};
   const coPII = JSON.stringify(t).includes('0912345678') || JSON.stringify(t).toLowerCase().includes('kiem thu');
   const gd = await giaoDien();
-  bao('Webhook xac nhan -> DUNG 1 generate_lead + bao da gui', g1 === 'ok' && e.length === 1 && lead.length === 1 && gd.daGui && !gd.baoLoi,
+  bao('App + webhook deu nhan don -> DUNG 1 generate_lead + bao da gui', g1 === 'ok' && e.length === 1 && lead.length === 1 && gd.daGui && !gd.baoLoi,
     g1 !== 'ok' ? g1 : 'event: ' + JSON.stringify(e.map((x) => x.ten)) + ' ' + JSON.stringify(gd));
   bao('generate_lead du ngu canh va KHONG co PII',
     !coPII && t.form_id === 'zaloBookingForm' && t.lead_type === 'booking_form' && t.guests === 4 && t.occasion === 'birthday',
@@ -347,8 +355,10 @@ await xoaGhi();
     soAppsScript > truoc && !coLead && gd.daGui, 'webhook +' + (soAppsScript - truoc) + ' ' + JSON.stringify(gd));
 }
 
-for (const [che, nhan] of [['loi_mang', 'Loi mang'], ['server_loi', 'Webhook tra {"status":"error"}']]) {
+// Bao loi CHI khi ca hai duong cung hong (29-12-2026: app nhan don la xong, xem khoi "App la duong chinh" ben duoi).
+for (const [che, nhan] of [['loi_mang', 'Loi mang ca hai duong'], ['server_loi', 'App tra 500 + webhook tra {"status":"error"}']]) {
   appsScript = che;
+  appDatBan = che;
   await moTrang('/');
   await xoaGhi();
   await thuGuiForm(GIA_HOP_LE);
@@ -364,6 +374,7 @@ await thuBam('Nut goi trong thong bao loi -> click_call/toast', '[role="alert"] 
   (t) => (t.cta_position === 'toast' ? null : 'cta_position=' + t.cta_position));
 
 appsScript = 'khong_doc';
+appDatBan = 'server_loi';
 await moTrang('/');
 await xoaGhi();
 await thuGuiForm(GIA_HOP_LE);
@@ -373,11 +384,11 @@ await sleep(2500);
   const gd = await giaoDien();
   // Don co le da toi (GET van thong) nen khong bao loi — bao loi thi khach gui lai
   // thanh don trung. Nhung chua co xac nhan nen KHONG tinh lead.
-  bao('Khong doc duoc tra loi, mang van thong -> bao da gui, KHONG tinh lead', !coLead && gd.daGui && !gd.baoLoi, JSON.stringify(gd));
+  bao('App loi, webhook khong doc duoc tra loi ma mang van thong -> bao da gui, KHONG tinh lead', !coLead && gd.daGui && !gd.baoLoi, JSON.stringify(gd));
 }
 
-// App quan ly loi / mat mang (12-12-2026): Apps Script van la duong chinh -> khach van thay da gui, van dung 1
-// generate_lead, khong bao loi (don van vao Sheet + tin bao nhan vien nhu cu).
+// App quan ly loi / mat mang: Apps Script la duong du phong -> khach van thay da gui, van dung 1 generate_lead,
+// khong bao loi (don van vao Sheet + tin bao nhan vien nhu cu).
 for (const [che, nhan] of [['server_loi', 'App quan ly tra 500'], ['loi_mang', 'App quan ly mat mang']]) {
   appsScript = 'ok';
   appDatBan = che;
@@ -392,6 +403,35 @@ for (const [che, nhan] of [['server_loi', 'App quan ly tra 500'], ['loi_mang', '
     donApp.length === truocApp + 1 && e.filter((x) => x.ten === 'generate_lead').length === 1 && gd.daGui && !gd.baoLoi,
     'app +' + (donApp.length - truocApp) + ' event: ' + JSON.stringify(e.map((x) => x.ten)) + ' ' + JSON.stringify(gd));
 }
+appDatBan = 'ok';
+
+// App la duong chinh (29-12-2026): app nhan don la bao khach NGAY, Apps Script treo / loi khach khong phai biet.
+// [app, apps script, nhan, giay toi thieu, giay toi da, ket qua mong doi, so lead]
+for (const [app, sheet, nhan, tu, den, mong, soLead] of [
+  ['ok', 'treo', 'App nhan don, Apps Script TREO', 0, 2, 'da gui', 1],
+  ['ok', 'loi_mang', 'App nhan don, Apps Script mat mang', 0, 2, 'da gui', 1],
+  ['ok', 'server_loi', 'App nhan don, Apps Script tra loi', 0, 2, 'da gui', 1],
+  ['cham', 'ok', 'App cham 5,5 giay, Apps Script nhan roi', 3.5, 5, 'da gui', 1],
+  ['cham', 'server_loi', 'App cham 5,5 giay roi nhan, Apps Script loi', 5, 7, 'da gui', 1],
+  ['treo', 'loi_mang', 'App treo, Apps Script mat mang', 14, 17, 'bao loi', 0],
+  ['server_loi', 'treo', 'App loi, Apps Script treo (mang van thong)', 19, 23, 'da gui', 0],
+]) {
+  appsScript = sheet;
+  appDatBan = app;
+  await moTrang('/');
+  await xoaGhi();
+  const dau = Date.now();
+  await thuGuiForm(GIA_HOP_LE);
+  let gd = await giaoDien();
+  while (!gd.daGui && !gd.baoLoi && Date.now() - dau < (den + 4) * 1000) { await sleep(150); gd = await giaoDien(); }
+  const giay = (Date.now() - dau) / 1000;
+  await sleep(400);
+  const lead = (await docEvent()).filter((x) => x.ten === 'generate_lead').length;
+  const ra = gd.daGui ? 'da gui' : gd.baoLoi ? 'bao loi' : 'KHONG BAO GI';
+  bao(nhan + ' -> ' + mong + ' sau ' + tu + '-' + den + ' giay, ' + soLead + ' lead', ra === mong && giay >= tu && giay <= den && lead === soLead,
+    ra + ' sau ' + giay.toFixed(1) + ' giay, lead ' + lead);
+}
+appsScript = 'ok';
 appDatBan = 'ok';
 
 console.log('\n=== NGUON TRUY CAP GHI VAO DON DAT BAN ===');

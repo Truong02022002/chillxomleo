@@ -155,9 +155,11 @@ thiếu đoạn thì dịch đoạn đó trước (`.claude/cho-day/goi-thieu.mj
 OpeningHoursSpecification ở `index.html` + `en/index.html`; `js/mua-le.js` `LICH_TET` + nhãn
 trong `js/ngon-ngu.js`; câu lịch Tết trong 2 bài quán nướng; thẻ `/blog/` + bản lưu `hang-doi/`.
 
-**Form đặt bàn → Apps Script → Sheet → Telegram/Zalo.** URL webhook nằm trong `js/main.js`
-(`_0x`); đổi thì `build-js` + `cache-bust`. Code Apps Script chỉ ở Google, chủ phải triển khai
-lại sau khi sửa. URL Apps Script của sao đánh giá chỉ ở `tools/sao/diem.json`.
+**Form đặt bàn gửi HAI đường song song (từ 29-12-2026).** Đường chính: app quản lý đặt bàn (`APP_DAT_BAN`
+trong `js/main.js`); app nhận đơn là báo khách "đã gửi" ngay, app tự báo nhóm Zalo nhân viên. Đường dự phòng:
+Apps Script → Sheet + Telegram, URL ở `_0x` cùng tệp; app lỗi hoặc quá 4 giây thì mới xét Apps Script
+(`choKetQuaGui`). Đổi đường nào cũng `build-js` + `cache-bust`. Code Apps Script chỉ ở Google, chủ phải
+triển khai lại sau khi sửa. URL Apps Script của sao đánh giá chỉ ở `tools/sao/diem.json`.
 
 **Sau khi push:** chờ HTML live đổi sang hash mới **rồi mới** gọi URL asset — gọi sớm là
 Cloudflare giữ bản cũ dưới khoá mới 30 ngày. Kiểm CI qua `curl api.github.com/repos/…/actions/runs`.

@@ -64,7 +64,7 @@ quyền `return` ngay sau lần khớp đầu tiên.
 | `chat_open` | bấm link `zalo.me` hoặc `m.me`/`messenger.com` | `chat_channel`: `zalo` \| `messenger` | **Không** — ý định |
 | `click_directions` | bấm link Google Maps (`google.*/maps`, `goo.gl/maps`, `maps.app.goo.gl`) | `map_target: 'google_maps'` | **Không** — ý định |
 | `click_booking_cta` | bấm nút trỏ tới `#booking` | không có | **Không** — ý định |
-| `generate_lead` | webhook Apps Script **trả lời xác nhận** đã nhận đơn đặt bàn; cùng SĐT + ngày đặt chỉ tính **một lần trong 24 giờ** trên cùng trình duyệt (26-10-2026, mục 6) | `form_id`, `lead_type`, `guests` (số), `occasion` | **Có — Key Event duy nhất** |
+| `generate_lead` | app quản lý đặt bàn **nhận đơn**, hoặc (app lỗi / chậm) webhook Apps Script **trả lời xác nhận** — từ 29-12-2026, trước đó chỉ theo Apps Script (mục 6); cùng SĐT + ngày đặt chỉ tính **một lần trong 24 giờ** trên cùng trình duyệt (26-10-2026, mục 6) | `form_id`, `lead_type`, `guests` (số), `occasion` | **Có — Key Event duy nhất** |
 | `save_ticket` | bấm "Lưu phiếu" (phiếu "Yêu cầu đặt bàn"; trước 29-10-2026 là "Lưu vé tàu" / "Vé đặt bàn") trong thông báo đặt bàn thành công (từ 05-10-2026, `js/ve-tau.js`) — giữ tên event cũ để số liệu GA4 liền mạch | `method`: `share` (điện thoại, bảng chia sẻ) \| `download` (tải PNG); bấm rồi huỷ chia sẻ thì không bắn | **Không** — đo xem khách có mang vé đi khoe không |
 | `rate_page` | Apps Script **xác nhận** đã nhận phiếu chấm sao ở khối "Bài viết / Trang này có ích…" cuối 322 trang (từ 28-10-2026, `tools/sao/`); mỗi máy một lần mỗi bài vì phiếu nhớ trong localStorage và nút khoá lại; phiếu bị từ chối hay mất mạng thì không bắn | `rating` (số 1–5) | **Không** — cho biết khách dừng ở bài vì đã tìm được thông tin (4–5) hay chưa (1–2), xem mục 8 |
 
@@ -149,8 +149,8 @@ Tên khách, số điện thoại, ghi chú, ngày giờ đặt bàn cụ thể 
 các trường đó. `generate_lead` chỉ gửi ngữ cảnh: loại trang, vị trí nút, số khách, dịp.
 Một phép thử trong `tools/kiem-do-luong.mjs` khoá điều này lại.
 
-Dữ liệu đặt bàn thật đi thẳng tới Google Apps Script của quán (`script.google.com`, khai
-trong `connect-src` của CSP) bằng `fetch` rồi sang Zalo — không qua GA4. CSP đặt
+Dữ liệu đặt bàn thật đi thẳng tới app quản lý đặt bàn (`app.tramdungchill.vn`) và Google Apps Script
+của quán (`script.google.com`), cả hai khai trong `connect-src` của CSP, bằng `fetch` — không qua GA4. CSP đặt
 `form-action 'none'` (07-10-2026): form không có `action`, nên khi `main.min.js` không tải
 được thì trình duyệt sẽ tự gửi GET về chính trang, đẩy tên + SĐT lên URL (lịch sử, log
 Cloudflare, cache SW). Có thêm form gửi kiểu truyền thống thì phải mở lại `form-action`.
@@ -174,6 +174,11 @@ Cloudflare, cache SW). Có thêm form gửi kiểu truyền thống thì phải 
 
   Trước 19-09-2026, mất mạng cũng hiện "Đã gửi": khách tưởng đã đặt được bàn mà quán
   không nhận được gì.
+- **Từ 29-12-2026 `generate_lead` đổi nghĩa lần nữa: app quản lý đặt bàn là đường chính.** App nhận đơn
+  (HTTP 200) là hiện "Đã gửi" + bắn `generate_lead` ngay, không chờ Apps Script. Bảng trên chỉ còn dùng khi
+  app lỗi, hoặc quá 4 giây app chưa trả lời mà Apps Script đã xác nhận. Khách chỉ thấy báo lỗi khi **cả hai**
+  đường cùng hỏng. So lead trước / sau mốc này: đơn mà Apps Script trả lời không đọc được trước đây không
+  tính, nay app nhận là tính, nên số có thể nhích lên mà không phải do thêm khách.
 - ⚠ **Nhánh "xác nhận" mới kiểm với webhook giả lập.** Kiểm với `doPost` thật thì phải
   gửi một đơn thật, nên chưa làm. `doGet` của cùng webhook trả JSON nên nhiều khả năng
   `doPost` cũng vậy. Nếu không, mọi đơn rơi vào nhánh thứ ba: khách vẫn thấy "Đã gửi"

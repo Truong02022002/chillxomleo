@@ -721,13 +721,14 @@ document.addEventListener('DOMContentLoaded', () => {
     sessionStorage.setItem('xomleo_last_booking', Date.now().toString());
   }
 
-  // --- Gửi THÊM đơn vào app quản lý đặt bàn của quán (12-12-2026, chủ quán chốt) ---
-  // Apps Script (Sheet + tin báo nhân viên) vẫn là đường CHÍNH: báo khách "đã gửi" hay "lỗi" chỉ
-  // theo Apps Script. Bản gửi app để nhân viên thấy đơn web ngay trong app (khỏi gõ tay lại từ tin
-  // nhắn) và để quán tự nhắn Zalo OA chào khách. App chậm / lỗi / mất mạng: khách không thấy gì khác,
-  // chỉ console.warn. Hai đường chạy SONG SONG; đợi app tối đa 4 giây (quá thì lệnh gửi vẫn chạy tiếp nhờ keepalive).
+  // --- Gửi đơn vào app quản lý đặt bàn của quán (12-12-2026) ---
+  // 29-12-2026: app là đường CHÍNH. App trả 200 = đơn đã nằm trong kho, và app tự báo nhóm nhân viên + nhắn Zalo OA chào
+  // khách ⇒ báo khách "đã gửi" ngay, khỏi chờ Apps Script. Apps Script vẫn chạy SONG SONG để ghi Sheet + Telegram, và là
+  // đường DỰ PHÒNG: app lỗi / mất mạng / chậm thì kết quả theo Apps Script (choKetQuaGui). Trước đó ngược lại: khách phải
+  // chờ Apps Script, mà Apps Script còn gọi một máy nhắn tin bên ngoài — máy đó đứng là khách ngồi chờ theo.
   //  - Thân text/plain = "simple request": không có preflight OPTIONS. App đọc JSON bất kể kiểu thân,
   //    nhận quán qua brand + Origin xomleo.vn, tự gộp đơn trùng (cùng SĐT + ngày + giờ) trong 5 phút.
+  //  - keepalive: khách rời trang (bấm nút Zalo trong webview) thì lệnh gửi vẫn đi tiếp.
   //  - connect-src của CSP phải có https://app.tramdungchill.vn (sửa ở index.html rồi csp-hash --write).
   //  - source để rỗng: app ghi nguồn "xomleo.vn" như đơn nhân viên vẫn tạo tay; nhãn nguồn chi tiết
   //    đi ở first_source (app lưu trong attribution), Sheet vẫn có cột nguồn như cũ.
@@ -737,7 +738,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return new Promise((xong) => {
       let daXong = false;
       const ket = (kq) => { if (!daXong) { daXong = true; xong(kq); } };
-      const hen = setTimeout(() => ket('cham'), 4000);
+      const hen = setTimeout(() => ket('loi'), 15000); // app treo hẳn: thôi chờ, xem Apps Script
       try {
         fetch(APP_DAT_BAN, {
           method: 'POST',
@@ -759,13 +760,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Kết quả chung của hai đường gửi ('xac_nhan' | 'khong_ro' | 'loi', nghĩa ở chỗ gọi):
+  //  - app nhận đơn → xác nhận ngay;
+  //  - app lỗi → theo Apps Script;
+  //  - quá 4 giây app chưa trả lời → Apps Script xác nhận thì cũng xong, còn không thì chờ tiếp app.
+  function choKetQuaGui(donApp, bangTinh) {
+    return new Promise((xong) => {
+      donApp.then((kq) => { if (kq === 'ok') xong('xac_nhan'); else bangTinh.then(xong); });
+      setTimeout(() => bangTinh.then((kq) => { if (kq === 'xac_nhan') xong(kq); }), 4000);
+    });
+  }
+
   // --- Chống trùng đơn (26-10-2026) ---
   // Khoá 30 s ở trên chỉ chặn bấm liên tay trong MỘT tab. Khách sốt ruột gửi lại sau vài
   // phút, hoặc mở tab khác gửi lần nữa, thì quán nhận 2 đơn và GA4 đếm 2 lead. Nhớ vân tay
   // (SHA-256, KHÔNG lưu số điện thoại thô) của đơn ĐÃ ĐƯỢC WEBHOOK XÁC NHẬN trong 24 giờ:
   //  - y hệt đơn cũ (SĐT + ngày + giờ + số khách) -> không gửi lại, báo đã gửi lúc mấy giờ;
   //  - cùng SĐT + ngày nhưng đổi giờ/số khách -> vẫn gửi (quán cần biết), không tính thêm lead.
-  // Chỉ ghi khi webhook xác nhận: đơn 'khong_ro' có thể chưa tới, chặn gửi lại là mất đơn.
+  // Chỉ ghi khi app hoặc webhook xác nhận: đơn 'khong_ro' có thể chưa tới, chặn gửi lại là mất đơn.
   const KHOA_DON = 'xomleo_don_da_gui';
   const HAN_DON = 24 * 3600 * 1000;
   async function vanTayDon(chuoi) {
@@ -1060,7 +1072,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const term = sessionStorage.getItem('xomleo_utm_term') || '';
       const content = sessionStorage.getItem('xomleo_utm_content') || '';
 
-      // Google Apps Script (obfuscated endpoint)
+      // Google Apps Script (obfuscated endpoint) — từ 29-12-2026 là đường dự phòng + ghi Sheet, xem guiDonVaoApp.
       // 20-10-2026 đổi sang bản triển khai AKfycbwkak…: bản cũ AKfycbzvcBVM… chạy code cũ còn
       // token bot Telegram đã revoke 07-10 (token là hằng số trong code), nên từ 07-10 mọi tin
       // báo đơn Telegram đều rớt dù đơn vẫn vào Sheet. Đổi token/code Apps Script thì phải
@@ -1078,9 +1090,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       // Kết quả gửi (mục 279 — chỉ tính lead khi hệ thống XÁC NHẬN):
-      //  'xac_nhan'  Apps Script trả JSON không báo lỗi → generate_lead + báo đã gửi.
-      //  'khong_ro'  đơn đi được nhưng không đọc được trả lời → báo đã gửi, KHÔNG tính lead.
-      //  'loi'       mất mạng, hoặc Apps Script trả lỗi → báo lỗi, giữ nguyên dữ liệu.
+      //  'xac_nhan'  app nhận đơn, hoặc Apps Script trả JSON không báo lỗi → generate_lead + báo đã gửi.
+      //  'khong_ro'  app không nhận được; Apps Script đi được nhưng không đọc được trả lời, hoặc quá 20 giây
+      //              → báo đã gửi, KHÔNG tính lead.
+      //  'loi'       cả hai đường đều hỏng (mất mạng, hoặc cùng trả lỗi) → báo lỗi, giữ nguyên dữ liệu.
       // Trước 19-09-2026 fetch dùng `mode:'no-cors'`, không đọc được gì: Apps Script
       // trả 500 hay bị gỡ triển khai thì khách VẪN thấy "Đã gửi" và event VẪN bắn;
       // mất mạng thì event không bắn nhưng khách cũng VẪN thấy "Đã gửi" → mất đơn
@@ -1088,7 +1101,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Đọc được vì webhook trả JSON kèm `Access-Control-Allow-Origin: *` (doGet trả
       // {"status":"ok",...}, kiểm 19-09-2026). Body URLSearchParams là "simple
       // request" nên không có preflight OPTIONS — thứ Apps Script không xử lý được.
-      // Bản gửi app quản lý đặt bàn (xem guiDonVaoApp) — chạy song song với Apps Script.
+      // Đường chính: app quản lý đặt bàn (xem guiDonVaoApp) — chạy song song với Apps Script.
       const trangVaoApp = sessionStorage.getItem('xomleo_landing_page') || (window.location.pathname + window.location.search);
       const donApp = guiDonVaoApp({
         brand: 'xom_leo',
@@ -1102,28 +1115,32 @@ document.addEventListener('DOMContentLoaded', () => {
         referrer: sessionStorage.getItem('xomleo_landing_referrer') || document.referrer || '',
         landing_url: window.location.origin + trangVaoApp
       });
-      let ketQua = 'loi';
-      try {
-        const res = await fetch(scriptURL, { method: 'POST', body: formData });
-        const text = await res.text();
-        let data = null;
-        try { data = JSON.parse(text); } catch (e) { /* không phải JSON */ }
-        if (!res.ok) ketQua = 'loi';
-        else if (!data || typeof data !== 'object') ketQua = 'khong_ro';
-        else ketQua = /err|fail|invalid/i.test(String(data.status || data.result || '')) ? 'loi' : 'xac_nhan';
-      } catch (err) {
-        // TypeError có hai nghĩa: mất mạng, HOẶC đơn đã tới Apps Script nhưng trình
-        // duyệt không cho đọc trả lời. Hỏi lại chính webhook bằng GET: trả lời được
-        // thì mạng vẫn thông, đơn nhiều khả năng đã tới — đừng báo lỗi kẻo khách gửi
-        // lại thành đơn trùng.
-        try { if ((await fetch(scriptURL)).ok) ketQua = 'khong_ro'; } catch (e) { /* mất mạng thật */ }
-        if (ketQua === 'loi') console.error('Lỗi gửi đặt bàn:', err);
-      }
-
-      // Apps Script đã nhận thì đợi nốt bản gửi app (thường xong trước, tối đa 4 giây) rồi mới hiện
-      // phiếu: phiếu có nút mở Zalo, webview trong app Zalo/Facebook có thể rời trang ngay khi khách
-      // bấm. Apps Script lỗi thì không đợi: khách sẽ gửi lại, app tự gộp đơn trùng trong 5 phút.
-      if (ketQua !== 'loi') await donApp;
+      // Đường dự phòng: Apps Script (Sheet + Telegram). Giới hạn 20 giây để app hỏng mà Apps Script cũng chậm thì khách
+      // không phải nhìn vòng quay mãi; máy cũ không có AbortSignal.timeout thì gửi không giới hạn như trước.
+      const guiBangTinh = async () => {
+        let kq = 'loi';
+        try {
+          // keepalive: app nhận đơn là hiện phiếu ngay, khách bấm nút Zalo rời trang thì bản ghi Sheet vẫn đi tiếp.
+          const lenh = { method: 'POST', body: formData, keepalive: true };
+          if (window.AbortSignal && AbortSignal.timeout) lenh.signal = AbortSignal.timeout(20000);
+          const res = await fetch(scriptURL, lenh);
+          const text = await res.text();
+          let data = null;
+          try { data = JSON.parse(text); } catch (e) { /* không phải JSON */ }
+          if (!res.ok) kq = 'loi';
+          else if (!data || typeof data !== 'object') kq = 'khong_ro';
+          else kq = /err|fail|invalid/i.test(String(data.status || data.result || '')) ? 'loi' : 'xac_nhan';
+        } catch (err) {
+          // TypeError có hai nghĩa: mất mạng, HOẶC đơn đã tới Apps Script nhưng trình
+          // duyệt không cho đọc trả lời (hay quá 20 giây). Hỏi lại chính webhook bằng GET:
+          // trả lời được thì mạng vẫn thông, đơn nhiều khả năng đã tới — đừng báo lỗi kẻo
+          // khách gửi lại thành đơn trùng.
+          try { if ((await fetch(scriptURL)).ok) kq = 'khong_ro'; } catch (e) { /* mất mạng thật */ }
+          if (kq === 'loi') console.error('Lỗi gửi đặt bàn:', err);
+        }
+        return kq;
+      };
+      const ketQua = await choKetQuaGui(donApp, guiBangTinh());
 
       if (ketQua === 'loi') {
         hienLoiDatBan(isEnglish);
