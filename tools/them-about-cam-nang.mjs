@@ -58,6 +58,9 @@ const DICH = {
   'Wonderland Đà Lạt': ['大叻 Wonderland', 'Wonderland 달랏', 'Wonderland ダラット', 'Wonderland в Далате', 'Wonderland ดาลัด'],
   // 04-12 lan 2: bang thuat ngu muc 7 (Da Lat, cho dem, Tet) + chu da dung trong ban dich bai thang 12 (Festival Hoa)
   'Đà Lạt': ['大叻', '달랏', 'ダラット', 'Далат', 'ดาลัด'],
+  // 01-01-2027: dia danh nho giu tieng Viet theo bang thuat ngu muc 7
+  'Trại Mát': ['Trại Mát', 'Trại Mát', 'Trại Mát', 'Trại Mát', 'Trại Mát'],
+  'Xóm Lèo': ['Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo'],
   'Chợ đêm Đà Lạt': ['大叻夜市', '달랏 야시장', 'ダラット・ナイトマーケット', 'Ночной рынок Далата', 'ตลาดกลางคืนดาลัด'],
   'Festival Hoa Đà Lạt': ['大叻花卉节', '달랏 꽃 축제', 'ダラット花祭り', 'Фестиваль цветов Далата', 'เทศกาลดอกไม้ดาลัด'],
   'Giáng sinh': ['圣诞节', '크리스마스', 'クリスマス', 'Рождество', 'คริสต์มาส'],
@@ -115,6 +118,8 @@ function BAI_CHU_DE() {
     'mon-ngon-da-lat', 'quan-ca-phe-dep-o-da-lat', 'thang-3-da-lat-co-gi', 'top-11-dia-diem-chill-o-da-lat-de-thu-gian',
     'top-30-dia-diem-an-sang-o-da-lat', 'top-5-canh-dong-hoa-cam-tu-cau-da-lat']) o[s] = { about: [DL] };
   o['kham-pha-cho-dem-da-lat'] = { about: [CHO_DEM] };
+  // 01-01-2027: bai trung tam khu Trai Mat — Wikidata chua soat muc rieng cho hai dia danh nay nen chi khai ten
+  o['trai-mat-da-lat-co-gi'] = { about: [the('Place', 'Trại Mát', 'Trai Mat'), the('Place', 'Xóm Lèo', 'Xom Leo'), DL], mentions: [QUAN] };
   o['da-lat-thang-12-giang-sinh'] = { about: [DL, GS, FH] };
   o['noel-da-lat'] = { about: [GS, DL] };
   o['countdown-da-lat'] = { about: [GT, DL] };
