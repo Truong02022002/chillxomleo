@@ -5,7 +5,7 @@ sao để bạn đọc chấm "Bài viết này / Trang này có ích cho bạn 
 trở lên, trang hiện "Điểm bạn đọc: 4,7/5 · Lượt chấm: 12" và khai dữ liệu có cấu trúc để Google có thể hiện
 sao vàng dưới kết quả tìm kiếm, giống các trang dịch vụ SEO.
 
-Trang chủ không có nút chấm vì đã khai sao Google Maps (4,8 · 1.978 đánh giá); thêm điểm bạn đọc thì một
+Trang chủ không có nút chấm vì đã khai sao Google Maps (4,8 · 2.356 đánh giá); thêm điểm bạn đọc thì một
 trang có hai điểm khác nhau.
 
 ```

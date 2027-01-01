@@ -332,11 +332,28 @@
       "kpi": "generate_lead guests 4–10; nhấp sang /menu/"
     },
     {
+      "key": "chi-phi-chuyen-di",
+      "ten": "Chi phí cả chuyến đi Đà Lạt (xe, phòng, vé, ăn)",
+      "loai": "dich-vu",
+      "dich": "/chi-phi-du-lich-da-lat/",
+      "mau": "chi phi (du lich|di|chuyen|cho chuyen)|(du lich|di) da lat .*het bao nhieu|kinh phi|ngan sach|can bao nhieu tien|trip cost|budget",
+      "bac": "O",
+      "nguoi": "Người đang dự trù tiền cho cả chuyến đi, chưa chọn quán",
+      "canBiet": "Mang bao nhiêu tiền là đủ cho 2, 3, 4 ngày; khoản nào nặng, khoản nào bớt được; Tết đắt hơn bao nhiêu",
+      "bangChung": "Bảng cộng từng khoản hai mức, mỗi giá có nơi công bố và ngày; cước Grab, taxi tính theo bảng giá hãng",
+      "cta": [
+        "menu",
+        "dat-ban"
+      ],
+      "kpi": "Nhấp sang /chi-phi-an-uong-o-da-lat/ hoặc /menu/; generate_lead có trang vào là bài này",
+      "ghiChu": "DataForSEO 02-01-2027 (VN, tiếng Việt): 'chi phí đi đà lạt 3 ngày 2 đêm' TB khoảng 260, 'chi phí đi đà lạt' khoảng 170, 'chi phí du lịch đà lạt' 110-140 mấy tháng gần đây. Tách khỏi cụm chi-phi (ăn uống) ngày 02-01-2027. Giá đổi thì sửa bảng ở mục #gia, #ve và tính lại tổng ở mục #tong."
+    },
+    {
       "key": "chi-phi",
       "ten": "Chi phí ăn uống ở Đà Lạt",
       "loai": "dich-vu",
       "dich": "/chi-phi-an-uong-o-da-lat/",
-      "mau": "chi phi (an|du lich|di|o|1|mot)|(an uong|an|du lich|di) .*het bao nhieu|ngan sach|bao nhieu tien (1|mot) (ngay|nguoi|bua)|(1|mot) (ngay|bua) .*bao nhieu tien|gia ca (o |an uong )?da lat",
+      "mau": "chi phi (an|o|1|mot)|(an uong|an) .*het bao nhieu|bao nhieu tien (1|mot) (ngay|nguoi|bua)|(1|mot) (ngay|bua) .*bao nhieu tien|gia ca (o |an uong )?da lat",
       "bac": "R",
       "nguoi": "Người đang dự trù ngân sách chuyến đi, chưa chọn quán",
       "canBiet": "Một ngày ăn hết bao nhiêu, quán có view thì có đắt hơn hẳn không",
@@ -356,7 +373,7 @@
       "bac": "C",
       "nguoi": "Khách thèm lẩu cá tầm ở Đà Lạt, chưa biết ăn ở đâu, hoặc mới nghe tên món",
       "canBiet": "Bao nhiêu một nồi, mấy người ăn, ăn ở đâu, cá có xương không, hỏi gì để khỏi bị tính dư",
-      "bangChung": "Bảng giá năm quán có nguồn, ảnh nồi lẩu chụp tại quán, tỉ lệ món gọi kèm tính từ hóa đơn của quán",
+      "bangChung": "Bảng giá theo cỡ nồi có nguồn, ảnh nồi lẩu chụp tại quán, tỉ lệ món gọi kèm tính từ hóa đơn của quán",
       "cta": [
         "menu",
         "dat-ban",
@@ -886,6 +903,15 @@
       "thucThe": [
         "Đà Lạt",
         "#restaurant"
+      ]
+    },
+    "/chi-phi-du-lich-da-lat/": {
+      "tuKhoa": "chi phí đi đà lạt 3 ngày 2 đêm",
+      "nguon": "ads",
+      "thucThe": [
+        "Chi phí du lịch",
+        "Đà Lạt",
+        "Trại Mát"
       ]
     },
     "/chi-phi-an-uong-o-da-lat/": {

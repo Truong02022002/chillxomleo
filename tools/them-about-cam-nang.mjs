@@ -61,6 +61,7 @@ const DICH = {
   // 01-01-2027: dia danh nho giu tieng Viet theo bang thuat ngu muc 7
   'Trại Mát': ['Trại Mát', 'Trại Mát', 'Trại Mát', 'Trại Mát', 'Trại Mát'],
   'Xóm Lèo': ['Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo'],
+  'Chi phí du lịch': ['旅行费用', '여행 경비', '旅行費用', 'Расходы на поездку', 'ค่าใช้จ่ายในการเที่ยว'],
   'Mai anh đào': ['越南樱花', '마이안다오 (베트남 벚꽃)', 'ベトナム桜（マイアンダオ）', 'вьетнамская сакура', 'ซากุระเวียดนาม'],
   'Lẩu cá tầm': ['鲟鱼火锅', '철갑상어 전골', 'チョウザメ鍋', 'Хотпот из осетра', 'หม้อไฟปลาสเตอร์เจียน'],
   'Chợ đêm Đà Lạt': ['大叻夜市', '달랏 야시장', 'ダラット・ナイトマーケット', 'Ночной рынок Далата', 'ตลาดกลางคืนดาลัด'],
@@ -125,6 +126,7 @@ function BAI_CHU_DE() {
   // 01-01-2027: mon an khong co muc Wikidata rieng nen chi khai ten
   o['lau-ca-tam-da-lat'] = { about: [the('Thing', 'Lẩu cá tầm', 'Sturgeon hot pot'), DL], mentions: [QUAN] };
   // 02-01-2027: loai cay, chi khai ten
+  o['chi-phi-du-lich-da-lat'] = { about: [the('Thing', 'Chi phí du lịch', 'Travel cost'), DL], mentions: [QUAN] };
   o['mai-anh-dao-da-lat'] = { about: [the('Thing', 'Mai anh đào', 'Da Lat cherry blossom'), DL] };
   o['da-lat-thang-12-giang-sinh'] = { about: [DL, GS, FH] };
   o['noel-da-lat'] = { about: [GS, DL] };
