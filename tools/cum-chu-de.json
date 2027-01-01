@@ -62,11 +62,11 @@
       "key": "xom-leo-dia-danh",
       "ten": "Xóm Lèo — tên xóm (địa danh), không kèm chữ quán/nướng",
       "loai": "tham-quan",
-      "dich": null,
+      "dich": "/trai-mat-da-lat-co-gi/",
       "mau": "^(khu )?xom\\.? ?leo( (o )?(da lat|dalat))?( (o dau|co gi|co gi choi|hoang hon|check ?in|sunset))?$",
       "nguoi": "GIẢ THUYẾT: người đọc cẩm nang thấy 'Xóm Lèo – điểm ngắm hoàng hôn Trại Mát', chưa nhắm quán nào",
       "canBiet": "Xóm Lèo ở đâu, có gì, đi giờ nào, có mất phí không",
-      "ghiChu": "Tách khỏi cụm tên quán 10-11-2026 (export GSC 16/6–15/9: ~4.370 hiển thị, vt ~3,1, CTR 2,1% — người tìm quán vt ~1,8). Trang đích chưa có: chờ chủ chốt hướng bài hub trai-mat-da-lat-co-gi (_canChuSiteXacNhan). 'xom leo da lat dia chi' để ở th-dia-chi vì trang đường đi trả lời được cả hai."
+      "ghiChu": "Tách khỏi cụm tên quán 10-11-2026 (export GSC 16/6–15/9: ~4.370 hiển thị, vt ~3,1, CTR 2,1% — người tìm quán vt ~1,8). Trang đích từ 01-01-2027: bài /trai-mat-da-lat-co-gi/, mục \"Xóm Lèo ở đâu\" trả lời vị trí, gốc tên và chuyện không mất vé (nguồn: cẩm nang Vietnam Airlines). 'xom leo da lat dia chi' để ở th-dia-chi vì trang đường đi trả lời được cả hai."
     },
     {
       "key": "th-noel",
@@ -574,6 +574,16 @@
       "mau": "ga xe lua|ga da lat|nha ga|xe lua|tau hoa|tau lua|duong sat|railway|train station|\\bve tau"
     },
     {
+      "key": "tq-trai-mat",
+      "ten": "Trại Mát (khu phía đông Đà Lạt) có gì chơi, ăn gì",
+      "loai": "tham-quan",
+      "dich": "/trai-mat-da-lat-co-gi/",
+      "mau": "trai mat",
+      "nguoi": "GIẢ THUYẾT: khách lên lịch đi tàu hoặc thăm chùa Linh Phước, muốn biết quanh đó còn gì để đi trọn một buổi",
+      "canBiet": "Trại Mát có gì chơi, ăn gì, đi tàu chuyến nào cho kịp chùa, về bằng gì",
+      "ghiChu": "Google Ads 01-01-2027 (VN, tiếng Việt, TB 12 tháng): 'trại mát đà lạt' 1.900, 'trại mát đà lạt có gì' 50, 'có gì chơi' 40. Truy vấn có chữ tàu / ga / chùa Linh Phước đã rơi vào tq-ga-xe-lua và tq-linh-phuoc ở trên. Bài là hub: trỏ xuống hai bài đó, không chép lại."
+    },
+    {
       "key": "tq-langbiang",
       "ten": "Đỉnh LangBiang",
       "loai": "tham-quan",
@@ -774,6 +784,15 @@
         "Đà Lạt",
         "Giáng sinh",
         "Festival Hoa Đà Lạt"
+      ]
+    },
+    "/trai-mat-da-lat-co-gi/": {
+      "tuKhoa": "trại mát đà lạt",
+      "nguon": "ads",
+      "thucThe": [
+        "Trại Mát",
+        "Xóm Lèo",
+        "#restaurant"
       ]
     },
     "/viec-lam-da-lat-khong-can-kinh-nghiem/": {
