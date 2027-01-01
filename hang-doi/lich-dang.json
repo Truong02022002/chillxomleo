@@ -238,6 +238,28 @@
         "kham-pha-cao-dang-su-pham-da-lat-kien-truc-co",
         "goi-y-homestay-da-lat-cho-chuyen-di-3-ngay-2-dem"
       ]
+    },
+    {
+      "slug": "trai-mat-da-lat-co-gi",
+      "ngayDang": "2027-01-01",
+      "bac": "O",
+      "nhom": "ke-hoach",
+      "danhMuc": "Cẩm nang",
+      "danhMucEn": "Travel Guide",
+      "tieuDe": "Trại Mát, Xóm Lèo Đà Lạt có gì chơi? Lịch một buổi chiều",
+      "tieuDeEn": "Trai Mat and Xom Leo, Da Lat: Sights, Food, Half-Day Plan",
+      "tomTat": "Trại Mát và Xóm Lèo cách trung tâm Đà Lạt khoảng 8 km. Có gì chơi, đi tàu chuyến nào cho kịp chùa Linh Phước, ăn gì, có mất vé không, kèm lịch từ 14:00 tới tối.",
+      "tomTatEn": "Trai Mat and Xom Leo are about 8 km from central Da Lat. What to see, which train leaves time for Linh Phuoc Pagoda, where to eat, and a plan from 14:00 until dark.",
+      "anh": "uploads/blogs/chua-linh-phuoc-giua-thung-lung-trai-mat.webp",
+      "anhAlt": "Chùa Linh Phước nhìn từ xa giữa thung lũng Trại Mát",
+      "anhAltEn": "Linh Phuoc Pagoda seen from afar in the Trai Mat valley",
+      "uuTien": "0.6",
+      "noiTu": [
+        "chua-linh-phuoc-toa-do-tam-linh-doc-dao",
+        "ga-xe-lua-da-lat-goc-song-ao-co-kinh-bac-nhat-da-lat",
+        "quan-nuong-da-lat-view-xe-lua",
+        "da-lat-ve-dem-top-nhung-noi-phai-den"
+      ]
     }
   ]
 }
