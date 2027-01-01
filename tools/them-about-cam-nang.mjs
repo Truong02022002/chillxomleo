@@ -61,6 +61,7 @@ const DICH = {
   // 01-01-2027: dia danh nho giu tieng Viet theo bang thuat ngu muc 7
   'Trại Mát': ['Trại Mát', 'Trại Mát', 'Trại Mát', 'Trại Mát', 'Trại Mát'],
   'Xóm Lèo': ['Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo'],
+  'Mai anh đào': ['越南樱花', '마이안다오 (베트남 벚꽃)', 'ベトナム桜（マイアンダオ）', 'вьетнамская сакура', 'ซากุระเวียดนาม'],
   'Lẩu cá tầm': ['鲟鱼火锅', '철갑상어 전골', 'チョウザメ鍋', 'Хотпот из осетра', 'หม้อไฟปลาสเตอร์เจียน'],
   'Chợ đêm Đà Lạt': ['大叻夜市', '달랏 야시장', 'ダラット・ナイトマーケット', 'Ночной рынок Далата', 'ตลาดกลางคืนดาลัด'],
   'Festival Hoa Đà Lạt': ['大叻花卉节', '달랏 꽃 축제', 'ダラット花祭り', 'Фестиваль цветов Далата', 'เทศกาลดอกไม้ดาลัด'],
@@ -123,6 +124,8 @@ function BAI_CHU_DE() {
   o['trai-mat-da-lat-co-gi'] = { about: [the('Place', 'Trại Mát', 'Trai Mat'), the('Place', 'Xóm Lèo', 'Xom Leo'), DL], mentions: [QUAN] };
   // 01-01-2027: mon an khong co muc Wikidata rieng nen chi khai ten
   o['lau-ca-tam-da-lat'] = { about: [the('Thing', 'Lẩu cá tầm', 'Sturgeon hot pot'), DL], mentions: [QUAN] };
+  // 02-01-2027: loai cay, chi khai ten
+  o['mai-anh-dao-da-lat'] = { about: [the('Thing', 'Mai anh đào', 'Da Lat cherry blossom'), DL] };
   o['da-lat-thang-12-giang-sinh'] = { about: [DL, GS, FH] };
   o['noel-da-lat'] = { about: [GS, DL] };
   o['countdown-da-lat'] = { about: [GT, DL] };

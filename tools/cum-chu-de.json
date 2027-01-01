@@ -415,11 +415,28 @@
       "mau": "giang sinh|noel|christmas|thang 12|thang muoi hai|festival hoa|le hoi hoa"
     },
     {
+      "key": "mai-anh-dao",
+      "ten": "Mai anh đào (hoa anh đào) Đà Lạt: nở khi nào, ngắm ở đâu",
+      "loai": "tham-quan",
+      "dich": "/mai-anh-dao-da-lat/",
+      "mau": "anh dao|cherry blossom|sakura",
+      "bac": "O",
+      "nguoi": "Khách lên lịch đi Đà Lạt tháng 12 đến tháng 2, muốn trúng mùa hoa",
+      "canBiet": "Hoa nở khi nào, khu nào nở trước, giữ được mấy ngày, hôm nay nở chưa, đi đường nào",
+      "bangChung": "Bảng 9 mùa có nguồn báo từng năm; ngày nở, ngày tàn 66 điểm của bản đồ Dalat Map đọc 02-01-2027",
+      "cta": [
+        "dat-ban",
+        "goi"
+      ],
+      "kpi": "generate_lead có trang vào là bài này; nhấp sang /trai-mat-da-lat-co-gi/",
+      "ghiChu": "DataForSEO 02-01-2027 (VN, tiếng Việt): 'hoa anh đào đà lạt' TB 1.900, tháng 1 6.600; 'mai anh đào đà lạt' TB 1.300, tháng 1-2 5.400. Mục #mua-2027 ghi tình trạng ngày 02-01-2027: có tin mới thì sửa mục này, tóm tắt và ngày cập nhật. Tách 'mua hoa mai anh dao' khỏi cụm thang-3 ngày 02-01-2027."
+    },
+    {
       "key": "thang-3",
       "ten": "Tháng 3 ở Đà Lạt",
       "loai": "tham-quan",
       "dich": "/thang-3-da-lat-co-gi/",
-      "mau": "thang (3|ba)\\b|mua hoa mai anh dao"
+      "mau": "thang (3|ba)\\b"
     },
     {
       "key": "suong-mu-thoi-tiet",
@@ -811,6 +828,15 @@
         "Lẩu cá tầm",
         "Đà Lạt",
         "#restaurant"
+      ]
+    },
+    "/mai-anh-dao-da-lat/": {
+      "tuKhoa": "mai anh đào đà lạt",
+      "nguon": "ads",
+      "thucThe": [
+        "Mai anh đào",
+        "Đà Lạt",
+        "Trại Mát"
       ]
     },
     "/trai-mat-da-lat-co-gi/": {
