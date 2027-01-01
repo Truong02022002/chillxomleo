@@ -92,7 +92,7 @@
     {
       "hoi": "Bai hub trai-mat-da-lat-co-gi (bac O, lich 08-01-2027) co nen doi huong thanh 'Xom Leo Da Lat o dau, co gi' (xom + Trai Mat) va keo lich len som? Neu co: (1) nguon goc ten 'Xom Leo' (co tai lieu/nguoi dan ke khong); (2) ranh gioi xom — tu dau toi dau tren Huynh Tan Phat; (3) khach khong an o quan dung xem hoang hon / tau co bi thu phi hay cam khong; (4) anh that cua xom (khong phai cua quan).",
       "viSao": "Export GSC 16/6-15/9: truy van ten xom khong kem chu quan/nuong ('xom leo', 'xom leo da lat', 'xom leo o da lat'...) ~4.640 hien thi, vi tri TB ~3 nhung CTR 2,1% (95 nhap) — cam nang du lich (vietnamairlines.com, mia.vn, vietnambooking, mytour) dang an nhap; truy van 'trai mat' chi 1 hien thi. Nguoi tim ten quan thi vt 1,7, CTR 4,8%. Site chua co trang nao tra loi y dinh dia danh (trang chu la bac A). Bai phai tu khai quan cua chung toi, khong liet ke quan/ca phe khac (CLAUDE.md muc 3). Cum xom-leo-dia-danh da tach trong tools/cum-chu-de.json, dich = null cho toi khi chot. Chu xem nhanh trong GSC: Hieu suat > loc truy van 'xom leo da lat' > tab Trang de biet trang nao dang len.",
-      "traLoi": null,
+      "traLoi": "01-01-2027: da viet theo huong xom + Trai Mat, keo lich len som. (1) va (3) lay tu cam nang Vietnam Airlines, co dan nguon trong bai, KHONG phai loi chu site: nguoi dan ke ten xom la ten mot dia danh o mien Trung; day la khu dan cu nen khach toi ngam canh khong mat ve, di xe rieng thi co noi thu tien gui xe. CON CHO chu site: (2) ranh gioi xom — bai chi ghi 'doc duong Huynh Tan Phat, dau khu Trai Mat'; (4) anh that cua xom — bai dang dung anh chua Linh Phuoc (Wikimedia, pham vi cong cong).",
       "muc": "CHO"
     },
     {
@@ -360,13 +360,14 @@
       "nhom": "thucDung",
       "bac": "O",
       "slug": "trai-mat-da-lat-co-gi",
-      "ngayDang": "2027-01-08",
+      "ngayDang": "2027-01-01",
       "lichCu": "2026-12-25",
       "trongMua": false,
       "yDinh": "Trai Mat co gi choi",
       "loiThe": "Quan nam ngay Trai Mat",
       "ruiRoTrung": "CAO — ga-xe-lua va chua-linh-phuoc deu o Trai Mat. Chi viet dang hub, tro XUONG hai bai do, khong lap noi dung.",
-      "ghiChuMua": null
+      "ghiChuMua": null,
+      "ghiChuDang": "Keo som 7 ngay so voi lich 08-01: chu site 01-01-2027 giao nghien cuu tu khoa va viet tiep bai GEO, gat dua len cung ngay. Hub VI+EN: Trai Mat va Xom Leo co gi choi, an gi, di tau chuyen nao cho kip chua Linh Phuoc, lich mot buoi 14:00 toi toi. Tro XUONG ga-xe-lua va chua-linh-phuoc, khong chep lai. Gia ve tau: bang gia o ga tu 19-08-2026; gio chay: lich tu 09-03-2026. Ghi ro so 113 vi co quan khac cung chu 'Xom Leo' trong ten."
     },
     {
       "nhom": "mua",
