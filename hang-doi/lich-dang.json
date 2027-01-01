@@ -217,6 +217,27 @@
         "da-lat-ve-dem-top-nhung-noi-phai-den",
         "da-lat-choi-o-dau-kham-pha-10-diem-den-hap-dan-nhat"
       ]
+    },
+    {
+      "slug": "viec-lam-da-lat-khong-can-kinh-nghiem",
+      "ngayDang": "2027-01-01",
+      "bac": "O",
+      "nhom": "xom-leo",
+      "danhMuc": "Cẩm nang",
+      "danhMucEn": "Travel Guide",
+      "tieuDe": "Việc làm Đà Lạt không cần kinh nghiệm: phục vụ quán nướng",
+      "tieuDeEn": "Da Lat Restaurant Jobs With No Experience: A Shift Explained",
+      "tomTat": "Chưa có kinh nghiệm vẫn xin được phục vụ quán nướng ở Đà Lạt: một ca làm những gì, 7 ngày đầu học gì, lương, chỗ ở miễn phí cho bạn ở xa và số gọi hỏi việc.",
+      "tomTatEn": "Waiting tables at a Da Lat grill restaurant with no experience: what one shift involves, the first 7 days of training, pay, free staff housing and who can take the job.",
+      "anh": "uploads/blogs/khu-an-uong-mai-che-nhin-doi-xom-leo.webp",
+      "anhAlt": "Dãy bàn gỗ dưới mái che ở Tiệm Nướng & Chill Xóm Lèo lúc chưa đông khách",
+      "anhAltEn": "Wooden tables under the canopy at Xom Leo Grill & Chill before the dinner crowd",
+      "uuTien": "0.6",
+      "noiTu": [
+        "quan-nuong-da-lat-tiem-nuong-va-chill-xom-leo",
+        "kham-pha-cao-dang-su-pham-da-lat-kien-truc-co",
+        "goi-y-homestay-da-lat-cho-chuyen-di-3-ngay-2-dem"
+      ]
     }
   ]
 }
