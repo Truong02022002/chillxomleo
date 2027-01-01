@@ -348,8 +348,26 @@
       "kpi": "Nhấp sang /menu/, rate_page"
     },
     {
+      "key": "lau-ca-tam",
+      "ten": "Lẩu cá tầm Đà Lạt (giá, ăn ở đâu, cách ăn)",
+      "loai": "dich-vu",
+      "dich": "/lau-ca-tam-da-lat/",
+      "mau": "ca tam|sturgeon",
+      "bac": "C",
+      "nguoi": "Khách thèm lẩu cá tầm ở Đà Lạt, chưa biết ăn ở đâu, hoặc mới nghe tên món",
+      "canBiet": "Bao nhiêu một nồi, mấy người ăn, ăn ở đâu, cá có xương không, hỏi gì để khỏi bị tính dư",
+      "bangChung": "Bảng giá năm quán có nguồn, ảnh nồi lẩu chụp tại quán, tỉ lệ món gọi kèm tính từ hóa đơn của quán",
+      "cta": [
+        "menu",
+        "dat-ban",
+        "goi"
+      ],
+      "kpi": "generate_lead có trang vào là bài này; nhấp sang /menu/",
+      "ghiChu": "Google Ads 01-01-2027 (VN, tiếng Việt, TB 12 tháng): cụm 'lẩu cá tầm' 1.600 lượt/tháng. Tách khỏi cụm mon-nuong 01-01-2027. Truy vấn có tên quán vẫn về th-mon. Bài nói rõ quán là của mình; tên và giá quán khác đều có nguồn, đổi giá thì sửa bảng ở mục #gia."
+    },
+    {
       "key": "mon-nuong",
-      "ten": "Món cụ thể (bò, gà, khoai lang, lẩu cá tầm…)",
+      "ten": "Món cụ thể (bò, gà, khoai lang, lẩu gà lá é…)",
       "loai": "dich-vu",
       "dich": "/chon-quan-nuong-da-lat/",
       "mau": "(bo|ga|long|chan ga|khoai lang|xuc xich|xien|trung|pho mai|thit|may) nuong|lau ca tam|lau ga la e|ca tam|oc nhoi|cac mon nuong|mon nuong|bo .*pho mai|^bbq$|^nuong( bbq)?$|^do nuong$|^lau$|tiem nuong khoai",
@@ -784,6 +802,15 @@
         "Đà Lạt",
         "Giáng sinh",
         "Festival Hoa Đà Lạt"
+      ]
+    },
+    "/lau-ca-tam-da-lat/": {
+      "tuKhoa": "lẩu cá tầm đà lạt",
+      "nguon": "ads",
+      "thucThe": [
+        "Lẩu cá tầm",
+        "Đà Lạt",
+        "#restaurant"
       ]
     },
     "/trai-mat-da-lat-co-gi/": {
