@@ -120,7 +120,7 @@ function BAI_CHU_DE() {
   o['countdown-da-lat'] = { about: [GT, DL] };
   o['quan-an-da-lat-mo-cua-tet'] = { about: [TET, DL], mentions: [QUAN] };
   for (const s of ['quan-nuong-da-lat-tiem-nuong-va-chill-xom-leo', 'dat-tiec-sinh-nhat-o-da-lat', 'quan-nuong-da-lat-cho-nhom-dong',
-    'thuc-don-nhau-da-lat', 'chi-phi-an-uong-o-da-lat', 'chon-quan-nuong-da-lat', 'dat-ban-truoc-o-da-lat-co-can-khong']) o[s] = { about: [DL], mentions: [QUAN] };
+    'thuc-don-nhau-da-lat', 'chi-phi-an-uong-o-da-lat', 'chon-quan-nuong-da-lat', 'dat-ban-truoc-o-da-lat-co-can-khong', 'viec-lam-da-lat-khong-can-kinh-nghiem']) o[s] = { about: [DL], mentions: [QUAN] };
   return o;
 }
 
