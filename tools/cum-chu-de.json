@@ -33,6 +33,18 @@
       "kpi": "Hiển thị GSC của cụm (AI Mode chưa tách riêng trong GSC)"
     },
     {
+      "key": "tuyen-dung",
+      "ten": "Tìm việc quán ăn ở Đà Lạt",
+      "loai": "dich-vu",
+      "dich": "/viec-lam-da-lat-khong-can-kinh-nghiem/",
+      "mau": "tuyen (dung|nhan vien|phuc vu|phu bep|bep|nguoi|sinh vien|gap)|viec lam|tim viec|xin viec|lam them|part ?time|\\bjobs?\\b|hiring|recruit",
+      "bac": "O",
+      "nguoi": "Người đang tìm việc ở Đà Lạt, chưa có kinh nghiệm hoặc ở tỉnh khác lên — KHÔNG phải khách đi ăn",
+      "canBiet": "Chưa có kinh nghiệm có nhận không, một ca làm những gì, lương bao nhiêu, có chỗ ở không, gọi số nào",
+      "bangChung": "Bảng việc + lương khớp /tuyen-dung/ của tramdungchill.vn, lộ trình học 7 ngày, số tuyển dụng riêng 0982 713 149 viết bằng chữ (không gắn link gọi để không lẫn vào số đo khách đặt bàn)",
+      "kpi": "Người gọi số tuyển dụng nói đọc bài trên web; hiển thị + click GSC của bài"
+    },
+    {
       "key": "ten-gan-giong",
       "ten": "Tên gần giống / có thể là quán khác",
       "loai": "nhieu",
@@ -762,6 +774,14 @@
         "Đà Lạt",
         "Giáng sinh",
         "Festival Hoa Đà Lạt"
+      ]
+    },
+    "/viec-lam-da-lat-khong-can-kinh-nghiem/": {
+      "tuKhoa": "việc làm đà lạt không cần kinh nghiệm",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Đà Lạt",
+        "#restaurant"
       ]
     },
     "/dat-ban-truoc-o-da-lat-co-can-khong/": {
