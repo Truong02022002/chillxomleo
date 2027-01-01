@@ -259,11 +259,28 @@
       "kpi": "generate_lead occasion = birthday"
     },
     {
+      "key": "con-nho",
+      "ten": "Đà Lạt với con nhỏ: khu vui chơi trẻ em, giá vé theo chiều cao",
+      "loai": "dich-vu",
+      "dich": "/khu-vui-choi-tre-em-da-lat/",
+      "mau": "^(?!.*(wonderland|fairytale|datanla|thung lung|lang ?biang|lam vien)).*(tre em|tre nho|con nho|cho be|em be|khu vui choi|gia dinh co|with (kids|children|toddlers?)|for (kids|children|families)|(kid|family) friendly)|puppy farm|nong trai cun|zoodoo|so thu|vuon thu|fresh (garden|zoo)|langfarm center",
+      "bac": "O",
+      "nguoi": "Cha mẹ sắp đưa con nhỏ lên Đà Lạt, cần biết chỗ chơi, tiền vé và lịch vừa sức bé",
+      "canBiet": "Bé cao bao nhiêu thì mất vé, trò nào nhận bé mấy tuổi, ngày đi mấy điểm, trời mưa chơi đâu, tối ăn đâu, bé ốm thì khám ở đâu",
+      "bangChung": "Bảng vé theo chiều cao lấy từ trang của chính bảy đơn vị quản lý, mỗi giá có nguồn và ngày; quãng đường đo thật; quán có khu trong nhà và món ít xương",
+      "cta": [
+        "dat-ban",
+        "chi-duong"
+      ],
+      "kpi": "Nhấp sang /trai-mat-da-lat-co-gi/, /duong-di/ hoặc /menu/; generate_lead có trang vào là bài này",
+      "ghiChu": "DataForSEO 02-01-2027 (VN, tiếng Việt, TB tháng): 'khu vui chơi đà lạt' 1.000, 'khu vui chơi trẻ em đà lạt' 320 (590 vào tháng 6-7), 'puppy farm đà lạt' 2.400, 'zoodoo đà lạt' 1.600. Giá vé đổi theo năm: soát lại mục #gia-ve trước tháng 6 và trước Tết."
+    },
+    {
       "key": "nhom-dong-tiec",
       "ten": "Đặt tiệc / nhóm đông / khách đoàn",
       "loai": "dich-vu",
       "dich": "/quan-nuong-da-lat-cho-nhom-dong/",
-      "mau": "khach doan|nhom dong|tiec cuoi|liên hoan|lien hoan|hop lop|cho be|khu vui choi|tiec cong ty|year end party|team ?building",
+      "mau": "khach doan|nhom dong|tiec cuoi|liên hoan|lien hoan|hop lop|tiec cong ty|year end party|team ?building",
       "bac": "C",
       "nguoi": "Người tổ chức họp lớp, liên hoan công ty, khách đoàn — khoảng 10 tới 60 người",
       "canBiet": "Cả nhóm có ngồi chung một dãy được không, xe khách vào được không, cọc bao nhiêu. Cùng truy vấn có hai người: người tự quyết (lớp trưởng, trưởng nhóm) chỉ cần gọi giữ bàn; người được giao đi tìm (hành chính, thư ký công ty) phải trình lại sếp và kế toán nên cần hoá đơn VAT, mức cọc, giá theo đầu người, và cả điều quán chưa đáp ứng",
@@ -927,6 +944,15 @@
       "nguon": "ads",
       "thucThe": [
         "Taxi",
+        "Đà Lạt",
+        "Trại Mát"
+      ]
+    },
+    "/khu-vui-choi-tre-em-da-lat/": {
+      "tuKhoa": "khu vui chơi trẻ em đà lạt",
+      "nguon": "ads",
+      "thucThe": [
+        "Khu vui chơi trẻ em",
         "Đà Lạt",
         "Trại Mát"
       ]

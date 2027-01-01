@@ -63,6 +63,7 @@ const DICH = {
   'Xóm Lèo': ['Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo'],
   'Taxi': ['出租车', '택시', 'タクシー', 'Такси', 'แท็กซี่'],
   'Sân bay Liên Khương': ['莲姜机场', '리엔크엉 공항', 'リエンクオン空港', 'Аэропорт Льенкхыонг', 'สนามบินเลียนเคือง'],
+  'Khu vui chơi trẻ em': ['儿童游乐场所', '아이와 가볼 만한 곳', '子ども向けの遊び場', 'Места для отдыха с детьми', 'ที่เที่ยวสำหรับเด็ก'],
   'Chi phí du lịch': ['旅行费用', '여행 경비', '旅行費用', 'Расходы на поездку', 'ค่าใช้จ่ายในการเที่ยว'],
   'Mai anh đào': ['越南樱花', '마이안다오 (베트남 벚꽃)', 'ベトナム桜（マイアンダオ）', 'вьетнамская сакура', 'ซากุระเวียดนาม'],
   'Lẩu cá tầm': ['鲟鱼火锅', '철갑상어 전골', 'チョウザメ鍋', 'Хотпот из осетра', 'หม้อไฟปลาสเตอร์เจียน'],
@@ -129,6 +130,7 @@ function BAI_CHU_DE() {
   o['lau-ca-tam-da-lat'] = { about: [the('Thing', 'Lẩu cá tầm', 'Sturgeon hot pot'), DL], mentions: [QUAN] };
   // 02-01-2027: loai cay, chi khai ten
   o['taxi-grab-thue-xe-da-lat'] = { about: [the('Thing', 'Taxi', 'Taxi'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), the('Airport', 'Sân bay Liên Khương', 'Lien Khuong Airport'), QUAN] };
+  o['khu-vui-choi-tre-em-da-lat'] = { about: [the('Thing', 'Khu vui chơi trẻ em', 'Places for children'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), the('Waterfall', 'Thác Datanla', 'Datanla Waterfall', [WD('Q10825643'), VIWIKI('Thác Datanla')]), QUAN] };
   o['chi-phi-du-lich-da-lat'] = { about: [the('Thing', 'Chi phí du lịch', 'Travel cost'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), QUAN] };
   o['mai-anh-dao-da-lat'] = { about: [the('Thing', 'Mai anh đào', 'Da Lat cherry blossom'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), QUAN] };
   o['da-lat-thang-12-giang-sinh'] = { about: [DL, GS, FH] };
