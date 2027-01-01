@@ -260,6 +260,27 @@
         "quan-nuong-da-lat-view-xe-lua",
         "da-lat-ve-dem-top-nhung-noi-phai-den"
       ]
+    },
+    {
+      "slug": "lau-ca-tam-da-lat",
+      "ngayDang": "2027-01-01",
+      "bac": "C",
+      "nhom": "ke-hoach",
+      "danhMuc": "Cẩm nang",
+      "danhMucEn": "Travel Guide",
+      "tieuDe": "Lẩu Cá Tầm Đà Lạt: Giá, Cách Ăn, Hỏi Gì Trước Khi Gọi",
+      "tieuDeEn": "Sturgeon Hot Pot in Da Lat: Price, How to Eat, What to Ask",
+      "tomTat": "Lẩu cá tầm Đà Lạt khoảng 250.000–600.000đ một nồi. Bảng giá năm quán, một nồi mấy người ăn, cá có xương không, ăn sao cho ngon và năm câu nên hỏi trước khi gọi.",
+      "tomTatEn": "Sturgeon hot pot in Da Lat costs about 250,000–600,000 VND. Prices at five places, how many people a pot feeds, whether it has bones, how to eat it and five questions to ask.",
+      "anh": "uploads/blogs/lau-ca-tam-da-lat-nhung-tai-ban-xom-leo.webp",
+      "anhAlt": "Gắp khoanh cá tầm thả vào nồi lẩu đang bốc khói",
+      "anhAltEn": "Chopsticks lowering a slice of sturgeon into a steaming hot pot",
+      "uuTien": "0.6",
+      "noiTu": [
+        "tiem-nuong-da-lat-duoc-yeu-thich",
+        "kham-pha-ho-tuyen-lam",
+        "kham-pha-cho-dem-da-lat"
+      ]
     }
   ]
 }

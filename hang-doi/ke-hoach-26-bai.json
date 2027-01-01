@@ -370,6 +370,19 @@
       "ghiChuDang": "Keo som 7 ngay so voi lich 08-01: chu site 01-01-2027 giao nghien cuu tu khoa va viet tiep bai GEO, gat dua len cung ngay. Hub VI+EN: Trai Mat va Xom Leo co gi choi, an gi, di tau chuyen nao cho kip chua Linh Phuoc, lich mot buoi 14:00 toi toi. Tro XUONG ga-xe-lua va chua-linh-phuoc, khong chep lai. Gia ve tau: bang gia o ga tu 19-08-2026; gio chay: lich tu 09-03-2026. Ghi ro so 113 vi co quan khac cung chu 'Xom Leo' trong ten."
     },
     {
+      "nhom": "thucDung",
+      "bac": "O",
+      "slug": "lau-ca-tam-da-lat",
+      "ngayDang": "2027-01-01",
+      "lichCu": null,
+      "trongMua": false,
+      "yDinh": "Lau ca tam Da Lat — gia theo noi va theo ky, an the nao, hoi gi truoc khi goi",
+      "loiThe": "Quan co mon Lau ca tam trong thuc don; du kien chua trang nao tren site co: bang gia lau ca tam ngoai thi truong co nguon, cach tinh tien theo ky, cau can hoi truoc khi goi",
+      "ruiRoTrung": "an-lau-o-da-lat (hub cac loai lau) va mon-ngon-da-lat (doan ngan). Bai nay chi ca tam, hai trang kia tro sang.",
+      "ghiChuMua": null,
+      "ghiChuDang": "Ngoai ke hoach 26 bai: chu site 01-01-2027 giao viet tiep bai GEO (dot 2), gat 'OK len' cung ngay; len web bang #38. VI+EN. Sua luon muc gia lau ca tam ngoai thi truong o mon-ngon-da-lat (7 thu tieng): 250.000-600.000d mot noi. Khong ta vi nuoc lau cua quan vi chu chua chot."
+    },
+    {
       "nhom": "mua",
       "bac": "O",
       "slug": "da-lat-thang-11-co-gi",
