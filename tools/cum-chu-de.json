@@ -332,6 +332,23 @@
       "kpi": "generate_lead guests 4–10; nhấp sang /menu/"
     },
     {
+      "key": "di-lai",
+      "ten": "Đi lại ở Đà Lạt: taxi, Grab, thuê xe, sân bay Liên Khương",
+      "loai": "dich-vu",
+      "dich": "/taxi-grab-thue-xe-da-lat/",
+      "mau": "taxi|grab|xanh sm|xe om|(thue|cho thue|gia thue) (xe|o to|oto)|xe may|san bay|lien khuong|dua don san bay|di lai|phuong tien di chuyen|airport|motorbike|scooter|car rental|getting around",
+      "bac": "O",
+      "nguoi": "Khách sắp tới hoặc đang ở Đà Lạt, cần biết đi bằng gì và hết bao nhiêu tiền xe",
+      "canBiet": "Giá một km, tiền xe từ chợ tới từng điểm, xe từ sân bay, giấy tờ thuê xe máy, tối ăn ở Trại Mát thì về bằng gì",
+      "bangChung": "Bảng tiền xe tới 13 điểm tính từ quãng đường thật và giá hãng công bố; mỗi giá có nguồn và ngày",
+      "cta": [
+        "dat-ban",
+        "chi-duong"
+      ],
+      "kpi": "Nhấp sang /duong-di/ hoặc /trai-mat-da-lat-co-gi/; generate_lead có trang vào là bài này",
+      "ghiChu": "DataForSEO 02-01-2027 (VN, tiếng Việt, TB tháng): 'taxi đà lạt' 22.200, 'sân bay liên khương' 12.100, 'thuê xe máy đà lạt' 9.900, 'thuê xe đà lạt' 1.900. Cách tính tiền xe ở mục #cach-tinh; Grab đổi giá, hoặc từ 26-02-2027 phí nền tảng thành 7%, thì tính lại bảng #gia, #diem-den."
+    },
+    {
       "key": "chi-phi-chuyen-di",
       "ten": "Chi phí cả chuyến đi Đà Lạt (xe, phòng, vé, ăn)",
       "loai": "dich-vu",
@@ -903,6 +920,15 @@
       "thucThe": [
         "Đà Lạt",
         "#restaurant"
+      ]
+    },
+    "/taxi-grab-thue-xe-da-lat/": {
+      "tuKhoa": "taxi đà lạt",
+      "nguon": "ads",
+      "thucThe": [
+        "Taxi",
+        "Đà Lạt",
+        "Trại Mát"
       ]
     },
     "/chi-phi-du-lich-da-lat/": {

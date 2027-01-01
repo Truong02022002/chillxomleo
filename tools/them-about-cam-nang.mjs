@@ -61,6 +61,8 @@ const DICH = {
   // 01-01-2027: dia danh nho giu tieng Viet theo bang thuat ngu muc 7
   'Trại Mát': ['Trại Mát', 'Trại Mát', 'Trại Mát', 'Trại Mát', 'Trại Mát'],
   'Xóm Lèo': ['Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo'],
+  'Taxi': ['出租车', '택시', 'タクシー', 'Такси', 'แท็กซี่'],
+  'Sân bay Liên Khương': ['莲姜机场', '리엔크엉 공항', 'リエンクオン空港', 'Аэропорт Льенкхыонг', 'สนามบินเลียนเคือง'],
   'Chi phí du lịch': ['旅行费用', '여행 경비', '旅行費用', 'Расходы на поездку', 'ค่าใช้จ่ายในการเที่ยว'],
   'Mai anh đào': ['越南樱花', '마이안다오 (베트남 벚꽃)', 'ベトナム桜（マイアンダオ）', 'вьетнамская сакура', 'ซากุระเวียดนาม'],
   'Lẩu cá tầm': ['鲟鱼火锅', '철갑상어 전골', 'チョウザメ鍋', 'Хотпот из осетра', 'หม้อไฟปลาสเตอร์เจียน'],
@@ -126,8 +128,9 @@ function BAI_CHU_DE() {
   // 01-01-2027: mon an khong co muc Wikidata rieng nen chi khai ten
   o['lau-ca-tam-da-lat'] = { about: [the('Thing', 'Lẩu cá tầm', 'Sturgeon hot pot'), DL], mentions: [QUAN] };
   // 02-01-2027: loai cay, chi khai ten
-  o['chi-phi-du-lich-da-lat'] = { about: [the('Thing', 'Chi phí du lịch', 'Travel cost'), DL], mentions: [QUAN] };
-  o['mai-anh-dao-da-lat'] = { about: [the('Thing', 'Mai anh đào', 'Da Lat cherry blossom'), DL] };
+  o['taxi-grab-thue-xe-da-lat'] = { about: [the('Thing', 'Taxi', 'Taxi'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), the('Airport', 'Sân bay Liên Khương', 'Lien Khuong Airport'), QUAN] };
+  o['chi-phi-du-lich-da-lat'] = { about: [the('Thing', 'Chi phí du lịch', 'Travel cost'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), QUAN] };
+  o['mai-anh-dao-da-lat'] = { about: [the('Thing', 'Mai anh đào', 'Da Lat cherry blossom'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), QUAN] };
   o['da-lat-thang-12-giang-sinh'] = { about: [DL, GS, FH] };
   o['noel-da-lat'] = { about: [GS, DL] };
   o['countdown-da-lat'] = { about: [GT, DL] };
