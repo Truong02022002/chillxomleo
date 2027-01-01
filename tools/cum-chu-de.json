@@ -490,6 +490,23 @@
       "mau": "thang (3|ba)\\b"
     },
     {
+      "key": "cau-dat-san-may",
+      "ten": "Đồi chè Cầu Đất và săn mây: giờ đi, giá vé, đường đi",
+      "loai": "dich-vu",
+      "dich": "/doi-che-cau-dat-da-lat/",
+      "mau": "^(?!.*(da phu|thien phuc duc|lang ?biang|robin|ca ?phe|coffee)).*(cau dat|doi che|san may|bien may|tea (hill|farm|plantation)|cloud (hunting|sea|spot)|sea of clouds)",
+      "bac": "O",
+      "nguoi": "Khách sắp đi Cầu Đất săn mây hoặc chụp đồi chè, đang hỏi đi mấy giờ, mua vé nào, đường nào",
+      "canBiet": "Giờ rời phố theo từng tháng, chỗ rẽ và cây xăng theo km, sàn gỗ nào bán vé bao nhiêu, cách đi rẻ, đi buổi chiều được gì, về ăn tối ở đâu",
+      "bangChung": "Quãng đường đo thật, giờ mặt trời tính theo toạ độ, giờ mở và giá từng sàn gỗ có ngày; quán nằm trên đường về, cách đồi chè 18,5 km",
+      "cta": [
+        "dat-ban",
+        "chi-duong"
+      ],
+      "kpi": "Nhấp sang /trai-mat-da-lat-co-gi/, /duong-di/ hoặc /menu/; generate_lead có trang vào là bài này",
+      "ghiChu": "DataForSEO 02-01-2027 (VN, tiếng Việt, TB tháng): 'đồi chè cầu đất' 33.100 (49.500 vào tháng 1), 'săn mây cầu đất' 3.600, 'săn mây đà lạt' 2.900, 'cầu đất đà lạt' 2.400, 'cau dat tea hill' 4.400. Giá vé sàn gỗ là số khách kể trong năm 2026: soát lại mục #ve-vao-cua trước tháng 6 và trước Tết."
+    },
+    {
       "key": "suong-mu-thoi-tiet",
       "ten": "Sương mù / thời tiết theo mùa",
       "loai": "tham-quan",
@@ -723,7 +740,7 @@
       "ten": "Đà Lạt chơi gì / điểm tham quan khác (Cầu Đất, đồi chè, check-in…)",
       "loai": "tham-quan",
       "dich": "/da-lat-choi-o-dau-kham-pha-10-diem-den-hap-dan-nhat/",
-      "mau": "choi o dau|co gi choi|cau dat|doi che|lac hu|thon 330|an son|doc thi|check in|dia diem|du lich|tham quan|choi gi|di dau|travel|things to do|hot tourist|thanh pho ngan hoa|nghieng nghieng|photo ?booth|tourist"
+      "mau": "choi o dau|co gi choi|lac hu|thon 330|an son|doc thi|check in|dia diem|du lich|tham quan|choi gi|di dau|travel|things to do|hot tourist|thanh pho ngan hoa|nghieng nghieng|photo ?booth|tourist"
     },
     {
       "key": "luu-tru",
@@ -953,6 +970,15 @@
       "nguon": "ads",
       "thucThe": [
         "Khu vui chơi trẻ em",
+        "Đà Lạt",
+        "Trại Mát"
+      ]
+    },
+    "/doi-che-cau-dat-da-lat/": {
+      "tuKhoa": "đồi chè cầu đất",
+      "nguon": "ads",
+      "thucThe": [
+        "Đồi chè Cầu Đất",
         "Đà Lạt",
         "Trại Mát"
       ]
