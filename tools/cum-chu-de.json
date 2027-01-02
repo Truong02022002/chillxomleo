@@ -514,7 +514,7 @@
       "mau": "thoi tiet|nhiet do|may do|mua mua|mua kho|lanh nhat|lanh khong|weather|temperature|rainy season|how cold|what to (wear|pack)|mac gi|troi mua",
       "bac": "O",
       "nguoi": "Khách đã chọn ngày hoặc đang chọn tháng đi Đà Lạt, muốn biết ban ngày, buổi tối mấy độ, có mưa không, mang đồ gì",
-      "canBiet": "Nhiệt độ từng tháng lúc 5, 13, 19 và 22 giờ, số ngày mưa, mưa dồn vào giờ nào, mặc gì, ngày mưa đi đâu, tối lạnh ăn gì ở đâu",
+      "canBiet": "Nhiệt độ từng tháng lúc 5, 13, 19 và 21 giờ, số ngày mưa, mưa dồn vào giờ nào, mặc gì, ngày mưa đi đâu, tối lạnh ăn gì ở đâu",
       "bangChung": "Bảng nhiệt độ theo giờ của trạm Đà Lạt trong QCVN 02:2022/BXD, số đếm giờ mưa từ báo cáo sân bay Liên Khương, nhiệt độ buổi tối ở quán tại Trại Mát",
       "cta": [
         "dat-ban",
