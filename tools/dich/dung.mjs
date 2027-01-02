@@ -255,7 +255,9 @@ for (const n of NN) {
   for (const x of TRANG) {
     if (!DUNG[n.ma].has(x.duong)) continue;
     let html;
-    try { html = dungTrang(x, n); } catch (e) { console.error(`LỖI ${n.ma}${x.duong}: ${e.message}`); coLoi = true; DUNG[n.ma].delete(x.duong); continue; }
+    // Ô bảng chỉ có số không phải đoạn dịch nên giữ dấu phẩy thập phân kiểu Việt; zh/ko/ja/th dùng dấu chấm.
+    const dauThapPhan = (h) => (n.ma === 'ru' ? h : h.replace(/(<t[dh][^>]*>\s*(?:<strong>)?\s*\d{1,3}),(\d{1,2}\s*(?:<\/strong>)?\s*<\/t[dh]>)/g, '$1.$2'));
+    try { html = dauThapPhan(dungTrang(x, n)); } catch (e) { console.error(`LỖI ${n.ma}${x.duong}: ${e.message}`); coLoi = true; DUNG[n.ma].delete(x.duong); continue; }
     const f = path.join(RA || ROOT, n.ma, x.duong === '/' ? '' : x.duong.slice(1), 'index.html');
     fs.mkdirSync(path.dirname(f), { recursive: true });
     if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== html) { fs.writeFileSync(f, html); soGhi++; }

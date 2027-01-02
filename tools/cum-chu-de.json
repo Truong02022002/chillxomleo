@@ -259,11 +259,28 @@
       "kpi": "generate_lead occasion = birthday"
     },
     {
+      "key": "con-nho",
+      "ten": "Đà Lạt với con nhỏ: khu vui chơi trẻ em, giá vé theo chiều cao",
+      "loai": "dich-vu",
+      "dich": "/khu-vui-choi-tre-em-da-lat/",
+      "mau": "^(?!.*(wonderland|fairytale|datanla|thung lung|lang ?biang|lam vien)).*(tre em|tre nho|con nho|cho be|em be|khu vui choi|gia dinh co|with (kids|children|toddlers?)|for (kids|children|families)|(kid|family) friendly)|puppy farm|nong trai cun|zoodoo|so thu|vuon thu|fresh (garden|zoo)|langfarm center",
+      "bac": "O",
+      "nguoi": "Cha mẹ sắp đưa con nhỏ lên Đà Lạt, cần biết chỗ chơi, tiền vé và lịch vừa sức bé",
+      "canBiet": "Bé cao bao nhiêu thì mất vé, trò nào nhận bé mấy tuổi, ngày đi mấy điểm, trời mưa chơi đâu, tối ăn đâu, bé ốm thì khám ở đâu",
+      "bangChung": "Bảng vé theo chiều cao lấy từ trang của chính bảy đơn vị quản lý, mỗi giá có nguồn và ngày; quãng đường đo thật; quán có khu trong nhà và món ít xương",
+      "cta": [
+        "dat-ban",
+        "chi-duong"
+      ],
+      "kpi": "Nhấp sang /trai-mat-da-lat-co-gi/, /duong-di/ hoặc /menu/; generate_lead có trang vào là bài này",
+      "ghiChu": "DataForSEO 02-01-2027 (VN, tiếng Việt, TB tháng): 'khu vui chơi đà lạt' 1.000, 'khu vui chơi trẻ em đà lạt' 320 (590 vào tháng 6-7), 'puppy farm đà lạt' 2.400, 'zoodoo đà lạt' 1.600. Giá vé đổi theo năm: soát lại mục #gia-ve trước tháng 6 và trước Tết."
+    },
+    {
       "key": "nhom-dong-tiec",
       "ten": "Đặt tiệc / nhóm đông / khách đoàn",
       "loai": "dich-vu",
       "dich": "/quan-nuong-da-lat-cho-nhom-dong/",
-      "mau": "khach doan|nhom dong|tiec cuoi|liên hoan|lien hoan|hop lop|cho be|khu vui choi|tiec cong ty|year end party|team ?building",
+      "mau": "khach doan|nhom dong|tiec cuoi|liên hoan|lien hoan|hop lop|tiec cong ty|year end party|team ?building",
       "bac": "C",
       "nguoi": "Người tổ chức họp lớp, liên hoan công ty, khách đoàn — khoảng 10 tới 60 người",
       "canBiet": "Cả nhóm có ngồi chung một dãy được không, xe khách vào được không, cọc bao nhiêu. Cùng truy vấn có hai người: người tự quyết (lớp trưởng, trưởng nhóm) chỉ cần gọi giữ bàn; người được giao đi tìm (hành chính, thư ký công ty) phải trình lại sếp và kế toán nên cần hoá đơn VAT, mức cọc, giá theo đầu người, và cả điều quán chưa đáp ứng",
@@ -332,11 +349,45 @@
       "kpi": "generate_lead guests 4–10; nhấp sang /menu/"
     },
     {
+      "key": "di-lai",
+      "ten": "Đi lại ở Đà Lạt: taxi, Grab, thuê xe, sân bay Liên Khương",
+      "loai": "dich-vu",
+      "dich": "/taxi-grab-thue-xe-da-lat/",
+      "mau": "taxi|grab|xanh sm|xe om|(thue|cho thue|gia thue) (xe|o to|oto)|xe may|san bay|lien khuong|dua don san bay|di lai|phuong tien di chuyen|airport|motorbike|scooter|car rental|getting around",
+      "bac": "O",
+      "nguoi": "Khách sắp tới hoặc đang ở Đà Lạt, cần biết đi bằng gì và hết bao nhiêu tiền xe",
+      "canBiet": "Giá một km, tiền xe từ chợ tới từng điểm, xe từ sân bay, giấy tờ thuê xe máy, tối ăn ở Trại Mát thì về bằng gì",
+      "bangChung": "Bảng tiền xe tới 13 điểm tính từ quãng đường thật và giá hãng công bố; mỗi giá có nguồn và ngày",
+      "cta": [
+        "dat-ban",
+        "chi-duong"
+      ],
+      "kpi": "Nhấp sang /duong-di/ hoặc /trai-mat-da-lat-co-gi/; generate_lead có trang vào là bài này",
+      "ghiChu": "DataForSEO 02-01-2027 (VN, tiếng Việt, TB tháng): 'taxi đà lạt' 22.200, 'sân bay liên khương' 12.100, 'thuê xe máy đà lạt' 9.900, 'thuê xe đà lạt' 1.900. Cách tính tiền xe ở mục #cach-tinh; Grab đổi giá, hoặc từ 26-02-2027 phí nền tảng thành 7%, thì tính lại bảng #gia, #diem-den."
+    },
+    {
+      "key": "chi-phi-chuyen-di",
+      "ten": "Chi phí cả chuyến đi Đà Lạt (xe, phòng, vé, ăn)",
+      "loai": "dich-vu",
+      "dich": "/chi-phi-du-lich-da-lat/",
+      "mau": "chi phi (du lich|di|chuyen|cho chuyen)|(du lich|di) da lat .*het bao nhieu|kinh phi|ngan sach|can bao nhieu tien|trip cost|budget",
+      "bac": "O",
+      "nguoi": "Người đang dự trù tiền cho cả chuyến đi, chưa chọn quán",
+      "canBiet": "Mang bao nhiêu tiền là đủ cho 2, 3, 4 ngày; khoản nào nặng, khoản nào bớt được; Tết đắt hơn bao nhiêu",
+      "bangChung": "Bảng cộng từng khoản hai mức, mỗi giá có nơi công bố và ngày; cước Grab, taxi tính theo bảng giá hãng",
+      "cta": [
+        "menu",
+        "dat-ban"
+      ],
+      "kpi": "Nhấp sang /chi-phi-an-uong-o-da-lat/ hoặc /menu/; generate_lead có trang vào là bài này",
+      "ghiChu": "DataForSEO 02-01-2027 (VN, tiếng Việt): 'chi phí đi đà lạt 3 ngày 2 đêm' TB khoảng 260, 'chi phí đi đà lạt' khoảng 170, 'chi phí du lịch đà lạt' 110-140 mấy tháng gần đây. Tách khỏi cụm chi-phi (ăn uống) ngày 02-01-2027. Giá đổi thì sửa bảng ở mục #gia, #ve và tính lại tổng ở mục #tong."
+    },
+    {
       "key": "chi-phi",
       "ten": "Chi phí ăn uống ở Đà Lạt",
       "loai": "dich-vu",
       "dich": "/chi-phi-an-uong-o-da-lat/",
-      "mau": "chi phi (an|du lich|di|o|1|mot)|(an uong|an|du lich|di) .*het bao nhieu|ngan sach|bao nhieu tien (1|mot) (ngay|nguoi|bua)|(1|mot) (ngay|bua) .*bao nhieu tien|gia ca (o |an uong )?da lat",
+      "mau": "chi phi (an|o|1|mot)|(an uong|an) .*het bao nhieu|bao nhieu tien (1|mot) (ngay|nguoi|bua)|(1|mot) (ngay|bua) .*bao nhieu tien|gia ca (o |an uong )?da lat",
       "bac": "R",
       "nguoi": "Người đang dự trù ngân sách chuyến đi, chưa chọn quán",
       "canBiet": "Một ngày ăn hết bao nhiêu, quán có view thì có đắt hơn hẳn không",
@@ -356,7 +407,7 @@
       "bac": "C",
       "nguoi": "Khách thèm lẩu cá tầm ở Đà Lạt, chưa biết ăn ở đâu, hoặc mới nghe tên món",
       "canBiet": "Bao nhiêu một nồi, mấy người ăn, ăn ở đâu, cá có xương không, hỏi gì để khỏi bị tính dư",
-      "bangChung": "Bảng giá năm quán có nguồn, ảnh nồi lẩu chụp tại quán, tỉ lệ món gọi kèm tính từ hóa đơn của quán",
+      "bangChung": "Bảng giá theo cỡ nồi có nguồn, ảnh nồi lẩu chụp tại quán, tỉ lệ món gọi kèm tính từ hóa đơn của quán",
       "cta": [
         "menu",
         "dat-ban",
@@ -415,18 +466,69 @@
       "mau": "giang sinh|noel|christmas|thang 12|thang muoi hai|festival hoa|le hoi hoa"
     },
     {
+      "key": "mai-anh-dao",
+      "ten": "Mai anh đào (hoa anh đào) Đà Lạt: nở khi nào, ngắm ở đâu",
+      "loai": "tham-quan",
+      "dich": "/mai-anh-dao-da-lat/",
+      "mau": "anh dao|cherry blossom|sakura",
+      "bac": "O",
+      "nguoi": "Khách lên lịch đi Đà Lạt tháng 12 đến tháng 2, muốn trúng mùa hoa",
+      "canBiet": "Hoa nở khi nào, khu nào nở trước, giữ được mấy ngày, hôm nay nở chưa, đi đường nào",
+      "bangChung": "Bảng 9 mùa có nguồn báo từng năm; ngày nở, ngày tàn 66 điểm của bản đồ Dalat Map đọc 02-01-2027",
+      "cta": [
+        "dat-ban",
+        "goi"
+      ],
+      "kpi": "generate_lead có trang vào là bài này; nhấp sang /trai-mat-da-lat-co-gi/",
+      "ghiChu": "DataForSEO 02-01-2027 (VN, tiếng Việt): 'hoa anh đào đà lạt' TB 1.900, tháng 1 6.600; 'mai anh đào đà lạt' TB 1.300, tháng 1-2 5.400. Mục #mua-2027 ghi tình trạng ngày 02-01-2027: có tin mới thì sửa mục này, tóm tắt và ngày cập nhật. Tách 'mua hoa mai anh dao' khỏi cụm thang-3 ngày 02-01-2027."
+    },
+    {
       "key": "thang-3",
       "ten": "Tháng 3 ở Đà Lạt",
       "loai": "tham-quan",
       "dich": "/thang-3-da-lat-co-gi/",
-      "mau": "thang (3|ba)\\b|mua hoa mai anh dao"
+      "mau": "thang (3|ba)\\b"
+    },
+    {
+      "key": "cau-dat-san-may",
+      "ten": "Đồi chè Cầu Đất và săn mây: giờ đi, giá vé, đường đi",
+      "loai": "dich-vu",
+      "dich": "/doi-che-cau-dat-da-lat/",
+      "mau": "^(?!.*(da phu|thien phuc duc|lang ?biang|robin|ca ?phe|coffee)).*(cau dat|doi che|san may|bien may|tea (hill|farm|plantation)|cloud (hunting|sea|spot)|sea of clouds)",
+      "bac": "O",
+      "nguoi": "Khách sắp đi Cầu Đất săn mây hoặc chụp đồi chè, đang hỏi đi mấy giờ, mua vé nào, đường nào",
+      "canBiet": "Giờ rời phố theo từng tháng, chỗ rẽ và cây xăng theo km, sàn gỗ nào bán vé bao nhiêu, cách đi rẻ, đi buổi chiều được gì, về ăn tối ở đâu",
+      "bangChung": "Quãng đường đo thật, giờ mặt trời tính theo toạ độ, giờ mở và giá từng sàn gỗ có ngày; quán nằm trên đường về, cách đồi chè 18,5 km",
+      "cta": [
+        "dat-ban",
+        "chi-duong"
+      ],
+      "kpi": "Nhấp sang /trai-mat-da-lat-co-gi/, /duong-di/ hoặc /menu/; generate_lead có trang vào là bài này",
+      "ghiChu": "DataForSEO 02-01-2027 (VN, tiếng Việt, TB tháng): 'đồi chè cầu đất' 33.100 (49.500 vào tháng 1), 'săn mây cầu đất' 3.600, 'săn mây đà lạt' 2.900, 'cầu đất đà lạt' 2.400, 'cau dat tea hill' 4.400. Giá vé sàn gỗ là số khách kể trong năm 2026: soát lại mục #ve-vao-cua trước tháng 6 và trước Tết."
+    },
+    {
+      "key": "thoi-tiet",
+      "ten": "Thời tiết Đà Lạt từng tháng: nhiệt độ theo giờ, mưa giờ nào, mặc gì",
+      "loai": "dich-vu",
+      "dich": "/thoi-tiet-da-lat/",
+      "mau": "thoi tiet|nhiet do|may do|mua mua|mua kho|lanh nhat|lanh khong|weather|temperature|rainy season|how cold|what to (wear|pack)|mac gi|troi mua",
+      "bac": "O",
+      "nguoi": "Khách đã chọn ngày hoặc đang chọn tháng đi Đà Lạt, muốn biết ban ngày, buổi tối mấy độ, có mưa không, mang đồ gì",
+      "canBiet": "Nhiệt độ từng tháng lúc 5, 13, 19 và 21 giờ, số ngày mưa, mưa dồn vào giờ nào, mặc gì, ngày mưa đi đâu, tối lạnh ăn gì ở đâu",
+      "bangChung": "Bảng nhiệt độ theo giờ của trạm Đà Lạt trong QCVN 02:2022/BXD, số đếm giờ mưa từ báo cáo sân bay Liên Khương, nhiệt độ buổi tối ở quán tại Trại Mát",
+      "cta": [
+        "dat-ban",
+        "chi-duong"
+      ],
+      "kpi": "Nhấp sang /menu/, /duong-di/ hoặc trang đặt bàn; generate_lead có trang vào là bài này",
+      "ghiChu": "DataForSEO 02-01-2027 (VN, TB tháng): 'thời tiết đà lạt' 49.500, 'nhiệt độ đà lạt' 14.800, 'da lat weather' 1.900, tiếng Nga 1.300, tiếng Hàn 1.000. Google trả lời từ này bằng ô dự báo nên lượt bấm sẽ ít; bài nhắm câu hỏi trong ChatGPT: tối mấy độ, mặc gì, tối lạnh ăn ở đâu. Số đếm giờ mưa nên làm lại mỗi quý."
     },
     {
       "key": "suong-mu-thoi-tiet",
-      "ten": "Sương mù / thời tiết theo mùa",
+      "ten": "Sương mù Đà Lạt: tháng nào, ngắm ở đâu",
       "loai": "tham-quan",
       "dich": "/kham-pha-da-lat-thanh-pho-suong-mu/",
-      "mau": "suong mu|thoi tiet|nhiet do|mua mua|mua kho|lanh nhat|weather|\\bfog"
+      "mau": "suong mu|suong som|\\bfog|\\bmist"
     },
     {
       "key": "lich-trinh-1-ngay",
@@ -655,7 +757,7 @@
       "ten": "Đà Lạt chơi gì / điểm tham quan khác (Cầu Đất, đồi chè, check-in…)",
       "loai": "tham-quan",
       "dich": "/da-lat-choi-o-dau-kham-pha-10-diem-den-hap-dan-nhat/",
-      "mau": "choi o dau|co gi choi|cau dat|doi che|lac hu|thon 330|an son|doc thi|check in|dia diem|du lich|tham quan|choi gi|di dau|travel|things to do|hot tourist|thanh pho ngan hoa|nghieng nghieng|photo ?booth|tourist"
+      "mau": "choi o dau|co gi choi|lac hu|thon 330|an son|doc thi|check in|dia diem|du lich|tham quan|choi gi|di dau|travel|things to do|hot tourist|thanh pho ngan hoa|nghieng nghieng|photo ?booth|tourist"
     },
     {
       "key": "luu-tru",
@@ -813,6 +915,15 @@
         "#restaurant"
       ]
     },
+    "/mai-anh-dao-da-lat/": {
+      "tuKhoa": "mai anh đào đà lạt",
+      "nguon": "ads",
+      "thucThe": [
+        "Mai anh đào",
+        "Đà Lạt",
+        "Trại Mát"
+      ]
+    },
     "/trai-mat-da-lat-co-gi/": {
       "tuKhoa": "trại mát đà lạt",
       "nguon": "ads",
@@ -860,6 +971,51 @@
       "thucThe": [
         "Đà Lạt",
         "#restaurant"
+      ]
+    },
+    "/taxi-grab-thue-xe-da-lat/": {
+      "tuKhoa": "taxi đà lạt",
+      "nguon": "ads",
+      "thucThe": [
+        "Taxi",
+        "Đà Lạt",
+        "Trại Mát"
+      ]
+    },
+    "/khu-vui-choi-tre-em-da-lat/": {
+      "tuKhoa": "khu vui chơi trẻ em đà lạt",
+      "nguon": "ads",
+      "thucThe": [
+        "Khu vui chơi trẻ em",
+        "Đà Lạt",
+        "Trại Mát"
+      ]
+    },
+    "/doi-che-cau-dat-da-lat/": {
+      "tuKhoa": "đồi chè cầu đất",
+      "nguon": "ads",
+      "thucThe": [
+        "Đồi chè Cầu Đất",
+        "Đà Lạt",
+        "Trại Mát"
+      ]
+    },
+    "/thoi-tiet-da-lat/": {
+      "tuKhoa": "thời tiết đà lạt",
+      "nguon": "ads",
+      "thucThe": [
+        "Thời tiết Đà Lạt",
+        "Đà Lạt",
+        "Trại Mát"
+      ]
+    },
+    "/chi-phi-du-lich-da-lat/": {
+      "tuKhoa": "chi phí đi đà lạt 3 ngày 2 đêm",
+      "nguon": "ads",
+      "thucThe": [
+        "Chi phí du lịch",
+        "Đà Lạt",
+        "Trại Mát"
       ]
     },
     "/chi-phi-an-uong-o-da-lat/": {
