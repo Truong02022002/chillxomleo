@@ -507,11 +507,28 @@
       "ghiChu": "DataForSEO 02-01-2027 (VN, tiếng Việt, TB tháng): 'đồi chè cầu đất' 33.100 (49.500 vào tháng 1), 'săn mây cầu đất' 3.600, 'săn mây đà lạt' 2.900, 'cầu đất đà lạt' 2.400, 'cau dat tea hill' 4.400. Giá vé sàn gỗ là số khách kể trong năm 2026: soát lại mục #ve-vao-cua trước tháng 6 và trước Tết."
     },
     {
+      "key": "thoi-tiet",
+      "ten": "Thời tiết Đà Lạt từng tháng: nhiệt độ theo giờ, mưa giờ nào, mặc gì",
+      "loai": "dich-vu",
+      "dich": "/thoi-tiet-da-lat/",
+      "mau": "thoi tiet|nhiet do|may do|mua mua|mua kho|lanh nhat|lanh khong|weather|temperature|rainy season|how cold|what to (wear|pack)|mac gi|troi mua",
+      "bac": "O",
+      "nguoi": "Khách đã chọn ngày hoặc đang chọn tháng đi Đà Lạt, muốn biết ban ngày, buổi tối mấy độ, có mưa không, mang đồ gì",
+      "canBiet": "Nhiệt độ từng tháng lúc 5, 13, 19 và 22 giờ, số ngày mưa, mưa dồn vào giờ nào, mặc gì, ngày mưa đi đâu, tối lạnh ăn gì ở đâu",
+      "bangChung": "Bảng nhiệt độ theo giờ của trạm Đà Lạt trong QCVN 02:2022/BXD, số đếm giờ mưa từ báo cáo sân bay Liên Khương, nhiệt độ buổi tối ở quán tại Trại Mát",
+      "cta": [
+        "dat-ban",
+        "chi-duong"
+      ],
+      "kpi": "Nhấp sang /menu/, /duong-di/ hoặc trang đặt bàn; generate_lead có trang vào là bài này",
+      "ghiChu": "DataForSEO 02-01-2027 (VN, TB tháng): 'thời tiết đà lạt' 49.500, 'nhiệt độ đà lạt' 14.800, 'da lat weather' 1.900, tiếng Nga 1.300, tiếng Hàn 1.000. Google trả lời từ này bằng ô dự báo nên lượt bấm sẽ ít; bài nhắm câu hỏi trong ChatGPT: tối mấy độ, mặc gì, tối lạnh ăn ở đâu. Số đếm giờ mưa nên làm lại mỗi quý."
+    },
+    {
       "key": "suong-mu-thoi-tiet",
-      "ten": "Sương mù / thời tiết theo mùa",
+      "ten": "Sương mù Đà Lạt: tháng nào, ngắm ở đâu",
       "loai": "tham-quan",
       "dich": "/kham-pha-da-lat-thanh-pho-suong-mu/",
-      "mau": "suong mu|thoi tiet|nhiet do|mua mua|mua kho|lanh nhat|weather|\\bfog"
+      "mau": "suong mu|suong som|\\bfog|\\bmist"
     },
     {
       "key": "lich-trinh-1-ngay",
@@ -979,6 +996,15 @@
       "nguon": "ads",
       "thucThe": [
         "Đồi chè Cầu Đất",
+        "Đà Lạt",
+        "Trại Mát"
+      ]
+    },
+    "/thoi-tiet-da-lat/": {
+      "tuKhoa": "thời tiết đà lạt",
+      "nguon": "ads",
+      "thucThe": [
+        "Thời tiết Đà Lạt",
         "Đà Lạt",
         "Trại Mát"
       ]

@@ -63,6 +63,7 @@ const DICH = {
   'Xóm Lèo': ['Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo', 'Xóm Lèo'],
   'Taxi': ['出租车', '택시', 'タクシー', 'Такси', 'แท็กซี่'],
   'Sân bay Liên Khương': ['莲姜机场', '리엔크엉 공항', 'リエンクオン空港', 'Аэропорт Льенкхыонг', 'สนามบินเลียนเคือง'],
+  'Thời tiết Đà Lạt': ['大叻天气', '달랏 날씨', 'ダラットの天気', 'Погода в Далате', 'อากาศดาลัด'],
   'Đồi chè Cầu Đất': ['Cầu Đất 茶山', 'Cầu Đất 차밭', 'Cầu Đất の茶畑', 'Чайные холмы Cầu Đất', 'ไร่ชา Cầu Đất'],
   'Khu vui chơi trẻ em': ['儿童游乐场所', '아이와 가볼 만한 곳', '子ども向けの遊び場', 'Места для отдыха с детьми', 'ที่เที่ยวสำหรับเด็ก'],
   'Chi phí du lịch': ['旅行费用', '여행 경비', '旅行費用', 'Расходы на поездку', 'ค่าใช้จ่ายในการเที่ยว'],
@@ -133,6 +134,7 @@ function BAI_CHU_DE() {
   o['taxi-grab-thue-xe-da-lat'] = { about: [the('Thing', 'Taxi', 'Taxi'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), the('Airport', 'Sân bay Liên Khương', 'Lien Khuong Airport'), QUAN] };
   o['khu-vui-choi-tre-em-da-lat'] = { about: [the('Thing', 'Khu vui chơi trẻ em', 'Places for children'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), the('Waterfall', 'Thác Datanla', 'Datanla Waterfall', [WD('Q10825643'), VIWIKI('Thác Datanla')]), QUAN] };
   o['doi-che-cau-dat-da-lat'] = { about: [the('TouristAttraction', 'Đồi chè Cầu Đất', 'Cau Dat Tea Hill'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), QUAN] };
+  o['thoi-tiet-da-lat'] = { about: [the('Thing', 'Thời tiết Đà Lạt', 'Da Lat weather'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), QUAN] };
   o['chi-phi-du-lich-da-lat'] = { about: [the('Thing', 'Chi phí du lịch', 'Travel cost'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), QUAN] };
   o['mai-anh-dao-da-lat'] = { about: [the('Thing', 'Mai anh đào', 'Da Lat cherry blossom'), DL], mentions: [the('Place', 'Trại Mát', 'Trai Mat'), QUAN] };
   o['da-lat-thang-12-giang-sinh'] = { about: [DL, GS, FH] };
