@@ -281,6 +281,138 @@
         "kham-pha-ho-tuyen-lam",
         "kham-pha-cho-dem-da-lat"
       ]
+    },
+    {
+      "slug": "thoi-tiet-da-lat",
+      "ngayDang": "2027-01-02",
+      "bac": "O",
+      "nhom": "ke-hoach",
+      "danhMuc": "Cẩm nang",
+      "danhMucEn": "Travel Guide",
+      "tieuDe": "Thời Tiết Đà Lạt 12 Tháng: Tối Mấy Độ, Mưa Giờ Nào",
+      "tieuDeEn": "Da Lat Weather by Month: Evenings and Rain Hours",
+      "tomTat": "Nhiệt độ lúc 5 giờ, 13 giờ, 19 giờ và 21 giờ của từng tháng, số ngày mưa, mưa rơi vào giờ nào, nên mặc gì, ngày mưa đi đâu và tối lạnh ăn gì.",
+      "tomTatEn": "Temperatures at 5 am, 1 pm, 7 pm and 9 pm for every month, rainy days, the hours rain usually falls, what to wear, and where to go on a wet day or a cold night.",
+      "anh": "uploads/blogs/mua-he-du-lich-da-lat.webp",
+      "anhAlt": "Nắng sớm xuyên qua lớp sương mỏng trên đồi thông Đà Lạt, biển mây trắng nằm dưới chân núi",
+      "anhAltEn": "Early sun breaking through thin mist over pine hills in Da Lat, with a white sea of clouds below the mountains",
+      "uuTien": "0.6",
+      "noiTu": [
+        "kham-pha-da-lat-thanh-pho-suong-mu",
+        "thang-3-da-lat-co-gi",
+        "da-lat-ve-dem-top-nhung-noi-phai-den",
+        "cam-nang-du-lich-da-lat"
+      ]
+    },
+    {
+      "slug": "chi-phi-du-lich-da-lat",
+      "ngayDang": "2027-01-02",
+      "bac": "O",
+      "nhom": "ke-hoach",
+      "danhMuc": "Cẩm nang",
+      "danhMucEn": "Travel Guide",
+      "tieuDe": "Chi Phí Du Lịch Đà Lạt 3 Ngày 2 Đêm: Bảng Tính 2027",
+      "tieuDeEn": "Da Lat Trip Cost 2027: A 3-Day, 2-Night Budget",
+      "tomTat": "Đi Đà Lạt 3 ngày 2 đêm hết bao nhiêu tiền? Bảng tính hai mức 2,3 và 4 triệu một người từ TP.HCM, giá xe, phòng, vé tham quan, bữa tối, phụ thu lễ Tết, có ghi nguồn và ngày.",
+      "tomTatEn": "Three days and two nights in Da Lat, worked out line by line: about US$90 on a tight budget or US$155 in comfort per person, with dated prices for buses, rooms, tickets and dinner.",
+      "anh": "uploads/blogs/mat-tien-ga-da-lat-va-vuon-truoc.webp",
+      "anhAlt": "Mặt tiền ga Đà Lạt với ba mái nhọn màu vàng",
+      "anhAltEn": "The front of Da Lat railway station with its three yellow gables",
+      "uuTien": "0.6",
+      "noiTu": [
+        "cam-nang-du-lich-da-lat",
+        "kham-pha-da-lat-2-ngay-1-dem",
+        "goi-y-homestay-da-lat-cho-chuyen-di-3-ngay-2-dem",
+        "kham-pha-cho-dem-da-lat"
+      ]
+    },
+    {
+      "slug": "taxi-grab-thue-xe-da-lat",
+      "ngayDang": "2027-01-02",
+      "bac": "O",
+      "nhom": "ke-hoach",
+      "danhMuc": "Cẩm nang",
+      "danhMucEn": "Travel Guide",
+      "tieuDe": "Taxi, Grab, Thuê Xe Ở Đà Lạt: Bảng Giá 2027",
+      "tieuDeEn": "Da Lat Taxi, Grab & Airport Transfer Prices (2027)",
+      "tomTat": "Bảng giá taxi, Grab, thuê xe máy và ô tô ở Đà Lạt đầu năm 2027: tiền xe từ chợ tới 13 điểm, xe từ sân bay Liên Khương, giấy tờ cần có và cách về sau bữa tối ở Trại Mát.",
+      "tomTatEn": "What taxis, Grab, motorbikes and airport transfers cost in Da Lat in early 2027, with fares from the market to 13 places, licence rules for visitors and how to get back after dinner at Trai Mat.",
+      "anh": "uploads/blogs/deo-prenn-bon-lan-xe-giua-rung-thong.webp",
+      "anhAlt": "Đèo Prenn bốn làn xe chạy giữa rừng thông",
+      "anhAltEn": "Prenn Pass, a four-lane road through pine forest",
+      "uuTien": "0.6",
+      "noiTu": [
+        "cam-nang-du-lich-da-lat",
+        "deo-prenn-da-lat-cung-duong-quyen-ru",
+        "dinh-langbiang",
+        "thien-vien-truc-lam"
+      ]
+    },
+    {
+      "slug": "khu-vui-choi-tre-em-da-lat",
+      "ngayDang": "2027-01-02",
+      "bac": "O",
+      "nhom": "ke-hoach",
+      "danhMuc": "Cẩm nang",
+      "danhMucEn": "Travel Guide",
+      "tieuDe": "Khu Vui Chơi Trẻ Em Đà Lạt: Giá Vé Theo Chiều Cao 2027",
+      "tieuDeEn": "Da Lat with Kids: Ticket Heights, Ages and a 3-Day Plan",
+      "tomTat": "Bé cao bao nhiêu thì mất vé ở 13 khu vui chơi Đà Lạt, tuổi nào hợp chỗ nào, lịch 3 ngày 2 đêm có giờ ngủ trưa, chỗ trú mưa, ghế ô tô cho bé và nơi khám khi bé ốm.",
+      "tomTatEn": "How tall a child has to be to need a ticket at 13 places in Da Lat, what suits each age, a 3-day plan with naps, rainy-day places, car seat rules and the children’s hospital.",
+      "anh": "uploads/blogs/ben-thuyen-thien-nga-ho-xuan-huong.webp",
+      "anhAlt": "Thuyền đạp vịt hình thiên nga bên bờ hồ Xuân Hương",
+      "anhAltEn": "Swan pedal boats on the shore of Xuan Huong Lake",
+      "uuTien": "0.6",
+      "noiTu": [
+        "wonderland-da-lat-dia-diem-vui-choi-song-ao-hot-nhat",
+        "kham-pha-thung-lung-tinh-yeu-2025",
+        "dalat-fairytale-land-bo-tui-kinh-nghiem-vui-choi",
+        "kham-pha-thac-datanla-da-lat-thien-duong-phieu-luu"
+      ]
+    },
+    {
+      "slug": "doi-che-cau-dat-da-lat",
+      "ngayDang": "2027-01-02",
+      "bac": "O",
+      "nhom": "ke-hoach",
+      "danhMuc": "Cẩm nang",
+      "danhMucEn": "Travel Guide",
+      "tieuDe": "Đồi Chè Cầu Đất: Giờ Săn Mây, Giá Vé, Đường Đi 2027",
+      "tieuDeEn": "Cau Dat Tea Hill: Sunrise Times, Tickets and the Road",
+      "tomTat": "Đồi chè Cầu Đất vào cửa miễn phí, sàn gỗ săn mây 80.000–120.000đ. Giờ rời chợ Đà Lạt từng tháng, chỗ rẽ theo km, cây xăng, tiền xe, lịch đi buổi sáng và buổi chiều.",
+      "tomTatEn": "The tea hill is free, the cloud decks cost 80,000–120,000 VND. When to leave Da Lat each month, where to turn, petrol stations, transport costs, and a sunrise or afternoon plan.",
+      "anh": "uploads/blogs/san-may-doi-che-cau-dat-du-lich.webp",
+      "anhAlt": "Biển mây hồng lúc bình minh trước đồi chè Cầu Đất",
+      "anhAltEn": "A pink sea of clouds at sunrise beyond the Cau Dat tea rows",
+      "uuTien": "0.6",
+      "noiTu": [
+        "kham-pha-da-lat-thanh-pho-suong-mu",
+        "top-11-dia-diem-chill-o-da-lat-de-thu-gian",
+        "da-lat-choi-o-dau-kham-pha-10-diem-den-hap-dan-nhat",
+        "chua-linh-phuoc-toa-do-tam-linh-doc-dao"
+      ]
+    },
+    {
+      "slug": "mai-anh-dao-da-lat",
+      "ngayDang": "2027-01-02",
+      "bac": "O",
+      "nhom": "ke-hoach",
+      "danhMuc": "Cẩm nang",
+      "danhMucEn": "Travel Guide",
+      "tieuDe": "Mai Anh Đào Đà Lạt Nở Khi Nào? Lịch 9 Mùa, Điểm Ngắm",
+      "tieuDeEn": "Da Lat Cherry Blossoms: When They Bloom, Where to Go",
+      "tomTat": "Mai anh đào Đà Lạt thường nở từ cuối tháng 12 tới giữa tháng 2. Lịch nở 9 mùa gần đây, ngày nở từng điểm mùa 2026, hoa giữ được mấy ngày và lịch ngắm hoa một buổi chiều.",
+      "tomTatEn": "Da Lat’s cherry blossoms usually bloom between late December and mid-February. Dates from nine seasons, which areas open first, how long they last, and an afternoon route.",
+      "anh": "uploads/blogs/ho-tuyen-lam-mua-mai-anh-dao.webp",
+      "anhAlt": "Cành mai anh đào nở hồng bên hồ Tuyền Lâm lúc nắng xiên",
+      "anhAltEn": "Pink cherry blossom branches over Tuyen Lam Lake in low sun",
+      "uuTien": "0.6",
+      "noiTu": [
+        "kham-pha-ho-xuan-huong-da-lat-kem-review-chi-tiet",
+        "kham-pha-ho-tuyen-lam",
+        "kham-pha-da-lat-thanh-pho-suong-mu",
+        "thang-3-da-lat-co-gi"
+      ]
     }
   ]
 }
