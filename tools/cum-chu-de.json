@@ -753,6 +753,20 @@
       "mau": "cao dang su pham|lat college|su pham da lat"
     },
     {
+      "key": "tq-cu-lan",
+      "ten": "Làng Cù Lần",
+      "loai": "tham-quan",
+      "dich": "/lang-cu-lan-da-lat/",
+      "mau": "\\bcu ?lan\\b"
+    },
+    {
+      "key": "tq-vuon-hoa",
+      "ten": "Vườn hoa thành phố",
+      "loai": "tham-quan",
+      "dich": "/vuon-hoa-thanh-pho-da-lat/",
+      "mau": "vuon hoa|cong vien hoa|flower (garden|park)"
+    },
+    {
       "key": "tq-khac",
       "ten": "Đà Lạt chơi gì / điểm tham quan khác (Cầu Đất, đồi chè, check-in…)",
       "loai": "tham-quan",
@@ -996,6 +1010,24 @@
       "nguon": "ads",
       "thucThe": [
         "Đồi chè Cầu Đất",
+        "Đà Lạt",
+        "Trại Mát"
+      ]
+    },
+    "/lang-cu-lan-da-lat/": {
+      "tuKhoa": "làng cù lần đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Làng Cù Lần",
+        "Đà Lạt",
+        "Trại Mát"
+      ]
+    },
+    "/vuon-hoa-thanh-pho-da-lat/": {
+      "tuKhoa": "vườn hoa thành phố đà lạt",
+      "nguon": "gia-thuyet",
+      "thucThe": [
+        "Vườn hoa thành phố Đà Lạt",
         "Đà Lạt",
         "Trại Mát"
       ]

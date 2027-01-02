@@ -2967,7 +2967,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/ko/nha-tho-con-ga/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/nha-tho-con-ga/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/nha-tho-con-ga-en/" />
@@ -2993,7 +2993,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/ru/nha-tho-con-ga/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/nha-tho-con-ga/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/nha-tho-con-ga-en/" />
@@ -3006,7 +3006,7 @@
   </url>
   <url>
     <loc>https://xomleo.vn/th/nha-tho-con-ga/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/nha-tho-con-ga/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/nha-tho-con-ga-en/" />
@@ -5342,5 +5342,187 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/thoi-tiet-da-lat/" />
     <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/thoi-tiet-da-lat/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/thoi-tiet-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/lang-cu-lan-da-lat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/lang-cu-lan-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/lang-cu-lan-da-lat-en/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/lang-cu-lan-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/vuon-hoa-thanh-pho-da-lat-en/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/zh/lang-cu-lan-da-lat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/lang-cu-lan-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/ko/lang-cu-lan-da-lat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/lang-cu-lan-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/ja/lang-cu-lan-da-lat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/lang-cu-lan-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/ru/lang-cu-lan-da-lat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/lang-cu-lan-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/th/lang-cu-lan-da-lat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/lang-cu-lan-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/lang-cu-lan-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/lang-cu-lan-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/zh/vuon-hoa-thanh-pho-da-lat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/ko/vuon-hoa-thanh-pho-da-lat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/ja/vuon-hoa-thanh-pho-da-lat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/ru/vuon-hoa-thanh-pho-da-lat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+  </url>
+  <url>
+    <loc>https://xomleo.vn/th/vuon-hoa-thanh-pho-da-lat/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat-en/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://xomleo.vn/zh/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://xomleo.vn/ko/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://xomleo.vn/ja/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xomleo.vn/ru/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://xomleo.vn/th/vuon-hoa-thanh-pho-da-lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xomleo.vn/vuon-hoa-thanh-pho-da-lat/" />
   </url>
 </urlset>
